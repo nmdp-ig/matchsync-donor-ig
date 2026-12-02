@@ -53,5 +53,12 @@ menu:
   Artifacts: artifacts.html
 
 parameters:
-  show-hierarchies: true
   excludettl: true
+  special-url:
+    - http://fhir.nmdp.org/CodeSystem/cmv-status
+    - http://fhir.nmdp.org/CodeSystem/donor-status
+    - http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code
+    - http://fhir.nmdp.org/CodeSystem/order-type
+    - http://terminology.nmdp.org/codesystem/hla-gene-name
+    - http://fhir.nmdp.org/StructureDefinition/donor-status
+    - http://fhir.nmdp.org/StructureDefinition/cbu-status

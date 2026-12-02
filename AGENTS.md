@@ -46,16 +46,16 @@ sushi-config.yaml            # IG metadata, dependencies, page list, menu
 2. **One concept per file** — each profile, extension, code system, value set gets its own `.fsh` file.
 3. **Aliases are shared** — add new canonical URIs to `aliases.fsh`, never inline OIDs or URLs in profile files.
 4. **Examples must validate** — every example instance must declare `InstanceOf:` a profile from this IG.
-5. **US Core parent** — NMDPDonorPatient extends `USCorePatientProfile`, not base `Patient` (see ADR-0005).
+5. **Patient parent** — the Patient profiles extend base `Patient` and reuse the US Core Race/Ethnicity extensions (see ADR-0007, which supersedes ADR-0005).
 6. **Commit message format** — `type: short description` (feat, fix, docs, chore). Reference issue numbers with `#N`.
 
 ## Decisions in effect
 
 Active ADRs are in `docs/adr/`. Key decisions:
 
-- **ADR-0005:** NMDPDonorPatient extends USCorePatientProfile (US Core 6.1.0)
+- **ADR-0007:** The Donor API is the source of truth; Patient profiles extend base `Patient` (supersedes ADR-0005)
 - **ADR-0006:** Canonical URL is `donor-patient` not `donor-api` (narrower scope)
-- **Namespace conventions:** identifiers use `http://terminology.nmdp.org/identifier/`, code systems use `http://terminology.nmdp.org/codesystem/`, extensions use `http://fhir.nmdp.org/StructureDefinition/`
+- **Namespace conventions (as emitted by the API, see ADR-0007):** identifiers use `http://nmdp.org/identifier/`, code systems use `http://fhir.nmdp.org/CodeSystem/`, extensions use `http://fhir.nmdp.org/StructureDefinition/`
 
 ## Issue tracker
 

@@ -2,7 +2,7 @@ Profile: NMDPHLAGenotype
 Parent: Observation
 Id: nmdp-hla-genotype
 Title: "NMDP HLA Genotype Observation"
-Description: "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed."
+Description: "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed."
 
 * status MS
 * status = #final
@@ -19,5 +19,5 @@ Description: "A profile for HLA genotype observations. Each instance represents 
 * value[x] 1..1 MS
 * value[x] only CodeableConcept
 * valueCodeableConcept from NMDPGLStringVS (required)
-* valueCodeableConcept ^short = "GL String Code representing the genotype"
-* valueCodeableConcept ^definition = "The genotype expressed as a GL String Code from http://glstring.org. Format: hla#<IMGT/HLA-version>#<GL-String>"
+* valueCodeableConcept ^short = "GL String representing the genotype"
+* valueCodeableConcept ^definition = "The genotype as a GL String under http://glstring.org. The API prefixes each allele with the locus, orders them by typeNumber and joins them with +, with no hla#<version># prefix (for example HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN). Alleles are the ESB typeName values as-is, and are often MAC codes rather than two-field alleles. A single allele is returned without +."

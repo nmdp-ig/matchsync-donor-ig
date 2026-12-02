@@ -1,6 +1,6 @@
 # ADR-0002: NMDP FHIR namespace conventions
 
-**Status:** Accepted  
+**Status:** Accepted. Identifier and code system namespaces are amended by ADR-0007 to match the Donor API.  
 **Date:** 2026-07-22
 
 ## Context

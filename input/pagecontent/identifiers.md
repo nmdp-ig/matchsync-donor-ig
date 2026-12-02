@@ -1,94 +1,70 @@
 # Identifiers
 
-This page describes the identifier systems used in the NMDP Donor Patient IG, their cardinality, and PHI sensitivity classification.
+This page describes the identifier systems the Donor API returns, where each appears, and its PHI sensitivity. All systems use the `http://nmdp.org/identifier/` namespace.
 
-NMDP uses two distinct source identifiers to identify a subject: the **Donor ID** (`source-id`) identifies a donor, and the **CBU ID** (`cbu-source-id`) identifies a cord blood unit.
+## Identifier systems by resource
 
-## Identifier Systems on NMDPDonorPatient
-
-The [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.html) profile requires at least one identifier and defines two named slices:
+### Donor Patient ([NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.html))
 
 | Identifier | System URI | Cardinality | Example Value | PHI Sensitivity |
 |------------|-----------|-------------|---------------|-----------------|
-| GRID | `http://nmdp.org/identifier/grid` | 1..1 (MS) | `6939DKM001392612726` | Direct identifier |
-| Donor ID (source-id) | `http://nmdp.org/identifier/source-id` | 0..1 (MS) | `SRC-77412` | Indirect identifier |
+| GRID | `http://nmdp.org/identifier/grid` | 0..1 (MS) | `6939DKM001392612726` | Direct identifier |
+| Donor source ID | `http://nmdp.org/identifier/source-id` | 0..* (MS) | `9999999` | Indirect identifier |
 
-The identifier slice is `open`, allowing additional identifier systems beyond the two named slices.
+On the `grid` path `Patient.id` is the GRID and the GRID identifier is returned. On the `rid` path an associated donor has the enterprise GUID as `Patient.id` and no identifier. A source ID is returned only when the ESB identifier has qualifier `1` and a business-partner GUID other than the sentinel value `f5a66cb513c143128c388adc51e2d531` (compared case-insensitively).
 
-## Identifier Systems on NMDPCBUPatient
-
-The [NMDPCBUPatient](StructureDefinition-nmdp-cbu-patient.html) profile requires at least one identifier and defines three named slices:
+### CBU Patient ([NMDPCBUPatient](StructureDefinition-nmdp-cbu-patient.html))
 
 | Identifier | System URI | Cardinality | Example Value | PHI Sensitivity |
 |------------|-----------|-------------|---------------|-----------------|
-| CBU ID (cbu-source-id) | `http://nmdp.org/identifier/cbu-source-id` | 1..1 (MS) | `CBU-SRC-20180415-001` | Indirect identifier |
-| CBU Registry ID | `http://nmdp.org/identifier/cbu-registry-id` | 0..1 (MS) | `REG-CBU-887744` | Indirect identifier |
-| Cord Blood Bank ID | `http://nmdp.org/identifier/cbb-id` | 0..1 (MS) | `CBB-1042` | Internal use |
+| CBU source ID | `http://nmdp.org/identifier/cbu-source-id` | 0..1 (MS) | `994344845` | Indirect identifier |
+| Source ID | `http://nmdp.org/identifier/source-id` | 0..* (MS) | | Indirect identifier |
 
-## Identifier Descriptions
+On the `cbuid` path `Patient.id` is the CBU source ID and the same value is returned as the identifier. On the `rid` path an associated CBU has the enterprise GUID as `Patient.id` and no `cbu-source-id`. The source ID rule is the same as for donors.
 
-### Donor ID (source-id)
+### Recipient Patient ([NMDPRecipientPatient](StructureDefinition-nmdp-recipient-patient.html))
 
-The source identifier assigned to a donor in the originating NMDP registry. This is the NMDP identifier used to identify a **donor** (distinct from the CBU source ID used for cord blood units).
+| Identifier | System URI | Cardinality | Example Value | PHI Sensitivity |
+|------------|-----------|-------------|---------------|-----------------|
+| RID | `http://nmdp.org/identifier/rid` | 0..1 (MS) | `7216153` | Re-identification number |
+| Local ID | `http://nmdp.org/identifier/local-id` | 0..1 (MS) | `3228174` | Indirect identifier |
 
-- **System:** `http://nmdp.org/identifier/source-id`
-- **Assigned by:** NMDP
-- **Cardinality:** 0..1 (optional but must-support)
+`Patient.id` is the recipient enterprise GUID. For recipients the sentinel rule is inverted. For an ESB identifier with qualifier `1`, the sentinel business-partner GUID gives the RID and any other GUID gives the local ID.
 
-### CBU ID (cbu-source-id)
+### Orders ([NMDPDonorOrder](StructureDefinition-nmdp-donor-order.html), [NMDPCBUOrder](StructureDefinition-nmdp-cbu-order.html))
 
-The source identifier assigned to a **cord blood unit** in the originating NMDP registry. This is the NMDP identifier used to identify a CBU (distinct from the donor source ID). It is required on the [NMDPCBUPatient](StructureDefinition-nmdp-cbu-patient.html) profile.
+| Identifier | System URI | Cardinality | Description |
+|------------|-----------|-------------|-------------|
+| MatchSource order number | `http://nmdp.org/identifier/matchsource-order` | 0..1 (MS) | The order number from the ESB order header |
+| Recipient GUID (reference only) | `http://nmdp.org/identifier/recipient-guid` | n/a | Used inside `ServiceRequest.subject.identifier` for a logical recipient reference. It is not an identifier on a resource. |
 
-- **System:** `http://nmdp.org/identifier/cbu-source-id`
-- **Assigned by:** NMDP
-- **Cardinality:** 1..1 (required on NMDPCBUPatient)
+## Other systems not returned by the API
 
-### GRID (Global Registration Identifier for Donors)
-
-The NMDP GRID — a globally unique identifier that follows the donor across NMDP systems and orders.
-
-- **System:** `http://nmdp.org/identifier/grid`
-- **Format:** 19-character ISBT 128 identifier composed of a 4-digit Issuing Organization Number (ION), a donor registration number, and check characters, e.g. `6939DKM001392612726`
-- **Assigned by:** NMDP
-- **Cardinality:** 0..1 (optional but must-support)
-
-## Additional Identifier Systems (aliases.fsh)
-
-The following identifier systems are defined in `aliases.fsh` for use in related profiles and future IG expansion:
-
-| Identifier | System URI | Description |
-|------------|-----------|-------------|
-| CBU ID | `http://terminology.nmdp.org/identifier/cbu` | Cord Blood Unit identifier |
-| Recipient ID | `http://terminology.nmdp.org/identifier/recipient` | Transplant recipient identifier |
-| Local ID | `http://terminology.nmdp.org/identifier/local-id` | Center-specific local identifier |
-| Order ID | `http://terminology.nmdp.org/identifier/order` | Search/workup order identifier |
-| HML ID | `http://terminology.nmdp.org/identifier/hmlid` | HML message identifier |
-| Specimen ID | `http://terminology.nmdp.org/identifier/specimen` | Specimen identifier |
-| CIBMTR CRID | `http://terminology.cibmtr.org/identifier/CRID` | CIBMTR Center Research ID |
+The earlier `terminology.nmdp.org` identifier aliases (donor, cbu, recipient, order, hmlid, specimen), the CBU registry ID, the cord blood bank ID and the CIBMTR CRID were removed from this IG because the Donor API does not return them.
 
 ## PHI Sensitivity
 
-Implementers **MUST** handle donor identifiers according to their PHI classification:
+Implementers **MUST** handle donor identifiers according to their PHI classification.
 
-### Indirect Identifier — Donor ID / CBU ID (source IDs)
+### Indirect Identifier: source IDs
 
-The Donor ID (`source-id`) and CBU ID (`cbu-source-id`) are classified as **indirect identifiers**. On their own, they do not identify an individual. However, when combined with demographic information (name, date of birth, address), they become Protected Health Information (PHI) under HIPAA.
+The Donor source ID (`source-id`) and CBU source ID (`cbu-source-id`) are indirect identifiers. On their own they do not identify an individual. Combined with demographic information they become Protected Health Information (PHI) under HIPAA.
 
-- On its own: Not PHI
+- On its own: not PHI
 - Combined with demographics: PHI
-- Access control: Standard system-level access controls
+- Access control: standard system-level access controls
 
-### Direct Identifier — GRID
+### Direct Identifier: GRID
 
-The GRID is classified as a **direct patient identifier**. Because it is globally unique to a single individual and can be used to re-identify a person across registries, it is always considered PHI regardless of context.
+The GRID is a direct patient identifier. It is globally unique to one individual and can re-identify a person across registries, so it is always PHI.
 
 - Always PHI regardless of accompanying data
-- Access control: Requires appropriate authorization and audit logging
-- Transmission: Must be encrypted in transit and at rest
+- Access control: requires appropriate authorization and audit logging
+- Transmission: must be encrypted in transit and at rest
 
 ### Implementation Guidance
 
-1. **Logging:** Never log GRID values in plain text. Donor IDs and CBU IDs may be logged for operational purposes but should be excluded from broadly accessible log aggregation.
-2. **API responses:** Include identifiers only when the consumer has appropriate authorization. Consider identifier-specific scoping in SMART on FHIR access tokens.
-3. **Storage:** All identifier types should be encrypted at rest in production systems.
-4. **De-identification:** When de-identifying data for research, the Donor ID, CBU ID, and GRID must be removed or replaced with opaque tokens.
+1. **Logging:** Never log GRID values in plain text. Source IDs may be logged for operational purposes but should be excluded from broadly accessible log aggregation.
+2. **API responses:** Include identifiers only when the consumer has appropriate authorization.
+3. **Storage:** Encrypt all identifier types at rest in production systems.
+4. **De-identification:** When de-identifying data for research, remove the source IDs, GRID and RID or replace them with opaque tokens.
