@@ -10,7 +10,7 @@
   <name value="NMDPDonorStatusVS"/>
   <title value="NMDP Donor Status ValueSet"/>
   <status value="draft"/>
-  <date value="2026-11-24T17:50:22+00:00"/>
+  <date value="2026-12-02T22:28:59+00:00"/>
   <publisher value="National Marrow Donor Program (NMDP)"/>
   <contact>
     <name value="National Marrow Donor Program (NMDP)"/>
@@ -23,7 +23,7 @@
       <value value="fhir@nmdp.org"/>
     </telecom>
   </contact>
-  <description value="All registry status codes for NMDP registered donors. Maps to ODS&#xA;enterprise donor status values (AV, TU, AC, DE)."/>
+  <description value="All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA)."/>
   <jurisdiction>
     <coding>
       <system value="urn:iso:std:iso:3166"/>

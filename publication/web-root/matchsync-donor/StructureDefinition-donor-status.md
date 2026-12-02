@@ -8,10 +8,10 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:DonorStatus |
+| *Official URL*:http://fhir.nmdp.org/StructureDefinition/donor-status | *Version*:0.1.0 |
+| Draft as of 2026-12-02 | *Computable Name*:DonorStatus |
 
-The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable').
+The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'.
 
 **Context of Use**
 
@@ -42,12 +42,12 @@ Other representations of profile: [CSV](StructureDefinition-donor-status.csv), [
 {
   "resourceType" : "StructureDefinition",
   "id" : "donor-status",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status",
+  "url" : "http://fhir.nmdp.org/StructureDefinition/donor-status",
   "version" : "0.1.0",
   "name" : "DonorStatus",
   "title" : "Donor Status",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -60,7 +60,7 @@ Other representations of profile: [CSV](StructureDefinition-donor-status.csv), [
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable').",
+  "description" : "The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -88,7 +88,7 @@ Other representations of profile: [CSV](StructureDefinition-donor-status.csv), [
       "id" : "Extension",
       "path" : "Extension",
       "short" : "Donor Status",
-      "definition" : "The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable')."
+      "definition" : "The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'."
     },
     {
       "id" : "Extension.extension",
@@ -98,13 +98,13 @@ Other representations of profile: [CSV](StructureDefinition-donor-status.csv), [
     {
       "id" : "Extension.url",
       "path" : "Extension.url",
-      "fixedUri" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status"
+      "fixedUri" : "http://fhir.nmdp.org/StructureDefinition/donor-status"
     },
     {
       "id" : "Extension.value[x]",
       "path" : "Extension.value[x]",
-      "short" : "Donor registration status",
-      "definition" : "The current registration status of the donor in the NMDP registry as a human-readable string.",
+      "short" : "Donor registry status",
+      "definition" : "The current registry status of the donor as a lowercase string. See the NMDP Donor Status code system for the values the Donor API emits.",
       "min" : 1,
       "type" : [{
         "code" : "string"

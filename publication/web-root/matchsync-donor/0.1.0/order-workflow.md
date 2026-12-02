@@ -7,88 +7,45 @@
 
 # Order Workflow
 
-This page describes the donor order workflow — how transplant centers request donor workup and collection through the NMDP system, and how those orders are represented in FHIR.
+This page describes how the Donor API represents orders. Each order the caller's transplant center is authorized to see is returned as a [ServiceRequest](http://hl7.org/fhir/R4/servicerequest.html) in the response Bundle.
 
-## Overview
+## Which orders are returned
 
-When a transplant center identifies a potential donor match, it initiates a series of orders through NMDP to confirm compatibility and ultimately collect stem cells. Each order is represented as a [ServiceRequest](http://hl7.org/fhir/R4/servicerequest.html) resource conforming to the [`NMDPDonorOrder`](StructureDefinition-nmdp-donor-order.md) profile.
+The API reads the subject's orders from the ESB and keeps only those whose customer business-partner GUID belongs to one of the caller's transplant centers. The subject's Patient and Observations are returned only when at least one order remains. See the [Capability Statement](capability-statement.md).
 
-## Order Types
+## Donor orders
 
-The following order types are defined in the [`NMDPOrderTypeVS`](ValueSet-nmdp-order-type-vs.md) value set:
+[`NMDPDonorOrder`](StructureDefinition-nmdp-donor-order.md) is emitted only when the order's customer order has a line item with `serviceCode` `CT` (Confirmatory Typing). An order without a `CT` line item produces no donor ServiceRequest.
 
-| | | |
-| :--- | :--- | :--- |
-| `ct` | Confirmatory Typing | HLA confirmatory typing to verify initial typing results |
-| `idm` | Infectious Disease Markers | IDM testing required for donor clearance before collection |
-| `collection` | Collection | Generic stem cell collection order |
-| `pbsc` | Peripheral Blood Stem Cell | PBSC collection via apheresis |
-| `marrow` | Bone Marrow | Bone marrow harvest collection |
+| | |
+| :--- | :--- |
+| `status`/`intent` | Fixed to`active`and`order`. The ESB`orderStatusCode`is not mapped. |
+| `identifier` | The order number from the customer order header, or from the fulfillment header when absent. System`http://nmdp.org/identifier/matchsource-order`. |
+| `code` | `CT`, "Confirmatory Typing" |
+| `authoredOn` | The customer order open date, or the entry date when absent. Date only. |
+| `occurrenceDateTime` | The earliest fulfillment order tracking date whose`serviceCode`is`TB`. Date only. Omitted if none. |
+| `subject`and`performer` | See below |
 
-## Typical Order Sequence
+## CBU orders
 
-A donor workup follows this general sequence:
+[`NMDPCBUOrder`](StructureDefinition-nmdp-cbu-order.md) is emitted once per order. The `code` is the first non-blank `serviceCode` on the customer order line items, then on the fulfillment order line items. It is not limited to `CT`. The `occurrenceDateTime` is the earliest fulfillment tracking date of any service code.
 
-1. **Confirmatory Typing (CT)**— The transplant center requests repeat HLA typing to verify the donor's initial results match at high resolution.
-1. **Infectious Disease Markers (IDM)**— Once typing is confirmed, IDM testing screens the donor for transmissible infections (HIV, Hepatitis B/C, CMV, etc.).
-1. **Collection (PBSC or Marrow)**— After medical clearance, the transplant center requests the final stem cell collection, specifying the product type (peripheral blood via apheresis or bone marrow harvest).
+## Order type codes
 
-Each step is an independent ServiceRequest with its own lifecycle status. Orders progress through the standard FHIR [request status](http://hl7.org/fhir/R4/valueset-request-status.html) values: `draft` → `active` → `completed` (or `cancelled`/`revoked`).
+`ServiceRequest.code` uses the [NMDP Order Type code system](CodeSystem-nmdp-order-type.md) (`http://fhir.nmdp.org/CodeSystem/order-type`). The code is always the ESB `serviceCode`. The only code with a defined display is `CT`, "Confirmatory Typing". For any other service code, such as `FSRCH`, `TB` or `IDM`, the display is the code itself. Because the set of service codes is open, the code system is a fragment and the binding on the CBU order is extensible.
 
-## Profiles
+## Subject and performer
 
-### NMDPDonorOrder
-
-[`NMDPDonorOrder`](StructureDefinition-nmdp-donor-order.md) is the base profile for all donor orders. It constrains `ServiceRequest` with:
-
-* **identifier** — Required NMDP Order ID (`http://terminology.nmdp.org/identifier/order`)
-* **intent** — Fixed to `#order`
-* **code** — The order type, drawn from `NMDPOrderTypeVS` (extensible binding)
-* **subject** — The donor (`Patient` reference)
-* **authoredOn** — When the order was created
-* **requester** — The transplant center or practitioner initiating the order
-* **performer** — The donor center, collection center, or lab fulfilling the order
-
-### NMDPIDMOrder
-
-[`NMDPIDMOrder`](StructureDefinition-nmdp-idm-order.md) is a child profile that extends `NMDPDonorOrder` specifically for Infectious Disease Marker testing. It adds:
-
-* **code** — Fixed to `NMDPOrderTypeCS#idm`
-* **specimen** — References to blood specimens collected for IDM testing
-
-## Requester vs. Performer
-
-The `requester` and `performer` roles clarify organizational responsibility:
+The recipient is not always in the Bundle, so the references depend on the entry point:
 
 | | | |
 | :--- | :--- | :--- |
-| `requester` | The organization or practitioner who initiated the order | Transplant center |
-| `performer` | The organization responsible for executing the order | Donor center, collection center, or testing lab |
-
-In the NMDP context, the transplant center caring for the patient (recipient) is typically the **requester**. NMDP coordinates with a **donor center** (for CT and IDM) or a **collection center** (for PBSC/Marrow) to perform the work.
-
-## ServiceRequest Lifecycle
-
-```
-┌─────────┐      ┌─────────┐      ┌───────────┐
-│  draft  │ ───► │ active  │ ───► │ completed │
-└─────────┘      └─────────┘      └───────────┘
-                      │
-                      ▼
-               ┌─────────────┐
-               │  cancelled  │
-               │  / revoked  │
-               └─────────────┘
-
-```
-
-* **draft** — Order created but not yet submitted
-* **active** — Order accepted and in progress
-* **completed** — Order fulfilled; results available
-* **cancelled / revoked** — Order withdrawn before or during execution
+| `grid`or`cbuid`, order has a`recipientGuid` | A logical reference:`type``Patient`and an`identifier`under`http://nmdp.org/identifier/recipient-guid` | The donor or CBU Patient in the Bundle |
+| `grid`or`cbuid`, no`recipientGuid` | The donor or CBU Patient in the Bundle | Omitted |
+| `rid` | The recipient Patient in the Bundle | The donor or CBU Patient in the Bundle |
 
 ## Examples
 
-* [`ExampleDonorOrder`](ServiceRequest-ExampleDonorOrder.md) — A confirmatory typing order
-* [`ExampleIDMOrder`](ServiceRequest-ExampleIDMOrder.md) — An IDM testing order
+* [`ExampleDonorOrder`](ServiceRequest-ExampleDonorOrder.md), a confirmatory typing order on the grid path
+* [`ExampleCBUOrder`](ServiceRequest-ExampleCBUOrder.md), a CBU order on the rid path
 

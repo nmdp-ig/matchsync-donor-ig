@@ -8,21 +8,19 @@
 
 Profile: [NMDP Donor Patient](StructureDefinition-nmdp-donor-patient.md)
 
-Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)
+Anonymous Patient Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)
 
 -------
 
 | | |
 | :--- | :--- |
-| Links: | * Managing Organization: [Organization Minneapolis Blood Center](Organization-ExampleNMDPDonorCenter.md)
- |
 | US Core Ethnicity Extension: | * ombCategory: [CDC Race and Ethnicity: 2186-5](http://terminology.hl7.org/5.0.0/CodeSystem-CDCREC.html#CDCREC-2186-5) (Not Hispanic or Latino)
 * text: Not Hispanic or Latino
  |
+| [Donor Status](StructureDefinition-donor-status.md) | available |
 | US Core Race Extension: | * ombCategory: [CDC Race and Ethnicity: 2106-3](http://terminology.hl7.org/5.0.0/CodeSystem-CDCREC.html#CDCREC-2106-3) (White)
 * text: White
  |
-| [Donor Status](StructureDefinition-donor-status.md) | Available |
 
 
 
@@ -36,8 +34,8 @@ Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM0
     "profile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"]
   },
   "extension" : [{
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status",
-    "valueString" : "Available"
+    "url" : "http://fhir.nmdp.org/StructureDefinition/donor-status",
+    "valueString" : "available"
   },
   {
     "extension" : [{
@@ -73,15 +71,8 @@ Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM0
     "system" : "http://nmdp.org/identifier/grid",
     "value" : "6939DKM001392612726"
   }],
-  "name" : [{
-    "family" : "Reynolds",
-    "given" : ["Marcus"]
-  }],
   "gender" : "male",
-  "birthDate" : "1985-03-15",
-  "managingOrganization" : {
-    "reference" : "Organization/ExampleNMDPDonorCenter"
-  }
+  "birthDate" : "1985-03-15"
 }
 
 ```

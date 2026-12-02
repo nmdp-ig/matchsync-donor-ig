@@ -9,10 +9,10 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-glstring-vs | *Version*:0.1.0 |
-| Active as of 2026-11-24 | *Computable Name*:NMDPGLStringVS |
+| Active as of 2026-12-02 | *Computable Name*:NMDPGLStringVS |
 
  
-Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A**01:01:01:01+HLA-A**01:02). 
+GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A**02:RNFK or HLA-DRB1**03:UXPE+HLA-DRB1*04:UZPN). 
 
  **References** 
 
@@ -52,7 +52,7 @@ No Expansion for this valueset (Unknown Code System)
   "name" : "NMDPGLStringVS",
   "title" : "GL String Code Value Set",
   "status" : "active",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -65,7 +65,7 @@ No Expansion for this valueset (Unknown Code System)
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A*01:01:01:01+HLA-A*01:02).",
+  "description" : "GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A*02:RNFK or HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN).",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",

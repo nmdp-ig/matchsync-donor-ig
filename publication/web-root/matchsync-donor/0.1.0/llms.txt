@@ -17,24 +17,22 @@
 
 ### CodeSystems
 
-* [NMDP Center Type](CodeSystem-nmdp-center-type.md)
 * [NMDP CMV Status Code System](CodeSystem-nmdp-cmv-status.md)
 * [NMDP Donor Status](CodeSystem-nmdp-donor-status.md)
+* [NMDP Hemoglobinopathy Screening Code System](CodeSystem-nmdp-hemoglobinopathy-screening.md)
 * [NMDP HLA Gene Name Code System](CodeSystem-nmdp-hla-gene-name.md)
 * [NMDP Order Type Code System](CodeSystem-nmdp-order-type.md)
-* [NMDP Specimen Type Code System](CodeSystem-nmdp-specimen-type.md)
 
 ### ValueSets
 
 * [ABO/Rh Blood Type Value Set](ValueSet-nmdp-abo-rh-type-vs.md)
-* [NMDP Center Type ValueSet](ValueSet-nmdp-center-type-vs.md)
 * [NMDP CMV Status Value Set](ValueSet-nmdp-cmv-status-vs.md)
 * [NMDP Donor Status ValueSet](ValueSet-nmdp-donor-status-vs.md)
 * [GL String Code Value Set](ValueSet-nmdp-glstring-vs.md)
+* [NMDP Hemoglobinopathy Screening Value Set](ValueSet-nmdp-hemoglobinopathy-screening-vs.md)
 * [NMDP HLA Gene Name Value Set](ValueSet-nmdp-hla-gene-name-vs.md)
 * [NMDP HLA Locus LOINC Value Set](ValueSet-nmdp-hla-locus-loinc-vs.md)
 * [NMDP Order Type Value Set](ValueSet-nmdp-order-type-vs.md)
-* [NMDP Specimen Type Value Set](ValueSet-nmdp-specimen-type-vs.md)
 
 ### Resource Profiles
 
@@ -46,11 +44,9 @@
 * [NMDP CMV Observation](StructureDefinition-nmdp-cmv-observation.md)
 * [NMDP Donor Order](StructureDefinition-nmdp-donor-order.md)
 * [NMDP Donor Patient](StructureDefinition-nmdp-donor-patient.md)
-* [NMDP Donor Specimen](StructureDefinition-nmdp-donor-specimen.md)
-* [NMDP Hemoglobin Observation](StructureDefinition-nmdp-hemoglobin-observation.md)
+* [NMDP Hemoglobinopathy Screening Observation](StructureDefinition-nmdp-hemoglobinopathy-observation.md)
 * [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.md)
-* [NMDP IDM Order](StructureDefinition-nmdp-idm-order.md)
-* [NMDP Organization](StructureDefinition-nmdp-organization.md)
+* [NMDP Recipient Patient](StructureDefinition-nmdp-recipient-patient.md)
 
 ### Extensions
 
@@ -67,7 +63,7 @@
 
 ### Examples
 
-* [ExampleCBUHemoglobin (Observation)](Observation-ExampleCBUHemoglobin.md)
+* [ExampleCBUHemoglobinopathy (Observation)](Observation-ExampleCBUHemoglobinopathy.md)
 * [ExampleDonorABORh (Observation)](Observation-ExampleDonorABORh.md)
 * [ExampleDonorBodyWeight (Observation)](Observation-ExampleDonorBodyWeight.md)
 * [ExampleDonorCMV (Observation)](Observation-ExampleDonorCMV.md)
@@ -75,7 +71,6 @@
 * [ExampleHLAGenotypeB (Observation)](Observation-ExampleHLAGenotypeB.md)
 * [ExampleHLAGenotypeC (Observation)](Observation-ExampleHLAGenotypeC.md)
 * [ExampleHLAGenotypeDRB1 (Observation)](Observation-ExampleHLAGenotypeDRB1.md)
-* [Minneapolis Blood Center (Organization)](Organization-ExampleNMDPDonorCenter.md)
 * [ExampleCBUPatient (Patient)](Patient-ExampleCBUPatient.md)
 * [ExampleDeceasedDonor (Patient)](Patient-ExampleDeceasedDonor.md)
 * [ExampleDeferredDonor (Patient)](Patient-ExampleDeferredDonor.md)
@@ -85,5 +80,3 @@
 * [ExampleRecipientPatient (Patient)](Patient-ExampleRecipientPatient.md)
 * [ExampleCBUOrder (ServiceRequest)](ServiceRequest-ExampleCBUOrder.md)
 * [ExampleDonorOrder (ServiceRequest)](ServiceRequest-ExampleDonorOrder.md)
-* [ExampleIDMOrder (ServiceRequest)](ServiceRequest-ExampleIDMOrder.md)
-* [ExampleDonorSpecimen (Specimen)](Specimen-ExampleDonorSpecimen.md)

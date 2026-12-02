@@ -13,6 +13,13 @@
   "name" : "NMDPDonorStatusCS"
 },
 {
+  "id" : "nmdp-hemoglobinopathy-screening",
+  "type" : "CodeSystem",
+  "url" : "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code",
+  "version" : "0.1.0",
+  "name" : "NMDPHemoglobinopathyScreeningCS"
+},
+{
   "id" : "nmdp-order-type",
   "type" : "CodeSystem",
   "url" : "http://fhir.nmdp.org/CodeSystem/order-type",
@@ -20,18 +27,25 @@
   "name" : "NMDPOrderTypeCS"
 },
 {
-  "id" : "NMDPDonorAPICapabilityStatement",
-  "type" : "CapabilityStatement",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/CapabilityStatement/nmdp-donor-api",
+  "id" : "cbu-status",
+  "type" : "StructureDefinition",
+  "url" : "http://fhir.nmdp.org/StructureDefinition/cbu-status",
   "version" : "0.1.0",
-  "name" : "NMDPDonorAPICapabilityStatement"
+  "name" : "CBUStatus"
 },
 {
-  "id" : "nmdp-center-type",
-  "type" : "CodeSystem",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type",
+  "id" : "donor-status",
+  "type" : "StructureDefinition",
+  "url" : "http://fhir.nmdp.org/StructureDefinition/donor-status",
   "version" : "0.1.0",
-  "name" : "NMDPCenterTypeCS"
+  "name" : "DonorStatus"
+},
+{
+  "id" : "NMDPDonorAPICapabilityStatement",
+  "type" : "CapabilityStatement",
+  "url" : "http://fhir.nmdp.org/ig/donor-patient/CapabilityStatement/NMDPDonorAPICapabilityStatement",
+  "version" : "0.1.0",
+  "name" : "NMDPDonorAPICapabilityStatement"
 },
 {
   "id" : "nmdp.fhir.donor-patient",
@@ -39,20 +53,6 @@
   "url" : "http://fhir.nmdp.org/ig/donor-patient/ImplementationGuide/nmdp.fhir.donor-patient",
   "version" : "0.1.0",
   "name" : "NMDPDonorPatient"
-},
-{
-  "id" : "cbu-status",
-  "type" : "StructureDefinition",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status",
-  "version" : "0.1.0",
-  "name" : "CBUStatus"
-},
-{
-  "id" : "donor-status",
-  "type" : "StructureDefinition",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status",
-  "version" : "0.1.0",
-  "name" : "DonorStatus"
 },
 {
   "id" : "matchsync-donor-patient",
@@ -111,18 +111,11 @@
   "name" : "NMDPDonorPatient"
 },
 {
-  "id" : "nmdp-donor-specimen",
+  "id" : "nmdp-hemoglobinopathy-observation",
   "type" : "StructureDefinition",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen",
+  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation",
   "version" : "0.1.0",
-  "name" : "NMDPDonorSpecimen"
-},
-{
-  "id" : "nmdp-hemoglobin-observation",
-  "type" : "StructureDefinition",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation",
-  "version" : "0.1.0",
-  "name" : "NMDPHemoglobinObservation"
+  "name" : "NMDPHemoglobinopathyObservation"
 },
 {
   "id" : "nmdp-hla-genotype",
@@ -132,18 +125,11 @@
   "name" : "NMDPHLAGenotype"
 },
 {
-  "id" : "nmdp-idm-order",
+  "id" : "nmdp-recipient-patient",
   "type" : "StructureDefinition",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order",
+  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient",
   "version" : "0.1.0",
-  "name" : "NMDPIDMOrder"
-},
-{
-  "id" : "nmdp-organization",
-  "type" : "StructureDefinition",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization",
-  "version" : "0.1.0",
-  "name" : "NMDPOrganization"
+  "name" : "NMDPRecipientPatient"
 },
 {
   "id" : "nmdp-abo-rh-type-vs",
@@ -151,13 +137,6 @@
   "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-abo-rh-type-vs",
   "version" : "0.1.0",
   "name" : "NMDPABORhTypeVS"
-},
-{
-  "id" : "nmdp-center-type-vs",
-  "type" : "ValueSet",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-center-type-vs",
-  "version" : "0.1.0",
-  "name" : "NMDPCenterTypeVS"
 },
 {
   "id" : "nmdp-cmv-status-vs",
@@ -181,6 +160,13 @@
   "name" : "NMDPGLStringVS"
 },
 {
+  "id" : "nmdp-hemoglobinopathy-screening-vs",
+  "type" : "ValueSet",
+  "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs",
+  "version" : "0.1.0",
+  "name" : "NMDPHemoglobinopathyScreeningVS"
+},
+{
   "id" : "nmdp-hla-gene-name-vs",
   "type" : "ValueSet",
   "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hla-gene-name-vs",
@@ -202,23 +188,9 @@
   "name" : "NMDPOrderTypeVS"
 },
 {
-  "id" : "nmdp-specimen-type-vs",
-  "type" : "ValueSet",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-specimen-type-vs",
-  "version" : "0.1.0",
-  "name" : "NMDPSpecimenTypeVS"
-},
-{
   "id" : "nmdp-hla-gene-name",
   "type" : "CodeSystem",
   "url" : "http://terminology.nmdp.org/codesystem/hla-gene-name",
   "version" : "0.1.0",
   "name" : "NMDPHLAGeneNameCS"
-},
-{
-  "id" : "nmdp-specimen-type",
-  "type" : "CodeSystem",
-  "url" : "http://terminology.nmdp.org/codesystem/specimen-type",
-  "version" : "0.1.0",
-  "name" : "NMDPSpecimenTypeCS"
 }]

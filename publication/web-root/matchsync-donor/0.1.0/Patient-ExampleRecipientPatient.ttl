@@ -10,31 +10,23 @@
   fhir:Resource.id [ fhir:value "ExampleRecipientPatient"] ;
   fhir:Resource.meta [
      fhir:Meta.profile [
-       fhir:value "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient" ;
+       fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient" ;
        fhir:index 0 ;
-       fhir:link <http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient>
+       fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient>
      ]
   ] ;
   fhir:DomainResource.text [
      fhir:Narrative.status [ fhir:value "generated" ] ;
-     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Patient ExampleRecipientPatient</b></p><a name=\"ExampleRecipientPatient\"> </a><a name=\"hcExampleRecipientPatient\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html\">US Core Patient Profile</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Maria Garcia  Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#RID-9988776)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Other Id (see the one above)\">Other Id:</td><td colspan=\"3\"><code>http://nmdp.org/identifier/local-id</code>/TC-LOCAL-44321</td></tr></table></div>"
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Patient ExampleRecipientPatient</b></p><a name=\"ExampleRecipientPatient\"> </a><a name=\"hcExampleRecipientPatient\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-nmdp-recipient-patient.html\">NMDP Recipient Patient</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Anonymous Patient Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#7216153)</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Other Id (see the one above)\">Other Id:</td><td colspan=\"3\"><code>http://nmdp.org/identifier/local-id</code>/3228174</td></tr></table></div>"
   ] ;
   fhir:Patient.identifier [
      fhir:index 0 ;
      fhir:Identifier.system [ fhir:value "http://nmdp.org/identifier/rid" ] ;
-     fhir:Identifier.value [ fhir:value "RID-9988776" ]
+     fhir:Identifier.value [ fhir:value "7216153" ]
   ], [
      fhir:index 1 ;
      fhir:Identifier.system [ fhir:value "http://nmdp.org/identifier/local-id" ] ;
-     fhir:Identifier.value [ fhir:value "TC-LOCAL-44321" ]
-  ] ;
-  fhir:Patient.name [
-     fhir:index 0 ;
-     fhir:HumanName.family [ fhir:value "Garcia" ] ;
-     fhir:HumanName.given [
-       fhir:value "Maria" ;
-       fhir:index 0
-     ]
+     fhir:Identifier.value [ fhir:value "3228174" ]
   ] ;
   fhir:Patient.gender [ fhir:value "female"] ;
   fhir:Patient.birthDate [ fhir:value "1975-06-20"^^xsd:date] .

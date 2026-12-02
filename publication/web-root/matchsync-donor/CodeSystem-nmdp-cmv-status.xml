@@ -3,14 +3,14 @@
 <CodeSystem xmlns="http://hl7.org/fhir">
   <id value="nmdp-cmv-status"/>
   <text>
-    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem nmdp-cmv-status</b></p><a name="nmdp-cmv-status"> </a><a name="hcnmdp-cmv-status"> </a><p>This case-insensitive code system <code>http://fhir.nmdp.org/CodeSystem/cmv-status</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">Positive<a name="nmdp-cmv-status-Positive"> </a></td><td>CMV IgG antibody detected.</td></tr><tr><td style="white-space:nowrap">Negative<a name="nmdp-cmv-status-Negative"> </a></td><td>CMV IgG antibody not detected.</td></tr><tr><td style="white-space:nowrap">Inconclusive<a name="nmdp-cmv-status-Inconclusive"> </a></td><td>CMV IgG antibody test result is inconclusive.</td></tr><tr><td style="white-space:nowrap">Untested<a name="nmdp-cmv-status-Untested"> </a></td><td>CMV IgG antibody testing has not been performed.</td></tr></table></div>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem nmdp-cmv-status</b></p><a name="nmdp-cmv-status"> </a><a name="hcnmdp-cmv-status"> </a><p>This case-insensitive code system <code>http://fhir.nmdp.org/CodeSystem/cmv-status</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">Positive<a name="nmdp-cmv-status-Positive"> </a></td><td>CMV IgG antibody detected (ESB code: P).</td></tr><tr><td style="white-space:nowrap">Negative<a name="nmdp-cmv-status-Negative"> </a></td><td>CMV IgG antibody not detected (ESB code: N).</td></tr></table></div>
   </text>
   <url value="http://fhir.nmdp.org/CodeSystem/cmv-status"/>
   <version value="0.1.0"/>
   <name value="NMDPCMVStatusCS"/>
   <title value="NMDP CMV Status Code System"/>
   <status value="active"/>
-  <date value="2026-11-24T17:50:22+00:00"/>
+  <date value="2026-12-02T22:28:59+00:00"/>
   <publisher value="National Marrow Donor Program (NMDP)"/>
   <contact>
     <name value="National Marrow Donor Program (NMDP)"/>
@@ -23,7 +23,7 @@
       <value value="fhir@nmdp.org"/>
     </telecom>
   </contact>
-  <description value="Text-based status codes for CMV IgG antibody presence in donor and CBU testing."/>
+  <description value="Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted."/>
   <jurisdiction>
     <coding>
       <system value="urn:iso:std:iso:3166"/>
@@ -33,25 +33,15 @@
   </jurisdiction>
   <caseSensitive value="false"/>
   <content value="complete"/>
-  <count value="4"/>
+  <count value="2"/>
   <concept>
     <code value="Positive"/>
     <display value="Positive"/>
-    <definition value="CMV IgG antibody detected."/>
+    <definition value="CMV IgG antibody detected (ESB code: P)."/>
   </concept>
   <concept>
     <code value="Negative"/>
     <display value="Negative"/>
-    <definition value="CMV IgG antibody not detected."/>
-  </concept>
-  <concept>
-    <code value="Inconclusive"/>
-    <display value="Inconclusive"/>
-    <definition value="CMV IgG antibody test result is inconclusive."/>
-  </concept>
-  <concept>
-    <code value="Untested"/>
-    <display value="Untested"/>
-    <definition value="CMV IgG antibody testing has not been performed."/>
+    <definition value="CMV IgG antibody not detected (ESB code: N)."/>
   </concept>
 </CodeSystem>

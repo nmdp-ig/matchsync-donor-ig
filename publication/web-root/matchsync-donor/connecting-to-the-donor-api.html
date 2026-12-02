@@ -166,7 +166,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="#connecting-to-the-donor-api" id="markdown-toc-connecting-to-the-donor-api">Connecting to the Donor API</a>    <ul>
       <li><a href="#at-a-glance" id="markdown-toc-at-a-glance">At a Glance</a></li>
       <li><a href="#how-authorization-works" id="markdown-toc-how-authorization-works">How Authorization Works</a>        <ul>
-          <li><a href="#the-two-claim-model" id="markdown-toc-the-two-claim-model">The Two-Claim Model</a></li>
+          <li><a href="#the-authorization-claim" id="markdown-toc-the-authorization-claim">The Authorization Claim</a></li>
         </ul>
       </li>
       <li><a href="#connection-flow" id="markdown-toc-connection-flow">Connection Flow</a></li>
@@ -244,39 +244,26 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ol>
   <li><strong>Scopes</strong> decide <em>what a TC can do</em> — which FHIR resource types and operations (for example, reading and searching <code class="language-plaintext highlighter-rouge">Patient</code>) the token is permitted to use.</li>
-  <li><strong>The Transplant Center affiliation claim</strong> decides <em>what data a TC can see</em> — the API filters every response so a TC only receives donors and patients associated with its own center.</li>
+  <li><strong>The transplant-center role in the token</strong> decides <em>what data a TC can see</em>. The API reads the transplant-center roles from the token and returns only data tied to orders placed by those centers.</li>
 </ol>
 
-<p>Because these are separate controls, holding a valid token is never enough on its own to reach another center's data. Even a broad scope only returns records that the TC affiliation claim allows.</p>
+<p>Because these are separate controls, holding a valid token is never enough on its own to reach another center's data.</p>
 
-<h3 id="the-two-claim-model">The Two-Claim Model</h3>
+<h3 id="the-authorization-claim">The Authorization Claim</h3>
 
-<p>NMDP's Okta authorization servers carry <strong>two custom claims</strong> in the access token for the Donor API. This mirrors the pattern already used by other NMDP FHIR integrations (such as MatchSync Patient Import).</p>
+<p>The access token carries one custom claim that the API reads, <code class="language-plaintext highlighter-rouge">matchsync_donor_detail_authz_cc</code>. Its value is an array of role strings. A role of the following form grants read access for one transplant center, where <code class="language-plaintext highlighter-rouge">&lt;TC&gt;</code> is the center number:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Claim</th>
-      <th>Purpose</th>
-      <th>Example</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Authorization claim</td>
-      <td>Confirms the client is entitled to the Donor API and which access level it was granted. Derived from the client's assigned Okta scope and group membership.</td>
-      <td><code class="language-plaintext highlighter-rouge">authz_donor_fhir_client</code></td>
-    </tr>
-    <tr>
-      <td>TC affiliation claim</td>
-      <td>Identifies the transplant center (or centers) the client acts on behalf of. The API uses this to filter results.</td>
-      <td><code class="language-plaintext highlighter-rouge">tc_id: "TC-123"</code></td>
-    </tr>
-  </tbody>
-</table>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>l2_role_matchsync_donor_tc_&lt;TC&gt;_detail_read
+</code></pre></div></div>
 
-<p>A single physical TC that operates under <strong>multiple center IDs</strong> is supported by carrying multiple values in the TC affiliation claim. During onboarding, tell NMDP every center ID your application needs to act for so the claim is provisioned correctly.</p>
+<p>For example:</p>
 
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"matchsync_donor_detail_authz_cc"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="s2">"l2_role_matchsync_donor_tc_346_detail_read"</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Only the exact <code class="language-plaintext highlighter-rouge">_detail_read</code> suffix grants read access. A token with several such roles is authorized for each of those transplant centers. The API resolves each center number to a business-partner GUID and keeps only orders whose customer business-partner GUID matches one of them. A token with no such role gets a <code class="language-plaintext highlighter-rouge">403</code>. During onboarding, tell NMDP every center number your application needs to act for so the roles are provisioned.</p>
 <h2 id="connection-flow">Connection Flow</h2>
 
 <p>The end-to-end sequence for a TC application is:</p>
@@ -287,7 +274,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
         v
       Okta  (Authorization Server)
         |
-        |  2. Access token (JWT) with authorization claim + TC affiliation claim
+        |  2. Access token (JWT) with the transplant-center read role(s)
         v
 Transplant Center App
         |
@@ -296,7 +283,7 @@ Transplant Center App
    Donor API  (FHIR R4 server, behind the NMDP API gateway)
         |
         |  4. Gateway validates the token and scopes;
-        |     API reads the TC affiliation claim and filters the response
+        |     API reads the transplant-center roles and filters the response
         v
    FHIR response containing only the TC's own donors / patients
 </code></pre></div></div>
@@ -308,7 +295,7 @@ Transplant Center App
 <ul>
   <li>Create an Okta client and issue a <strong><code class="language-plaintext highlighter-rouge">client_id</code></strong> and <strong><code class="language-plaintext highlighter-rouge">client_secret</code></strong> unique to your center.</li>
   <li>Assign the Donor API <strong>scope(s)</strong> your application is entitled to.</li>
-  <li>Provision the <strong>TC affiliation claim</strong> with your center ID (or IDs).</li>
+  <li>Provision the <strong>transplant-center read role</strong> for each of your center numbers.</li>
   <li>Provide the <strong>token endpoint URL</strong> and the <strong>Donor API base URL</strong> for each environment (test and production).</li>
 </ul>
 
@@ -465,13 +452,13 @@ grant_type=client_credentials&amp;scope=p_matchsync_donor_detail_read
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<p>The <code class="language-plaintext highlighter-rouge">access_token</code> is a JWT. When decoded, its payload contains the authorization claim and the TC affiliation claim described above, along with standard fields such as <code class="language-plaintext highlighter-rouge">exp</code> (expiry) and the granted <code class="language-plaintext highlighter-rouge">scp</code> (scopes). Your application does not need to inspect the token to use it, but doing so is useful when troubleshooting.</p>
+<p>The <code class="language-plaintext highlighter-rouge">access_token</code> is a JWT. When decoded, its payload contains the authorization claim described above, along with standard fields such as <code class="language-plaintext highlighter-rouge">exp</code> (expiry) and the granted <code class="language-plaintext highlighter-rouge">scp</code> (scopes). Your application does not need to inspect the token to use it, but doing so is useful when troubleshooting.</p>
 
 <h2 id="step-3--call-the-donor-api">Step 3 — Call the Donor API</h2>
 
 <p>Include the token as a bearer credential on every request to the Donor API. The examples below use the Production environment; for Preprod, substitute the Preprod base URL.</p>
 
-<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">GET</span> <span class="nn">/msync_donor/1.0/fhir/r4/Patient?identifier=http://terminology.nmdp.org/identifier/donor-id|1234567</span> <span class="k">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">GET</span> <span class="nn">/msync_donor/1.0/fhir/r4/Patient?grid=6939DKM001392612726</span> <span class="k">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="p">:</span> <span class="s">api.nmdp.org</span>
 <span class="na">Authorization</span><span class="p">:</span> <span class="s">Bearer &lt;access_token&gt;</span>
 <span class="na">Accept</span><span class="p">:</span> <span class="s">application/fhir+json</span>
@@ -479,12 +466,12 @@ grant_type=client_credentials&amp;scope=p_matchsync_donor_detail_read
 
 <p>Equivalent <code class="language-plaintext highlighter-rouge">curl</code> request:</p>
 
-<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="s2">"https://api.nmdp.org/msync_donor/1.0/fhir/r4/Patient?identifier=http://terminology.nmdp.org/identifier/donor-id|1234567"</span> <span class="se">\</span>
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="s2">"https://api.nmdp.org/msync_donor/1.0/fhir/r4/Patient?grid=6939DKM001392612726"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: Bearer &lt;access_token&gt;"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Accept: application/fhir+json"</span>
 </code></pre></div></div>
 
-<p>The response contains only the records your center is authorized to see. A search that would match records belonging to another center simply omits those records rather than returning them.</p>
+<p>Send exactly one of <code class="language-plaintext highlighter-rouge">grid</code> (donor), <code class="language-plaintext highlighter-rouge">cbuid</code> (CBU) or <code class="language-plaintext highlighter-rouge">rid</code> (recipient). The response is a <code class="language-plaintext highlighter-rouge">Bundle</code> of type <code class="language-plaintext highlighter-rouge">collection</code>. It contains data only for subjects your center has an authorized order for. If there is none, the API returns a <code class="language-plaintext highlighter-rouge">200</code> with an empty Bundle, the same response it gives for an unknown subject. See the <a href="capability-statement.html">Capability Statement</a>.</p>
 
 <h2 id="token-lifecycle-and-reuse">Token Lifecycle and Reuse</h2>
 
@@ -511,14 +498,24 @@ grant_type=client_credentials&amp;scope=p_matchsync_donor_detail_read
       <td><code class="language-plaintext highlighter-rouge">grant_type</code>, <code class="language-plaintext highlighter-rouge">Content-Type</code>, and scope formatting</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">400 Bad Request</code> (from the Donor API)</td>
+      <td>None of <code class="language-plaintext highlighter-rouge">rid</code>, <code class="language-plaintext highlighter-rouge">grid</code>, <code class="language-plaintext highlighter-rouge">cbuid</code> was sent, or <code class="language-plaintext highlighter-rouge">grid</code> and <code class="language-plaintext highlighter-rouge">cbuid</code> were combined</td>
+      <td>The query parameters</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">401 Unauthorized</code></td>
       <td>Missing, expired, or invalid token</td>
       <td>That the <code class="language-plaintext highlighter-rouge">Authorization: Bearer</code> header is present and the token has not expired; request a new token</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">403 Forbidden</code></td>
-      <td>Token is valid but the operation or record is not permitted</td>
-      <td>Whether the request needs a scope you were not granted, or targets data outside your TC affiliation</td>
+      <td>Token is valid but has no transplant-center read role</td>
+      <td>That the <code class="language-plaintext highlighter-rouge">matchsync_donor_detail_authz_cc</code> claim holds an <code class="language-plaintext highlighter-rouge">l2_role_matchsync_donor_tc_&lt;TC&gt;_detail_read</code> role</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">502 / 503</code></td>
+      <td>An upstream dependency failed</td>
+      <td>Retry later</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">429 Too Many Requests</code></td>
@@ -528,7 +525,7 @@ grant_type=client_credentials&amp;scope=p_matchsync_donor_detail_read
   </tbody>
 </table>
 
-<p>A <code class="language-plaintext highlighter-rouge">403</code> is expected — not an error to route around — when a request reaches beyond a center's authorized scope or data. The Donor API returns a FHIR <code class="language-plaintext highlighter-rouge">OperationOutcome</code> in the response body describing the reason.</p>
+<p>A <code class="language-plaintext highlighter-rouge">403</code> is expected — not an error to route around — when the token has no transplant-center read role. The Donor API returns a FHIR <code class="language-plaintext highlighter-rouge">OperationOutcome</code> in the response body describing the reason.</p>
 
 <h2 id="security-requirements-for-transplant-centers">Security Requirements for Transplant Centers</h2>
 
@@ -543,7 +540,7 @@ grant_type=client_credentials&amp;scope=p_matchsync_donor_detail_read
 
 <ul>
   <li><a href="security-and-privacy.html">Security and Privacy</a> — data sensitivity classification, TC-scoped authorization policy, transport security, and audit requirements.</li>
-  <li><a href="identifiers.html">Identifiers</a> — the identifier systems (Donor ID, GRID, Center ID) you will use in search parameters.</li>
+  <li><a href="identifiers.html">Identifiers</a> — the identifier systems (GRID, CBU source ID, RID) you will use in the query parameters.</li>
   <li><a href="order-workflow.html">Order Workflow</a> — how orders relate to the donors and patients returned by the API.</li>
   <li><a href="capability-statement.html">Capability Statement</a> — the FHIR interactions the Donor API server supports.</li>
 </ul>
@@ -567,7 +564,7 @@ grant_type=client_credentials&amp;scope=p_matchsync_donor_detail_read
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

@@ -9,10 +9,10 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/CodeSystem/order-type | *Version*:0.1.0 |
-| Active as of 2026-11-24 | *Computable Name*:NMDPOrderTypeCS |
+| Active as of 2026-12-02 | *Computable Name*:NMDPOrderTypeCS |
 
  
-Codes identifying the type of donor or CBU workup order in the NMDP system. 
+Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data. The code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other serviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because that set is open-ended, this code system is a fragment and lists only the confirmed entries. 
 
  This Code system is referenced in the content logical definition of the following value sets: 
 
@@ -31,7 +31,7 @@ Codes identifying the type of donor or CBU workup order in the NMDP system.
   "name" : "NMDPOrderTypeCS",
   "title" : "NMDP Order Type Code System",
   "status" : "active",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -44,7 +44,7 @@ Codes identifying the type of donor or CBU workup order in the NMDP system.
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "Codes identifying the type of donor or CBU workup order in the NMDP system.",
+  "description" : "Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.\nThe code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other\nserviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because\nthat set is open-ended, this code system is a fragment and lists only the confirmed entries.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -53,52 +53,11 @@ Codes identifying the type of donor or CBU workup order in the NMDP system.
     }]
   }],
   "caseSensitive" : true,
-  "content" : "complete",
-  "count" : 9,
+  "content" : "fragment",
   "concept" : [{
-    "code" : "confirmatory-typing",
+    "code" : "CT",
     "display" : "Confirmatory Typing",
-    "definition" : "HLA confirmatory typing order to verify initial typing results."
-  },
-  {
-    "code" : "idm",
-    "display" : "Infectious Disease Markers",
-    "definition" : "Infectious disease marker testing order for donor clearance."
-  },
-  {
-    "code" : "collection",
-    "display" : "Collection",
-    "definition" : "Generic stem cell collection order."
-  },
-  {
-    "code" : "pbsc",
-    "display" : "Peripheral Blood Stem Cell",
-    "definition" : "Peripheral blood stem cell collection via apheresis."
-  },
-  {
-    "code" : "marrow",
-    "display" : "Bone Marrow",
-    "definition" : "Bone marrow harvest collection."
-  },
-  {
-    "code" : "A-HR",
-    "display" : "HLA-A High Resolution",
-    "definition" : "HLA-A high resolution typing order for CBU."
-  },
-  {
-    "code" : "B-HR",
-    "display" : "HLA-B High Resolution",
-    "definition" : "HLA-B high resolution typing order for CBU."
-  },
-  {
-    "code" : "C-HR",
-    "display" : "HLA-C High Resolution",
-    "definition" : "HLA-C high resolution typing order for CBU."
-  },
-  {
-    "code" : "ABC-DRB1-DQB1-DPB1-HR",
-    "display" : "Full Panel High Resolution",
-    "definition" : "Full panel high resolution typing (HLA-A, B, C, DRB1, DQB1, DPB1) order for CBU."
+    "definition" : "Confirmatory typing order (ESB serviceCode CT)."
   }]
 }
 

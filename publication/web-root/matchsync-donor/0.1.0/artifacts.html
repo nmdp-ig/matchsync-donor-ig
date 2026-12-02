@@ -192,7 +192,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="CapabilityStatement/NMDPDonorAPICapabilityStatement">NMDP Donor API Capability Statement</a>
             </td>
             <td>
-<p>Describes the expected capabilities of the NMDP Donor API FHIR server, including supported resources, interactions, and search parameters.</p>
+<p>Describes the capabilities of the NMDP Donor API. The API is a single GET endpoint selected by the rid, grid or cbuid query parameter. It returns a collection Bundle of Patient, Observation and ServiceRequest resources, or an OperationOutcome on error.</p>
 </td>
          </tr>
       </tbody>
@@ -236,7 +236,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/nmdp-cbu-order">NMDP CBU Order</a>
             </td>
             <td>
-<p>A profile representing a Cord Blood Unit (CBU) workup order in the NMDP system. CBU orders can include high resolution typing for individual loci or a full panel. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the CBU Patient.</p>
+<p>A Cord Blood Unit (CBU) order, returned as a ServiceRequest. The API emits one ServiceRequest per
+order. ServiceRequest.code is the first non-blank serviceCode on the customer order line items (then the
+fulfillment order line items), returned as-is, so it is not limited to the codes in the NMDP Order Type code system.</p>
+
+<p>ServiceRequest.performer references the CBU Patient. The subject follows the same rules as the donor order: a
+logical recipient-guid reference on the <code class="language-plaintext highlighter-rouge">cbuid</code> path, or a literal Patient reference on the <code class="language-plaintext highlighter-rouge">rid</code> path.</p>
 </td>
          </tr>
          <tr>
@@ -245,7 +250,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/nmdp-cmv-observation">NMDP CMV Observation</a>
             </td>
             <td>
-<p>An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative, Inconclusive, Untested).</p>
+<p>An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative).</p>
 </td>
          </tr>
          <tr>
@@ -254,7 +259,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/nmdp-cbu-patient">NMDP Cord Blood Unit (CBU) Patient</a>
             </td>
             <td>
-<p>A profile representing a Cord Blood Unit (CBU) in the NMDP registry. CBUs are identified by having a cbu-source-id identifier (no GRID). CBUs are not tied to a real person — they represent a cord blood unit. The Patient.id should be the CBU source ID.</p>
+<p>A Cord Blood Unit (CBU) in the NMDP registry, as returned by the Donor API. A CBU is not a
+real person. On the <code class="language-plaintext highlighter-rouge">cbuid</code> path the Patient.id is the CBU source ID and the same value is returned as
+the cbu-source-id identifier. On the <code class="language-plaintext highlighter-rouge">rid</code> path, associated CBUs are identified only by their
+enterprise GUID in Patient.id and carry no cbu-source-id. The API does not return a name, so this
+profile does not require one (see ADR-0007).</p>
 </td>
          </tr>
          <tr>
@@ -263,7 +272,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/nmdp-donor-order">NMDP Donor Order</a>
             </td>
             <td>
-<p>A profile representing a donor workup order in the NMDP system. For donors, the ordered item is always confirmatory typing. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the donor Patient.</p>
+<p>A donor order, returned as a ServiceRequest. The API emits a donor ServiceRequest only for an order
+whose customer order has a line item with serviceCode CT (Confirmatory Typing).</p>
+
+<p>ServiceRequest.performer references the donor Patient. On the <code class="language-plaintext highlighter-rouge">grid</code> path the recipient is not in the Bundle, so
+ServiceRequest.subject is a logical reference: type Patient with an identifier under the recipient-guid system. If
+the order has no recipientGuid, the subject is the donor Patient and performer is omitted. On the <code class="language-plaintext highlighter-rouge">rid</code> path both
+subject and performer are literal references to Patients in the Bundle.</p>
 </td>
          </tr>
          <tr>
@@ -272,16 +287,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/nmdp-donor-patient">NMDP Donor Patient</a>
             </td>
             <td>
-<p>A profile representing a hematopoietic cell donor registered in the NMDP registry. Donors are identified by having an NMDP GRID identifier. The Patient.id should be the GRID value.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-nmdp-donor-specimen.html"
-                  title="StructureDefinition/nmdp-donor-specimen">NMDP Donor Specimen</a>
-            </td>
-            <td>
-<p>A profile representing a testing specimen (blood tube, buccal swab, etc.) collected from a donor for HLA typing or infectious disease marker testing. Specimens are identified by Order Number + Donor GRID rather than individual specimen IDs.</p>
+<p>A hematopoietic cell donor registered in the NMDP registry, as returned by the Donor API.</p>
+
+<p>On the <code class="language-plaintext highlighter-rouge">grid</code> path the Patient.id is the GRID and the GRID is returned as an identifier. On the <code class="language-plaintext highlighter-rouge">rid</code>
+path, associated donors are identified only by their enterprise GUID in Patient.id and carry no
+identifier. The API does not return a name, address or contact details, so this profile does not
+require them (see ADR-0007).</p>
 </td>
          </tr>
          <tr>
@@ -290,34 +301,32 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/nmdp-hla-genotype">NMDP HLA Genotype Observation</a>
             </td>
             <td>
-<p>A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed.</p>
+<p>A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="StructureDefinition-nmdp-hemoglobin-observation.html"
-                  title="StructureDefinition/nmdp-hemoglobin-observation">NMDP Hemoglobin Observation</a>
+               <a href="StructureDefinition-nmdp-hemoglobinopathy-observation.html"
+                  title="StructureDefinition/nmdp-hemoglobinopathy-observation">NMDP Hemoglobinopathy Screening Observation</a>
             </td>
             <td>
-<p>An observation representing a CBU's hemoglobin level. Uses LOINC 718-7 (Hemoglobin [Mass/volume] in Blood) and valueQuantity in g/dL.</p>
+<p>A CBU's hemoglobinopathy screening result. There is no LOINC code for this categorical result, so both
+Observation.code and the value use the NMDP hemoglobinopathy screening code system.</p>
+
+<p>For ESB code D (Not Done) the API returns status cancelled with dataAbsentReason not-performed and no value. For U
+(Unknown) it returns status final with dataAbsentReason unknown and no value. All other codes, including CD and NC,
+are returned as valueCodeableConcept.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="StructureDefinition-nmdp-idm-order.html"
-                  title="StructureDefinition/nmdp-idm-order">NMDP IDM Order</a>
+               <a href="StructureDefinition-nmdp-recipient-patient.html"
+                  title="StructureDefinition/nmdp-recipient-patient">NMDP Recipient Patient</a>
             </td>
             <td>
-<p>A profile for Infectious Disease Marker (IDM) orders. IDM testing is required for donor clearance before stem cell collection.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-nmdp-organization.html"
-                  title="StructureDefinition/nmdp-organization">NMDP Organization</a>
-            </td>
-            <td>
-<p>An organization participating in the NMDP network (donor centers, transplant centers, collection centers, apheresis centers).</p>
+<p>The transplant recipient, returned only on the <code class="language-plaintext highlighter-rouge">rid</code> path of the Donor API. The scope is
+deliberately small: id (the recipient enterprise GUID), identifiers, birthDate and gender. The API
+returns no recipient name, race, ethnicity, weight or HLA.</p>
 </td>
          </tr>
       </tbody>
@@ -334,7 +343,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/cbu-status">CBU Status</a>
             </td>
             <td>
-<p>The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available').</p>
+<p>The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available').</p>
 </td>
          </tr>
          <tr>
@@ -343,7 +352,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="StructureDefinition/donor-status">Donor Status</a>
             </td>
             <td>
-<p>The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable').</p>
+<p>The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'.</p>
 </td>
          </tr>
       </tbody>
@@ -368,7 +377,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                <a href="ValueSet-nmdp-glstring-vs.html" title="ValueSet/nmdp-glstring-vs">GL String Code Value Set</a>
             </td>
             <td>
-<p>Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A<em>01:01:01:01+HLA-A</em>01:02).</p>
+<p>GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A<em>02:RNFK or HLA-DRB1</em>03:UXPE+HLA-DRB1*04:UZPN).</p>
 </td>
          </tr>
          <tr>
@@ -382,21 +391,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="ValueSet-nmdp-center-type-vs.html"
-                  title="ValueSet/nmdp-center-type-vs">NMDP Center Type ValueSet</a>
-            </td>
-            <td>
-<p>All center types in the NMDP network.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="ValueSet-nmdp-donor-status-vs.html"
                   title="ValueSet/nmdp-donor-status-vs">NMDP Donor Status ValueSet</a>
             </td>
             <td>
-<p>All registry status codes for NMDP registered donors. Maps to ODS
-enterprise donor status values (AV, TU, AC, DE).</p>
+<p>All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA).</p>
 </td>
          </tr>
          <tr>
@@ -419,20 +418,20 @@ enterprise donor status values (AV, TU, AC, DE).</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="ValueSet-nmdp-order-type-vs.html"
-                  title="ValueSet/nmdp-order-type-vs">NMDP Order Type Value Set</a>
+               <a href="ValueSet-nmdp-hemoglobinopathy-screening-vs.html"
+                  title="ValueSet/nmdp-hemoglobinopathy-screening-vs">NMDP Hemoglobinopathy Screening Value Set</a>
             </td>
             <td>
-<p>All codes from the NMDP Order Type code system.</p>
+<p>Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="ValueSet-nmdp-specimen-type-vs.html"
-                  title="ValueSet/nmdp-specimen-type-vs">NMDP Specimen Type Value Set</a>
+               <a href="ValueSet-nmdp-order-type-vs.html"
+                  title="ValueSet/nmdp-order-type-vs">NMDP Order Type Value Set</a>
             </td>
             <td>
-<p>All specimen type codes for donor testing samples in the NMDP system.</p>
+<p>Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values.</p>
 </td>
          </tr>
       </tbody>
@@ -449,16 +448,7 @@ enterprise donor status values (AV, TU, AC, DE).</p>
                   title="CodeSystem/nmdp-cmv-status">NMDP CMV Status Code System</a>
             </td>
             <td>
-<p>Text-based status codes for CMV IgG antibody presence in donor and CBU testing.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="CodeSystem-nmdp-center-type.html"
-                  title="CodeSystem/nmdp-center-type">NMDP Center Type</a>
-            </td>
-            <td>
-<p>Types of centers in the NMDP network.</p>
+<p>Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted.</p>
 </td>
          </tr>
          <tr>
@@ -467,11 +457,9 @@ enterprise donor status values (AV, TU, AC, DE).</p>
                   title="CodeSystem/nmdp-donor-status">NMDP Donor Status</a>
             </td>
             <td>
-<p>Status codes for NMDP registered donors. These codes represent the
-enterprise Registry Status maintained by NMDP, indicating a donor's availability
-for patient search, matching, and product request activities. Source: ODS
-DonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is
-conveyed as a valueString on the donor-status extension.</p>
+<p>Registry status values emitted by the Donor API for donors and CBUs. The API maps the
+ESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the
+value is conveyed as a valueString on the donor-status (or cbu-status) extension.</p>
 </td>
          </tr>
          <tr>
@@ -485,20 +473,23 @@ conveyed as a valueString on the donor-status extension.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="CodeSystem-nmdp-order-type.html"
-                  title="CodeSystem/nmdp-order-type">NMDP Order Type Code System</a>
+               <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html"
+                  title="CodeSystem/nmdp-hemoglobinopathy-screening">NMDP Hemoglobinopathy Screening Code System</a>
             </td>
             <td>
-<p>Codes identifying the type of donor or CBU workup order in the NMDP system.</p>
+<p>Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="CodeSystem-nmdp-specimen-type.html"
-                  title="CodeSystem/nmdp-specimen-type">NMDP Specimen Type Code System</a>
+               <a href="CodeSystem-nmdp-order-type.html"
+                  title="CodeSystem/nmdp-order-type">NMDP Order Type Code System</a>
             </td>
             <td>
-<p>Codes identifying the type of specimen collected from a donor for HLA typing or infectious disease marker testing.</p>
+<p>Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.
+The code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other
+serviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because
+that set is open-ended, this code system is a fragment and lists only the confirmed entries.</p>
 </td>
          </tr>
       </tbody>
@@ -511,20 +502,20 @@ conveyed as a valueString on the donor-status extension.</p>
       <tbody>
          <tr>
             <td style="column-width:30%">
-               <a href="Observation-ExampleCBUHemoglobin.html"
-                  title="Observation/ExampleCBUHemoglobin">Example CBU Hemoglobin Observation</a>
+               <a href="Observation-ExampleCBUHemoglobinopathy.html"
+                  title="Observation/ExampleCBUHemoglobinopathy">Example CBU Hemoglobinopathy Screening Observation</a>
             </td>
             <td>
-<p>An example hemoglobin observation for a Cord Blood Unit (14.2 g/dL).</p>
+<p>A normal hemoglobinopathy screening result (code NM) for a Cord Blood Unit.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
                <a href="ServiceRequest-ExampleCBUOrder.html"
-                  title="ServiceRequest/ExampleCBUOrder">Example CBU Order</a>
+                  title="ServiceRequest/ExampleCBUOrder">Example CBU Order (rid path)</a>
             </td>
             <td>
-<p>An example high resolution typing order for a Cord Blood Unit. Subject is the recipient, performer is the CBU.</p>
+<p>An example CBU order returned on the rid path. Both the subject (recipient) and the performer (CBU) are literal references to Patients in the Bundle. The code is an ESB serviceCode returned as-is, with the code and display equal.</p>
 </td>
          </tr>
          <tr>
@@ -532,25 +523,16 @@ conveyed as a valueString on the donor-status extension.</p>
                <a href="Patient-ExampleCBUPatient.html" title="Patient/ExampleCBUPatient">Example CBU Patient</a>
             </td>
             <td>
-<p>An example Cord Blood Unit (CBU) registered in the NMDP registry, demonstrating all CBU identifier slices and demographics.</p>
+<p>An example Cord Blood Unit (CBU) returned on the cbuid path. The API returns the CBU source ID as Patient.id and as the cbu-source-id identifier, with no name.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
                <a href="Patient-ExampleDeceasedDonor.html"
-                  title="Patient/ExampleDeceasedDonor">Example Deceased Donor</a>
+                  title="Patient/ExampleDeceasedDonor">Example Deleted Donor</a>
             </td>
             <td>
-<p>A donor who is deceased, demonstrating the donor-status extension with Permanently Unavailable.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Patient-ExampleDeferredDonor.html"
-                  title="Patient/ExampleDeferredDonor">Example Deferred Donor</a>
-            </td>
-            <td>
-<p>A donor who is temporarily unavailable (e.g., post-collection).</p>
+<p>A donor whose registry status is deleted (ESB code DE), demonstrating the donor-status extension.</p>
 </td>
          </tr>
          <tr>
@@ -583,28 +565,19 @@ conveyed as a valueString on the donor-status extension.</p>
          <tr>
             <td style="column-width:30%">
                <a href="ServiceRequest-ExampleDonorOrder.html"
-                  title="ServiceRequest/ExampleDonorOrder">Example Donor CT Order</a>
+                  title="ServiceRequest/ExampleDonorOrder">Example Donor CT Order (grid path)</a>
             </td>
             <td>
-<p>An example confirmatory typing order for an NMDP donor. Subject is the recipient, performer is the donor.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Specimen-ExampleDonorSpecimen.html"
-                  title="Specimen/ExampleDonorSpecimen">Example Donor Specimen</a>
-            </td>
-            <td>
-<p>An example blood specimen (EDTA tube) collected from a donor for HLA confirmatory typing.</p>
+<p>An example confirmatory typing order returned on the grid path. The recipient is not in the Bundle, so the subject is a logical reference by recipient GUID. The performer is the donor.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
                <a href="Patient-ExampleDonorNoGrid.html"
-                  title="Patient/ExampleDonorNoGrid">Example Donor With GRID Only</a>
+                  title="Patient/ExampleDonorNoGrid">Example Donor Without Identifier (rid path)</a>
             </td>
             <td>
-<p>A donor with a GRID identifier and no source ID yet assigned.</p>
+<p>An associated donor returned on the rid path. The API identifies it only by its enterprise GUID in Patient.id and returns no identifier.</p>
 </td>
          </tr>
          <tr>
@@ -645,15 +618,6 @@ conveyed as a valueString on the donor-status extension.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="ServiceRequest-ExampleIDMOrder.html"
-                  title="ServiceRequest/ExampleIDMOrder">Example IDM Order</a>
-            </td>
-            <td>
-<p>An example infectious disease marker testing order for a donor prior to collection.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="Patient-ExampleMatchSyncDonorPatient.html"
                   title="Patient/ExampleMatchSyncDonorPatient">Example MatchSync Donor Patient</a>
             </td>
@@ -666,16 +630,7 @@ conveyed as a valueString on the donor-status extension.</p>
                <a href="Patient-ExampleNMDPDonor.html" title="Patient/ExampleNMDPDonor">Example NMDP Donor</a>
             </td>
             <td>
-<p>An example donor registered in the NMDP registry.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Organization-ExampleNMDPDonorCenter.html"
-                  title="Organization/ExampleNMDPDonorCenter">Example NMDP Donor Center</a>
-            </td>
-            <td>
-<p>An example donor center in the NMDP network.</p>
+<p>An example donor returned on the grid path. The API returns the GRID as Patient.id and as an identifier, with no name.</p>
 </td>
          </tr>
          <tr>
@@ -684,7 +639,16 @@ conveyed as a valueString on the donor-status extension.</p>
                   title="Patient/ExampleRecipientPatient">Example Recipient Patient</a>
             </td>
             <td>
-<p>An example recipient patient identified by RID and local ID. Used as the subject of donor and CBU orders.</p>
+<p>An example recipient returned on the rid path. The API returns the recipient enterprise GUID as Patient.id, the RID and local ID as identifiers, birthDate and gender. It returns no name.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-ExampleDeferredDonor.html"
+                  title="Patient/ExampleDeferredDonor">Example Temporarily Unavailable Donor</a>
+            </td>
+            <td>
+<p>A donor who is temporarily unavailable (ESB code TU), with a source ID identifier alongside the GRID.</p>
 </td>
          </tr>
       </tbody>
@@ -707,7 +671,7 @@ conveyed as a valueString on the donor-status extension.</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

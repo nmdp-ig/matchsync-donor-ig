@@ -1,26 +1,27 @@
-# Example Deferred Donor - NMDP Donor Patient Implementation Guide v0.1.0
+# Example Temporarily Unavailable Donor - NMDP Donor Patient Implementation Guide v0.1.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Example Deferred Donor**
+* **Example Temporarily Unavailable Donor**
 
-## Example Patient: Example Deferred Donor
+## Example Patient: Example Temporarily Unavailable Donor
 
 Profile: [NMDP Donor Patient](StructureDefinition-nmdp-donor-patient.md)
 
-Lisa Chen Female, DoB: 1992-08-22 ( http://nmdp.org/identifier/grid#3553DKM007655109283)
+Anonymous Patient Female, DoB: 1992-08-22 ( http://nmdp.org/identifier/grid#3553DKM007655109283)
 
 -------
 
 | | |
 | :--- | :--- |
+| Other Id: | `http://nmdp.org/identifier/source-id`/9999999 |
 | US Core Ethnicity Extension: | * ombCategory: [CDC Race and Ethnicity: 2135-2](http://terminology.hl7.org/5.0.0/CodeSystem-CDCREC.html#CDCREC-2135-2) (Hispanic or Latino)
 * text: Hispanic or Latino
  |
+| [Donor Status](StructureDefinition-donor-status.md) | temporarily unavailable |
 | US Core Race Extension: | * ombCategory: [CDC Race and Ethnicity: 2028-9](http://terminology.hl7.org/5.0.0/CodeSystem-CDCREC.html#CDCREC-2028-9) (Asian)
 * text: Asian
  |
-| [Donor Status](StructureDefinition-donor-status.md) | Temporarily Unavailable |
 
 
 
@@ -34,8 +35,8 @@ Lisa Chen Female, DoB: 1992-08-22 ( http://nmdp.org/identifier/grid#3553DKM00765
     "profile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"]
   },
   "extension" : [{
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status",
-    "valueString" : "Temporarily Unavailable"
+    "url" : "http://fhir.nmdp.org/StructureDefinition/donor-status",
+    "valueString" : "temporarily unavailable"
   },
   {
     "extension" : [{
@@ -70,10 +71,10 @@ Lisa Chen Female, DoB: 1992-08-22 ( http://nmdp.org/identifier/grid#3553DKM00765
   "identifier" : [{
     "system" : "http://nmdp.org/identifier/grid",
     "value" : "3553DKM007655109283"
-  }],
-  "name" : [{
-    "family" : "Chen",
-    "given" : ["Lisa"]
+  },
+  {
+    "system" : "http://nmdp.org/identifier/source-id",
+    "value" : "9999999"
   }],
   "gender" : "female",
   "birthDate" : "1992-08-22"

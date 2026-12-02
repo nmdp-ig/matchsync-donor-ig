@@ -1,10 +1,10 @@
-# Example Donor CT Order - NMDP Donor Patient Implementation Guide v0.1.0
+# Example Donor CT Order (grid path) - NMDP Donor Patient Implementation Guide v0.1.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Example Donor CT Order**
+* **Example Donor CT Order (grid path)**
 
-## Example ServiceRequest: Example Donor CT Order
+## Example ServiceRequest: Example Donor CT Order (grid path)
 
 Profile: [NMDP Donor Order](StructureDefinition-nmdp-donor-order.md)
 
@@ -16,13 +16,13 @@ Profile: [NMDP Donor Order](StructureDefinition-nmdp-donor-order.md)
 
 **code**: Confirmatory Typing
 
-**subject**: [Maria Garcia Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#RID-9988776)](Patient-ExampleRecipientPatient.md)
+**subject**: Identifier: `http://nmdp.org/identifier/recipient-guid`/0f2c4b0e8a1d4c6f9d3e5a7b1c2d3e4f
 
-**occurrence**: 2026-07-20 09:00:00+0000
+**occurrence**: 2026-07-20
 
-**authoredOn**: 2026-07-01 10:00:00+0000
+**authoredOn**: 2026-07-01
 
-**performer**: [Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
+**performer**: [Anonymous Patient Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
 
 
 
@@ -44,15 +44,19 @@ Profile: [NMDP Donor Order](StructureDefinition-nmdp-donor-order.md)
   "code" : {
     "coding" : [{
       "system" : "http://fhir.nmdp.org/CodeSystem/order-type",
-      "code" : "confirmatory-typing",
+      "code" : "CT",
       "display" : "Confirmatory Typing"
     }]
   },
   "subject" : {
-    "reference" : "Patient/ExampleRecipientPatient"
+    "type" : "Patient",
+    "identifier" : {
+      "system" : "http://nmdp.org/identifier/recipient-guid",
+      "value" : "0f2c4b0e8a1d4c6f9d3e5a7b1c2d3e4f"
+    }
   },
-  "occurrenceDateTime" : "2026-07-20T09:00:00Z",
-  "authoredOn" : "2026-07-01T10:00:00Z",
+  "occurrenceDateTime" : "2026-07-20",
+  "authoredOn" : "2026-07-01",
   "performer" : [{
     "reference" : "Patient/ExampleNMDPDonor"
   }]

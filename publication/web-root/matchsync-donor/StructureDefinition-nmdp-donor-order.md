@@ -9,15 +9,14 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-order | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPDonorOrder |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPDonorOrder |
 
  
-A profile representing a donor workup order in the NMDP system. For donors, the ordered item is always confirmatory typing. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the donor Patient. 
+A donor order, returned as a ServiceRequest. The API emits a donor ServiceRequest only for an order whose customer order has a line item with serviceCode CT (Confirmatory Typing). 
+ServiceRequest.performer references the donor Patient. On the `grid` path the recipient is not in the Bundle, so ServiceRequest.subject is a logical reference: type Patient with an identifier under the recipient-guid system. If the order has no recipientGuid, the subject is the donor Patient and performer is omitted. On the `rid` path both subject and performer are literal references to Patients in the Bundle. 
 
 **Usages:**
 
-* Derived from this Profile: [NMDP IDM Order](StructureDefinition-nmdp-idm-order.md)
-* Refer to this Profile: [NMDP Donor Specimen](StructureDefinition-nmdp-donor-specimen.md)
 * Examples for this Profile: [ServiceRequest/ExampleDonorOrder](ServiceRequest-ExampleDonorOrder.md)
 * CapabilityStatements using this Profile: [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md)
 
@@ -44,7 +43,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
   "name" : "NMDPDonorOrder",
   "title" : "NMDP Donor Order",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -57,7 +56,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "A profile representing a donor workup order in the NMDP system. For donors, the ordered item is always confirmatory typing. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the donor Patient.",
+  "description" : "A donor order, returned as a ServiceRequest. The API emits a donor ServiceRequest only for an order\nwhose customer order has a line item with serviceCode CT (Confirmatory Typing).\n\nServiceRequest.performer references the donor Patient. On the `grid` path the recipient is not in the Bundle, so\nServiceRequest.subject is a logical reference: type Patient with an identifier under the recipient-guid system. If\nthe order has no recipientGuid, the subject is the donor Patient and performer is omitted. On the `rid` path both\nsubject and performer are literal references to Patients in the Bundle.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -106,12 +105,11 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
       "path" : "ServiceRequest.identifier",
       "slicing" : {
         "discriminator" : [{
-          "type" : "pattern",
+          "type" : "value",
           "path" : "system"
         }],
         "rules" : "open"
       },
-      "min" : 1,
       "mustSupport" : true
     },
     {
@@ -119,8 +117,8 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
       "path" : "ServiceRequest.identifier",
       "sliceName" : "matchsourceOrder",
       "short" : "MatchSource order number",
-      "definition" : "The order number assigned by the NMDP MatchSource system. System: http://nmdp.org/identifier/matchsource-order",
-      "min" : 1,
+      "definition" : "The order number from the customer order header (or the fulfillment header when absent). Omitted if neither is present. System: http://nmdp.org/identifier/matchsource-order",
+      "min" : 0,
       "max" : "1",
       "mustSupport" : true
     },
@@ -138,31 +136,32 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
     {
       "id" : "ServiceRequest.status",
       "path" : "ServiceRequest.status",
-      "mustSupport" : true
+      "patternCode" : "active"
     },
     {
       "id" : "ServiceRequest.intent",
       "path" : "ServiceRequest.intent",
-      "patternCode" : "order",
-      "mustSupport" : true
+      "patternCode" : "order"
     },
     {
       "id" : "ServiceRequest.code",
       "path" : "ServiceRequest.code",
-      "short" : "Type of order (e.g., confirmatory-typing)",
-      "definition" : "The type of donor order. For donor orders this is always confirmatory typing (code: confirmatory-typing).",
+      "short" : "Confirmatory Typing (serviceCode CT)",
       "min" : 1,
-      "mustSupport" : true,
-      "binding" : {
-        "strength" : "extensible",
-        "valueSet" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-order-type-vs"
-      }
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://fhir.nmdp.org/CodeSystem/order-type",
+          "code" : "CT",
+          "display" : "Confirmatory Typing"
+        }]
+      },
+      "mustSupport" : true
     },
     {
       "id" : "ServiceRequest.subject",
       "path" : "ServiceRequest.subject",
-      "short" : "The recipient Patient this order is for",
-      "definition" : "The recipient Patient (identified by RID) that this donor order is associated with.",
+      "short" : "The recipient, or the donor when the order has no recipientGuid",
+      "definition" : "On the grid path, a logical reference to the recipient: type Patient, identifier under http://nmdp.org/identifier/recipient-guid. On the rid path, a literal reference to the recipient Patient in the Bundle. If the order carries no recipientGuid, the donor Patient.",
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://hl7.org/fhir/StructureDefinition/Patient"]
@@ -185,7 +184,8 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
       "id" : "ServiceRequest.occurrence[x]:occurrenceDateTime",
       "path" : "ServiceRequest.occurrence[x]",
       "sliceName" : "occurrenceDateTime",
-      "short" : "Appointment date (CT draw appointment)",
+      "short" : "Completion date (earliest TB tracking date)",
+      "definition" : "The earliest fulfillment order tracking date whose serviceCode is TB. Date only (YYYY-MM-DD). Omitted if no TB tracking date exists.",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -196,15 +196,15 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-order.csv
     {
       "id" : "ServiceRequest.authoredOn",
       "path" : "ServiceRequest.authoredOn",
-      "short" : "Order submitted date",
-      "min" : 1,
+      "short" : "Order open date",
+      "definition" : "The customer order's open date, falling back to its entry date. Date only (YYYY-MM-DD). Omitted if neither is present.",
       "mustSupport" : true
     },
     {
       "id" : "ServiceRequest.performer",
       "path" : "ServiceRequest.performer",
-      "short" : "The donor Patient performing this order",
-      "definition" : "The donor Patient (identified by GRID) who will undergo the ordered procedure.",
+      "short" : "The donor Patient",
+      "definition" : "The donor Patient this order is for. Omitted when the donor is already the subject.",
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://hl7.org/fhir/StructureDefinition/Patient"]

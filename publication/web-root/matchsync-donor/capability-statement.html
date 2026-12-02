@@ -165,13 +165,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul id="markdown-toc">
   <li><a href="#capability-statement" id="markdown-toc-capability-statement">Capability Statement</a>    <ul>
       <li><a href="#server-summary" id="markdown-toc-server-summary">Server Summary</a></li>
+      <li><a href="#request" id="markdown-toc-request">Request</a></li>
+      <li><a href="#response" id="markdown-toc-response">Response</a></li>
       <li><a href="#supported-resources" id="markdown-toc-supported-resources">Supported Resources</a>        <ul>
-          <li><a href="#patient-nmdpdonorpatient" id="markdown-toc-patient-nmdpdonorpatient">Patient (NMDPDonorPatient)</a></li>
-          <li><a href="#observation-nmdphlagenotype" id="markdown-toc-observation-nmdphlagenotype">Observation (NMDPHLAGenotype)</a></li>
-          <li><a href="#servicerequest-nmdpdonororder" id="markdown-toc-servicerequest-nmdpdonororder">ServiceRequest (NMDPDonorOrder)</a></li>
-          <li><a href="#organization-nmdporganization" id="markdown-toc-organization-nmdporganization">Organization (NMDPOrganization)</a></li>
+          <li><a href="#patient" id="markdown-toc-patient">Patient</a></li>
+          <li><a href="#observation" id="markdown-toc-observation">Observation</a></li>
+          <li><a href="#servicerequest" id="markdown-toc-servicerequest">ServiceRequest</a></li>
         </ul>
       </li>
+      <li><a href="#errors" id="markdown-toc-errors">Errors</a></li>
       <li><a href="#security" id="markdown-toc-security">Security</a></li>
     </ul>
   </li>
@@ -180,9 +182,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h1 id="capability-statement">Capability Statement</h1>
 
-<p>The <a href="CapabilityStatement-NMDPDonorAPICapabilityStatement.html">NMDP Donor API Capability Statement</a> describes the expected capabilities of a server implementing the NMDP Donor API FHIR interface. The server provides read and search access to donor demographics, HLA typing results, and order information for authorized transplant centers.</p>
-
-<p>The summary below mirrors that generated artifact so the key capabilities live on this page. See the <a href="CapabilityStatement-NMDPDonorAPICapabilityStatement.html">full generated Capability Statement</a> for the complete machine-readable definition (also linked from the Artifacts tab).</p>
+<p>The <a href="CapabilityStatement-NMDPDonorAPICapabilityStatement.html">NMDP Donor API Capability Statement</a> describes the NMDP Donor API as built. The API is one <code class="language-plaintext highlighter-rouge">GET</code> endpoint. It does not offer FHIR read or per-resource search interactions. See the <a href="CapabilityStatement-NMDPDonorAPICapabilityStatement.html">full generated Capability Statement</a> for the machine-readable definition.</p>
 
 <h2 id="server-summary">Server Summary</h2>
 
@@ -200,7 +200,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
     <tr>
       <td>Supported Formats</td>
-      <td>JSON, XML</td>
+      <td>JSON (<code class="language-plaintext highlighter-rouge">application/fhir+json</code>)</td>
     </tr>
     <tr>
       <td>Mode</td>
@@ -213,218 +213,166 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </tbody>
 </table>
 
+<h2 id="request">Request</h2>
+
+<p>The caller sends exactly one of these query parameters:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">grid</code></td>
+      <td>token</td>
+      <td>Donor GRID. Returns the donor, its Observations and its authorized orders.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cbuid</code></td>
+      <td>token</td>
+      <td>CBU source ID. Returns the CBU, its Observations and its authorized orders. Cannot be combined with <code class="language-plaintext highlighter-rouge">grid</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rid</code></td>
+      <td>token</td>
+      <td>Recipient ID. Returns the recipient, plus each associated donor and CBU that has an authorized order, with their Observations and orders. Takes precedence over <code class="language-plaintext highlighter-rouge">grid</code> and <code class="language-plaintext highlighter-rouge">cbuid</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="response">Response</h2>
+
+<p>A successful response is a <code class="language-plaintext highlighter-rouge">Bundle</code> of type <code class="language-plaintext highlighter-rouge">collection</code>. Entries have <code class="language-plaintext highlighter-rouge">urn:uuid</code> <code class="language-plaintext highlighter-rouge">fullUrl</code> values, and Observations and ServiceRequests point to Patients through those values. Resources are listed in this order:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">grid</code>: the donor Patient, its Observations, then its ServiceRequests</li>
+  <li><code class="language-plaintext highlighter-rouge">cbuid</code>: the CBU Patient, its Observations, then its ServiceRequests</li>
+  <li><code class="language-plaintext highlighter-rouge">rid</code>: the recipient Patient, then each associated subject's Patient and Observations, then all ServiceRequests</li>
+</ul>
+
+<p>Donor and CBU data are returned only when the caller's transplant center has at least one authorized order for the subject, whatever the order status. Otherwise the API returns a 200 with an empty Bundle (<code class="language-plaintext highlighter-rouge">entry: []</code>). That response is identical to the one for an unknown subject, so a caller cannot tell the two apart.</p>
+
 <h2 id="supported-resources">Supported Resources</h2>
 
-<p>The server exposes the following resource types, each constrained by a profile defined in this IG:</p>
-
-<h3 id="patient-nmdpdonorpatient">Patient (NMDPDonorPatient)</h3>
-
-<p>Profile: <a href="StructureDefinition-nmdp-donor-patient.html"><code class="language-plaintext highlighter-rouge">NMDPDonorPatient</code></a></p>
-
-<p>Represents hematopoietic cell donors registered in the NMDP registry.</p>
-
-<p><strong>Interactions:</strong></p>
+<h3 id="patient">Patient</h3>
 
 <table>
   <thead>
     <tr>
-      <th>Interaction</th>
-      <th>Description</th>
+      <th>Profile</th>
+      <th>Used for</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">read</code></td>
-      <td>Retrieve a single donor by logical ID</td>
+      <td><a href="StructureDefinition-nmdp-donor-patient.html"><code class="language-plaintext highlighter-rouge">NMDPDonorPatient</code></a></td>
+      <td>A donor</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">search-type</code></td>
-      <td>Search for donors</td>
+      <td><a href="StructureDefinition-nmdp-cbu-patient.html"><code class="language-plaintext highlighter-rouge">NMDPCBUPatient</code></a></td>
+      <td>A CBU</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-recipient-patient.html"><code class="language-plaintext highlighter-rouge">NMDPRecipientPatient</code></a></td>
+      <td>The recipient (<code class="language-plaintext highlighter-rouge">rid</code> only)</td>
     </tr>
   </tbody>
 </table>
 
-<p><strong>Search Parameters:</strong></p>
+<h3 id="observation">Observation</h3>
+
+<p>Returned only inside the Bundle. There is no read or search interaction.</p>
 
 <table>
   <thead>
     <tr>
-      <th>Parameter</th>
-      <th>Type</th>
-      <th>Description</th>
+      <th>Profile</th>
+      <th>Used for</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
-      <td>token</td>
-      <td>Search by GRID, Donor ID (source-id), or CBU ID (cbu-source-id)</td>
+      <td><a href="StructureDefinition-nmdp-abo-rh-observation.html"><code class="language-plaintext highlighter-rouge">NMDPABORhObservation</code></a></td>
+      <td>ABO and Rh group</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">_id</code></td>
-      <td>token</td>
-      <td>Search by logical resource ID</td>
+      <td><a href="StructureDefinition-nmdp-cmv-observation.html"><code class="language-plaintext highlighter-rouge">NMDPCMVObservation</code></a></td>
+      <td>CMV IgG antibody</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-body-weight-observation.html"><code class="language-plaintext highlighter-rouge">NMDPBodyWeightObservation</code></a></td>
+      <td>Body weight in kg</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-hla-genotype.html"><code class="language-plaintext highlighter-rouge">NMDPHLAGenotype</code></a></td>
+      <td>One per HLA locus present</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-hemoglobinopathy-observation.html"><code class="language-plaintext highlighter-rouge">NMDPHemoglobinopathyObservation</code></a></td>
+      <td>CBU hemoglobinopathy screening</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="observation-nmdphlagenotype">Observation (NMDPHLAGenotype)</h3>
+<p>An Observation is omitted when its source value is missing, nil, unmapped, or (for weight) zero.</p>
 
-<p>Profile: <a href="StructureDefinition-nmdp-hla-genotype.html"><code class="language-plaintext highlighter-rouge">NMDPHLAGenotype</code></a></p>
+<h3 id="servicerequest">ServiceRequest</h3>
 
-<p>Represents HLA genotyping results for a donor at a specific gene locus.</p>
-
-<p><strong>Interactions:</strong></p>
+<p>Returned only inside the Bundle, filtered to orders the caller's transplant center is authorized to see.</p>
 
 <table>
   <thead>
     <tr>
-      <th>Interaction</th>
-      <th>Description</th>
+      <th>Profile</th>
+      <th>Used for</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">read</code></td>
-      <td>Retrieve a single HLA observation by logical ID</td>
+      <td><a href="StructureDefinition-nmdp-donor-order.html"><code class="language-plaintext highlighter-rouge">NMDPDonorOrder</code></a></td>
+      <td>Donor confirmatory typing orders</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">search-type</code></td>
-      <td>Search for HLA observations</td>
+      <td><a href="StructureDefinition-nmdp-cbu-order.html"><code class="language-plaintext highlighter-rouge">NMDPCBUOrder</code></a></td>
+      <td>CBU orders</td>
     </tr>
   </tbody>
 </table>
 
-<p><strong>Search Parameters:</strong></p>
+<h2 id="errors">Errors</h2>
+
+<p>Errors are returned as an <code class="language-plaintext highlighter-rouge">OperationOutcome</code> with the HTTP status of the failure.</p>
 
 <table>
   <thead>
     <tr>
-      <th>Parameter</th>
-      <th>Type</th>
-      <th>Description</th>
+      <th>Status</th>
+      <th>Cause</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">subject</code></td>
-      <td>reference</td>
-      <td>Search HLA observations by donor Patient reference</td>
+      <td>400</td>
+      <td>None of <code class="language-plaintext highlighter-rouge">rid</code>, <code class="language-plaintext highlighter-rouge">grid</code> or <code class="language-plaintext highlighter-rouge">cbuid</code> was sent, or <code class="language-plaintext highlighter-rouge">grid</code> and <code class="language-plaintext highlighter-rouge">cbuid</code> were sent together</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">code</code></td>
-      <td>token</td>
-      <td>Search by observation code (e.g., LOINC gene code)</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 id="servicerequest-nmdpdonororder">ServiceRequest (NMDPDonorOrder)</h3>
-
-<p>Profile: <a href="StructureDefinition-nmdp-donor-order.html"><code class="language-plaintext highlighter-rouge">NMDPDonorOrder</code></a></p>
-
-<p>Represents donor workup and collection orders (CT, IDM, PBSC, Marrow).</p>
-
-<p><strong>Interactions:</strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Interaction</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">read</code></td>
-      <td>Retrieve a single order by logical ID</td>
+      <td>403</td>
+      <td>The token has no transplant-center read role</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">search-type</code></td>
-      <td>Search for orders</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><strong>Search Parameters:</strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Parameter</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">subject</code></td>
-      <td>reference</td>
-      <td>Search orders by donor Patient reference</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
-      <td>token</td>
-      <td>Search by NMDP Order ID</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 id="organization-nmdporganization">Organization (NMDPOrganization)</h3>
-
-<p>Profile: <a href="StructureDefinition-nmdp-organization.html"><code class="language-plaintext highlighter-rouge">NMDPOrganization</code></a></p>
-
-<p>Represents donor centers, transplant centers, and collection centers participating in the NMDP network.</p>
-
-<p><strong>Interactions:</strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Interaction</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">read</code></td>
-      <td>Retrieve a single organization by logical ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">search-type</code></td>
-      <td>Search for organizations</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><strong>Search Parameters:</strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Parameter</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
-      <td>token</td>
-      <td>Search by NMDP Center ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">name</code></td>
-      <td>string</td>
-      <td>Search by organization name</td>
+      <td>502 / 503</td>
+      <td>An upstream dependency failed (for example the business-party directory)</td>
     </tr>
   </tbody>
 </table>
 
 <h2 id="security">Security</h2>
 
-<p>The NMDP Donor API requires OAuth 2.0 authorization. Only authenticated transplant centers with appropriate data-sharing agreements may access donor information. Access is scoped per transplant center — a center may only retrieve donors and orders relevant to its own search activities.</p>
-
+<p>The API requires an OAuth 2.0 bearer token. The token's <code class="language-plaintext highlighter-rouge">matchsync_donor_detail_authz_cc</code> claim must hold at least one role of the form <code class="language-plaintext highlighter-rouge">l2_role_matchsync_donor_tc_&lt;TC&gt;_detail_read</code>. A token with several such roles is authorized for each of those transplant centers. See <a href="connecting-to-the-donor-api.html">Connecting to the Donor API</a> and <a href="security-and-privacy.html">Security and Privacy</a>.</p>
 
 
 
@@ -444,7 +392,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

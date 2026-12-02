@@ -12,9 +12,9 @@ Profile: [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.m
 
 **code**: HLA-Cw [Type] by High resolution
 
-**subject**: [Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
+**subject**: [Anonymous Patient Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
 
-**value**: hla#3.53.0#HLA-C*07:01+HLA-C*05:01
+**value**: HLA-C*07:01+HLA-C*05:01
 
 
 
@@ -41,7 +41,7 @@ Profile: [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.m
   "valueCodeableConcept" : {
     "coding" : [{
       "system" : "http://glstring.org",
-      "code" : "hla#3.53.0#HLA-C*07:01+HLA-C*05:01"
+      "code" : "HLA-C*07:01+HLA-C*05:01"
     }]
   }
 }

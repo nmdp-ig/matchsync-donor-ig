@@ -1,10 +1,10 @@
-# Example CBU Order - NMDP Donor Patient Implementation Guide v0.1.0
+# Example CBU Order (rid path) - NMDP Donor Patient Implementation Guide v0.1.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Example CBU Order**
+* **Example CBU Order (rid path)**
 
-## Example ServiceRequest: Example CBU Order
+## Example ServiceRequest: Example CBU Order (rid path)
 
 Profile: [NMDP CBU Order](StructureDefinition-nmdp-cbu-order.md)
 
@@ -14,15 +14,15 @@ Profile: [NMDP CBU Order](StructureDefinition-nmdp-cbu-order.md)
 
 **intent**: Order
 
-**code**: HLA-A High Resolution
+**code**: FSRCH
 
-**subject**: [Maria Garcia Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#RID-9988776)](Patient-ExampleRecipientPatient.md)
+**subject**: [Anonymous Patient Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#7216153)](Patient-ExampleRecipientPatient.md)
 
-**occurrence**: 2026-08-10 10:00:00+0000
+**occurrence**: 2026-08-10
 
-**authoredOn**: 2026-08-01 14:30:00+0000
+**authoredOn**: 2026-08-01
 
-**performer**: [Unit20180415 CordUnit Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#CBU-SRC-20180415-001)](Patient-ExampleCBUPatient.md)
+**performer**: [Anonymous Patient Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#994344845)](Patient-ExampleCBUPatient.md)
 
 
 
@@ -44,15 +44,15 @@ Profile: [NMDP CBU Order](StructureDefinition-nmdp-cbu-order.md)
   "code" : {
     "coding" : [{
       "system" : "http://fhir.nmdp.org/CodeSystem/order-type",
-      "code" : "A-HR",
-      "display" : "HLA-A High Resolution"
+      "code" : "FSRCH",
+      "display" : "FSRCH"
     }]
   },
   "subject" : {
     "reference" : "Patient/ExampleRecipientPatient"
   },
-  "occurrenceDateTime" : "2026-08-10T10:00:00Z",
-  "authoredOn" : "2026-08-01T14:30:00Z",
+  "occurrenceDateTime" : "2026-08-10",
+  "authoredOn" : "2026-08-01",
   "performer" : [{
     "reference" : "Patient/ExampleCBUPatient"
   }]

@@ -205,9 +205,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/donor-id</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/source-id</code>, <code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/cbu-source-id</code>, <code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/rid</code></td>
       <td>PHI when combined with health info</td>
-      <td>Re-identification number per 2016 Security Architecture ruling. De-identified in isolation; constitutes PHI when bundled with demographics or HLA data.</td>
+      <td>Re-identification numbers per the 2016 Security Architecture ruling. De-identified in isolation; constitutes PHI when bundled with demographics or HLA data.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/grid</code></td>
@@ -218,11 +218,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>HLA typing data (GL String values)</td>
       <td>GDPR Article 9 genetic data</td>
       <td>Not HIPAA PHI by itself, but classified as genetic data under GDPR Article 9 for international donors. NMDP recognizes HLA can be re-identifying.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/center-id</code></td>
-      <td>Internal Use</td>
-      <td>Does not identify an individual. Lower sensitivity; used to identify transplant centers and donor centers.</td>
     </tr>
   </tbody>
 </table>
@@ -342,7 +337,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

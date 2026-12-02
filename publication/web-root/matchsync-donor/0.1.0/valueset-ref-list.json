@@ -12,18 +12,6 @@
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation"
   },
   {
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-center-type-vs",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "NMDPCenterTypeVS",
-    "title" : "NMDP Center Type ValueSet",
-    "description" : "All center types in the NMDP network.",
-    "systems" : ["http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-organization.html" : "NMDP Organization"
-  },
-  {
     "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-cmv-status-vs",
     "version" : "0.1.0",
     "status" : "active",
@@ -38,7 +26,7 @@
     "status" : "draft",
     "name" : "NMDPDonorStatusVS",
     "title" : "NMDP Donor Status ValueSet",
-    "description" : "All registry status codes for NMDP registered donors. Maps to ODS\nenterprise donor status values (AV, TU, AC, DE).",
+    "description" : "All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA).",
     "systems" : ["http://fhir.nmdp.org/CodeSystem/donor-status"]
   },
   {
@@ -47,11 +35,23 @@
     "status" : "active",
     "name" : "NMDPGLStringVS",
     "title" : "GL String Code Value Set",
-    "description" : "Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A*01:01:01:01+HLA-A*01:02).",
+    "description" : "GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A*02:RNFK or HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN).",
     "systems" : ["http://glstring.org"],
     "uses" : {
     },
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation"
+  },
+  {
+    "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "NMDPHemoglobinopathyScreeningVS",
+    "title" : "NMDP Hemoglobinopathy Screening Value Set",
+    "description" : "Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason.",
+    "systems" : ["http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"],
+    "uses" : {
+    },
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation"
   },
   {
     "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hla-gene-name-vs",
@@ -80,23 +80,10 @@
     "status" : "active",
     "name" : "NMDPOrderTypeVS",
     "title" : "NMDP Order Type Value Set",
-    "description" : "All codes from the NMDP Order Type code system.",
+    "description" : "Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values.",
     "systems" : ["http://fhir.nmdp.org/CodeSystem/order-type"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
-  },
-  {
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-specimen-type-vs",
-    "version" : "0.1.0",
-    "status" : "active",
-    "name" : "NMDPSpecimenTypeVS",
-    "title" : "NMDP Specimen Type Value Set",
-    "description" : "All specimen type codes for donor testing samples in the NMDP system.",
-    "systems" : ["http://terminology.nmdp.org/codesystem/specimen-type"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
+    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order"
   }]
 }

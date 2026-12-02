@@ -8,40 +8,63 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/ImplementationGuide/nmdp.fhir.donor-patient | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPDonorPatient |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPDonorPatient |
 
 # NMDP Donor Patient Implementation Guide
 
-This Implementation Guide defines the FHIR profiles for representing hematopoietic cell donors in the NMDP (National Marrow Donor Program / Be The Match) registry.
+This Implementation Guide defines the FHIR data contract of the NMDP (National Marrow Donor Program / Be The Match) Donor API. The API returns donor, cord blood unit (CBU) and recipient data, together with the orders a transplant center is authorized to see. The Donor API is the source of truth for this IG: the profiles describe what the API returns.
+
+## How the API works
+
+The API is a single `GET` endpoint. The caller sends exactly one of these query parameters:
+
+| | |
+| :--- | :--- |
+| `grid` | The donor with that GRID, its Observations, and its authorized orders |
+| `cbuid` | The CBU with that source ID, its Observations, and its authorized orders |
+| `rid` | The recipient, plus each associated donor and CBU that has an authorized order, with their Observations and orders |
+
+`rid` takes precedence over `grid` and `cbuid`. Sending `grid` and `cbuid` together is rejected with a 400.
+
+The response is a FHIR `Bundle` of type `collection` whose entries are linked by `urn:uuid` `fullUrl` values. Donor and CBU data are returned only if the caller's transplant center has at least one authorized order for the subject. Otherwise the API returns a 200 with an empty Bundle, which is identical to the response for an unknown subject. Errors are returned as an `OperationOutcome`. See [Capability Statement](capability-statement.md) and [Security and Privacy](security-and-privacy.md).
 
 ## Scope
 
-The Donor Patient IG covers:
+* **Donor** — date of birth, gender, race, ethnicity, ABO/Rh, CMV, weight, HLA, registry status
+* **CBU** — date of birth, gender, race, ethnicity, ABO/Rh, CMV, weight, HLA, hemoglobinopathy screening, registry status
+* **Recipient** — enterprise ID, RID, local ID, date of birth, gender
+* **Orders** — donor confirmatory typing orders and CBU orders, as `ServiceRequest`
 
-* **Donor demographics** — Date of Birth, Gender, Race, Ethnicity, HLA, Blood Type, Abo/Rh/CMV, Weight
-* **Cord Blood Unit demographics** — Date of Birth, Gender, Race, Ethnicity, HLA, Blood Type, ABO/Rh/CMV, Hemoglobin
-* **Donor identifiers** — Donor ID (source-id), GRID (Global Registration Identifier for Donors), ION ID (Issuing Organization Number)
-* **CBU identifiers** — Registry ID, CBU Source ID, CBB (Cord Blood Bank) ID
-* **Donor/CBU status** — active, inactive, deferred, unavailable
+The API does not return names, addresses, contact details, organizations or specimens.
 
 ## Profiles
 
 | | | |
 | :--- | :--- | :--- |
-| [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | Patient | A hematopoietic cell donor registered in the NMDP registry |
+| [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | Patient | A donor |
+| [NMDPCBUPatient](StructureDefinition-nmdp-cbu-patient.md) | Patient | A cord blood unit |
+| [NMDPRecipientPatient](StructureDefinition-nmdp-recipient-patient.md) | Patient | The recipient (rid path only) |
+| [NMDPABORhObservation](StructureDefinition-nmdp-abo-rh-observation.md) | Observation | ABO and Rh group |
+| [NMDPCMVObservation](StructureDefinition-nmdp-cmv-observation.md) | Observation | CMV IgG antibody |
+| [NMDPBodyWeightObservation](StructureDefinition-nmdp-body-weight-observation.md) | Observation | Body weight in kg |
+| [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | Observation | HLA genotype for one locus |
+| [NMDPHemoglobinopathyObservation](StructureDefinition-nmdp-hemoglobinopathy-observation.md) | Observation | CBU hemoglobinopathy screening |
+| [NMDPDonorOrder](StructureDefinition-nmdp-donor-order.md) | ServiceRequest | A donor order (confirmatory typing) |
+| [NMDPCBUOrder](StructureDefinition-nmdp-cbu-order.md) | ServiceRequest | A CBU order |
 
 ## Extensions
 
 | | | |
 | :--- | :--- | :--- |
-| [DonorStatus](StructureDefinition-donor-status.md) | Patient | The registration status of a donor |
+| [DonorStatus](StructureDefinition-donor-status.md) | Patient | The registry status of a donor |
+| [CBUStatus](StructureDefinition-cbu-status.md) | Patient | The registry status of a CBU |
 
 ## Dependencies
 
 This IG depends on:
 
 * [FHIR R4 (4.0.1)](http://hl7.org/fhir/R4/)
-* [US Core 6.1.0](http://hl7.org/fhir/us/core/STU6.1/)
+* [US Core 6.1.0](http://hl7.org/fhir/us/core/STU6.1/), for the Race and Ethnicity extensions only
 
 
 
@@ -56,7 +79,7 @@ This IG depends on:
   "name" : "NMDPDonorPatient",
   "title" : "NMDP Donor Patient Implementation Guide",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -98,7 +121,7 @@ This IG depends on:
     }],
     "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
     "packageId" : "hl7.fhir.uv.extensions.r4",
-    "version" : "5.4.0"
+    "version" : "5.4.1"
   },
   {
     "id" : "hl7_fhir_us_core",
@@ -132,7 +155,7 @@ This IG depends on:
     {
       "extension" : [{
         "url" : "code",
-        "valueString" : "show-hierarchies"
+        "valueString" : "excludettl"
       },
       {
         "url" : "value",
@@ -143,11 +166,77 @@ This IG depends on:
     {
       "extension" : [{
         "url" : "code",
-        "valueString" : "excludettl"
+        "valueString" : "special-url"
       },
       {
         "url" : "value",
-        "valueString" : "true"
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/cmv-status"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueString" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/donor-status"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueString" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueString" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/order-type"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueString" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://terminology.nmdp.org/codesystem/hla-gene-name"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueString" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/StructureDefinition/donor-status"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueString" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/StructureDefinition/cbu-status"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -433,7 +522,7 @@ This IG depends on:
     {
       "extension" : [{
         "url" : "code",
-        "valueCode" : "show-hierarchies"
+        "valueCode" : "excludettl"
       },
       {
         "url" : "value",
@@ -444,11 +533,77 @@ This IG depends on:
     {
       "extension" : [{
         "url" : "code",
-        "valueCode" : "excludettl"
+        "valueCode" : "special-url"
       },
       {
         "url" : "value",
-        "valueString" : "true"
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/cmv-status"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/donor-status"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/CodeSystem/order-type"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://terminology.nmdp.org/codesystem/hla-gene-name"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/StructureDefinition/donor-status"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "special-url"
+      },
+      {
+        "url" : "value",
+        "valueString" : "http://fhir.nmdp.org/StructureDefinition/cbu-status"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -734,7 +889,7 @@ This IG depends on:
         "reference" : "StructureDefinition/cbu-status"
       },
       "name" : "CBU Status",
-      "description" : "The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available').",
+      "description" : "The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available').",
       "exampleBoolean" : false
     },
     {
@@ -750,7 +905,7 @@ This IG depends on:
         "reference" : "StructureDefinition/donor-status"
       },
       "name" : "Donor Status",
-      "description" : "The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable').",
+      "description" : "The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'.",
       "exampleBoolean" : false
     },
     {
@@ -760,14 +915,14 @@ This IG depends on:
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-ExampleCBUHemoglobin.html"
+        "valueUri" : "Observation-ExampleCBUHemoglobinopathy.html"
       }],
       "reference" : {
-        "reference" : "Observation/ExampleCBUHemoglobin"
+        "reference" : "Observation/ExampleCBUHemoglobinopathy"
       },
-      "name" : "Example CBU Hemoglobin Observation",
-      "description" : "An example hemoglobin observation for a Cord Blood Unit (14.2 g/dL).",
-      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation"
+      "name" : "Example CBU Hemoglobinopathy Screening Observation",
+      "description" : "A normal hemoglobinopathy screening result (code NM) for a Cord Blood Unit.",
+      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation"
     },
     {
       "extension" : [{
@@ -781,8 +936,8 @@ This IG depends on:
       "reference" : {
         "reference" : "ServiceRequest/ExampleCBUOrder"
       },
-      "name" : "Example CBU Order",
-      "description" : "An example high resolution typing order for a Cord Blood Unit. Subject is the recipient, performer is the CBU.",
+      "name" : "Example CBU Order (rid path)",
+      "description" : "An example CBU order returned on the rid path. Both the subject (recipient) and the performer (CBU) are literal references to Patients in the Bundle. The code is an ESB serviceCode returned as-is, with the code and display equal.",
       "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-order"
     },
     {
@@ -798,7 +953,7 @@ This IG depends on:
         "reference" : "Patient/ExampleCBUPatient"
       },
       "name" : "Example CBU Patient",
-      "description" : "An example Cord Blood Unit (CBU) registered in the NMDP registry, demonstrating all CBU identifier slices and demographics.",
+      "description" : "An example Cord Blood Unit (CBU) returned on the cbuid path. The API returns the CBU source ID as Patient.id and as the cbu-source-id identifier, with no name.",
       "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-patient"
     },
     {
@@ -813,24 +968,8 @@ This IG depends on:
       "reference" : {
         "reference" : "Patient/ExampleDeceasedDonor"
       },
-      "name" : "Example Deceased Donor",
-      "description" : "A donor who is deceased, demonstrating the donor-status extension with Permanently Unavailable.",
-      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Patient"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Patient-ExampleDeferredDonor.html"
-      }],
-      "reference" : {
-        "reference" : "Patient/ExampleDeferredDonor"
-      },
-      "name" : "Example Deferred Donor",
-      "description" : "A donor who is temporarily unavailable (e.g., post-collection).",
+      "name" : "Example Deleted Donor",
+      "description" : "A donor whose registry status is deleted (ESB code DE), demonstrating the donor-status extension.",
       "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"
     },
     {
@@ -893,25 +1032,9 @@ This IG depends on:
       "reference" : {
         "reference" : "ServiceRequest/ExampleDonorOrder"
       },
-      "name" : "Example Donor CT Order",
-      "description" : "An example confirmatory typing order for an NMDP donor. Subject is the recipient, performer is the donor.",
+      "name" : "Example Donor CT Order (grid path)",
+      "description" : "An example confirmatory typing order returned on the grid path. The recipient is not in the Bundle, so the subject is a logical reference by recipient GUID. The performer is the donor.",
       "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-order"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Specimen"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Specimen-ExampleDonorSpecimen.html"
-      }],
-      "reference" : {
-        "reference" : "Specimen/ExampleDonorSpecimen"
-      },
-      "name" : "Example Donor Specimen",
-      "description" : "An example blood specimen (EDTA tube) collected from a donor for HLA confirmatory typing.",
-      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen"
     },
     {
       "extension" : [{
@@ -925,8 +1048,8 @@ This IG depends on:
       "reference" : {
         "reference" : "Patient/ExampleDonorNoGrid"
       },
-      "name" : "Example Donor With GRID Only",
-      "description" : "A donor with a GRID identifier and no source ID yet assigned.",
+      "name" : "Example Donor Without Identifier (rid path)",
+      "description" : "An associated donor returned on the rid path. The API identifies it only by its enterprise GUID in Patient.id and returns no identifier.",
       "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"
     },
     {
@@ -996,22 +1119,6 @@ This IG depends on:
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ServiceRequest"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ServiceRequest-ExampleIDMOrder.html"
-      }],
-      "reference" : {
-        "reference" : "ServiceRequest/ExampleIDMOrder"
-      },
-      "name" : "Example IDM Order",
-      "description" : "An example infectious disease marker testing order for a donor prior to collection.",
-      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "Patient"
       },
       {
@@ -1038,24 +1145,8 @@ This IG depends on:
         "reference" : "Patient/ExampleNMDPDonor"
       },
       "name" : "Example NMDP Donor",
-      "description" : "An example donor registered in the NMDP registry.",
+      "description" : "An example donor returned on the grid path. The API returns the GRID as Patient.id and as an identifier, with no name.",
       "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Organization"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Organization-ExampleNMDPDonorCenter.html"
-      }],
-      "reference" : {
-        "reference" : "Organization/ExampleNMDPDonorCenter"
-      },
-      "name" : "Example NMDP Donor Center",
-      "description" : "An example donor center in the NMDP network.",
-      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization"
     },
     {
       "extension" : [{
@@ -1070,8 +1161,24 @@ This IG depends on:
         "reference" : "Patient/ExampleRecipientPatient"
       },
       "name" : "Example Recipient Patient",
-      "description" : "An example recipient patient identified by RID and local ID. Used as the subject of donor and CBU orders.",
-      "exampleBoolean" : true
+      "description" : "An example recipient returned on the rid path. The API returns the recipient enterprise GUID as Patient.id, the RID and local ID as identifiers, birthDate and gender. It returns no name.",
+      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Patient"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Patient-ExampleDeferredDonor.html"
+      }],
+      "reference" : {
+        "reference" : "Patient/ExampleDeferredDonor"
+      },
+      "name" : "Example Temporarily Unavailable Donor",
+      "description" : "A donor who is temporarily unavailable (ESB code TU), with a source ID identifier alongside the GRID.",
+      "exampleCanonical" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"
     },
     {
       "extension" : [{
@@ -1086,7 +1193,7 @@ This IG depends on:
         "reference" : "ValueSet/nmdp-glstring-vs"
       },
       "name" : "GL String Code Value Set",
-      "description" : "Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A*01:01:01:01+HLA-A*01:02).",
+      "description" : "GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A*02:RNFK or HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN).",
       "exampleBoolean" : false
     },
     {
@@ -1150,39 +1257,7 @@ This IG depends on:
         "reference" : "StructureDefinition/nmdp-cbu-order"
       },
       "name" : "NMDP CBU Order",
-      "description" : "A profile representing a Cord Blood Unit (CBU) workup order in the NMDP system. CBU orders can include high resolution typing for individual loci or a full panel. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the CBU Patient.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "CodeSystem"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "CodeSystem-nmdp-center-type.html"
-      }],
-      "reference" : {
-        "reference" : "CodeSystem/nmdp-center-type"
-      },
-      "name" : "NMDP Center Type",
-      "description" : "Types of centers in the NMDP network.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-nmdp-center-type-vs.html"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/nmdp-center-type-vs"
-      },
-      "name" : "NMDP Center Type ValueSet",
-      "description" : "All center types in the NMDP network.",
+      "description" : "A Cord Blood Unit (CBU) order, returned as a ServiceRequest. The API emits one ServiceRequest per\norder. ServiceRequest.code is the first non-blank serviceCode on the customer order line items (then the\nfulfillment order line items), returned as-is, so it is not limited to the codes in the NMDP Order Type code system.\n\nServiceRequest.performer references the CBU Patient. The subject follows the same rules as the donor order: a\nlogical recipient-guid reference on the `cbuid` path, or a literal Patient reference on the `rid` path.",
       "exampleBoolean" : false
     },
     {
@@ -1198,7 +1273,7 @@ This IG depends on:
         "reference" : "StructureDefinition/nmdp-cmv-observation"
       },
       "name" : "NMDP CMV Observation",
-      "description" : "An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative, Inconclusive, Untested).",
+      "description" : "An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative).",
       "exampleBoolean" : false
     },
     {
@@ -1214,7 +1289,7 @@ This IG depends on:
         "reference" : "CodeSystem/nmdp-cmv-status"
       },
       "name" : "NMDP CMV Status Code System",
-      "description" : "Text-based status codes for CMV IgG antibody presence in donor and CBU testing.",
+      "description" : "Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted.",
       "exampleBoolean" : false
     },
     {
@@ -1246,7 +1321,7 @@ This IG depends on:
         "reference" : "StructureDefinition/nmdp-cbu-patient"
       },
       "name" : "NMDP Cord Blood Unit (CBU) Patient",
-      "description" : "A profile representing a Cord Blood Unit (CBU) in the NMDP registry. CBUs are identified by having a cbu-source-id identifier (no GRID). CBUs are not tied to a real person — they represent a cord blood unit. The Patient.id should be the CBU source ID.",
+      "description" : "A Cord Blood Unit (CBU) in the NMDP registry, as returned by the Donor API. A CBU is not a\nreal person. On the `cbuid` path the Patient.id is the CBU source ID and the same value is returned as\nthe cbu-source-id identifier. On the `rid` path, associated CBUs are identified only by their\nenterprise GUID in Patient.id and carry no cbu-source-id. The API does not return a name, so this\nprofile does not require one (see ADR-0007).",
       "exampleBoolean" : false
     },
     {
@@ -1262,7 +1337,7 @@ This IG depends on:
         "reference" : "CapabilityStatement/NMDPDonorAPICapabilityStatement"
       },
       "name" : "NMDP Donor API Capability Statement",
-      "description" : "Describes the expected capabilities of the NMDP Donor API FHIR server, including supported resources, interactions, and search parameters.",
+      "description" : "Describes the capabilities of the NMDP Donor API. The API is a single GET endpoint selected by the rid, grid or cbuid query parameter. It returns a collection Bundle of Patient, Observation and ServiceRequest resources, or an OperationOutcome on error.",
       "exampleBoolean" : false
     },
     {
@@ -1278,7 +1353,7 @@ This IG depends on:
         "reference" : "StructureDefinition/nmdp-donor-order"
       },
       "name" : "NMDP Donor Order",
-      "description" : "A profile representing a donor workup order in the NMDP system. For donors, the ordered item is always confirmatory typing. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the donor Patient.",
+      "description" : "A donor order, returned as a ServiceRequest. The API emits a donor ServiceRequest only for an order\nwhose customer order has a line item with serviceCode CT (Confirmatory Typing).\n\nServiceRequest.performer references the donor Patient. On the `grid` path the recipient is not in the Bundle, so\nServiceRequest.subject is a logical reference: type Patient with an identifier under the recipient-guid system. If\nthe order has no recipientGuid, the subject is the donor Patient and performer is omitted. On the `rid` path both\nsubject and performer are literal references to Patients in the Bundle.",
       "exampleBoolean" : false
     },
     {
@@ -1294,23 +1369,7 @@ This IG depends on:
         "reference" : "StructureDefinition/nmdp-donor-patient"
       },
       "name" : "NMDP Donor Patient",
-      "description" : "A profile representing a hematopoietic cell donor registered in the NMDP registry. Donors are identified by having an NMDP GRID identifier. The Patient.id should be the GRID value.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-nmdp-donor-specimen.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/nmdp-donor-specimen"
-      },
-      "name" : "NMDP Donor Specimen",
-      "description" : "A profile representing a testing specimen (blood tube, buccal swab, etc.) collected from a donor for HLA typing or infectious disease marker testing. Specimens are identified by Order Number + Donor GRID rather than individual specimen IDs.",
+      "description" : "A hematopoietic cell donor registered in the NMDP registry, as returned by the Donor API.\n\nOn the `grid` path the Patient.id is the GRID and the GRID is returned as an identifier. On the `rid`\npath, associated donors are identified only by their enterprise GUID in Patient.id and carry no\nidentifier. The API does not return a name, address or contact details, so this profile does not\nrequire them (see ADR-0007).",
       "exampleBoolean" : false
     },
     {
@@ -1326,7 +1385,7 @@ This IG depends on:
         "reference" : "CodeSystem/nmdp-donor-status"
       },
       "name" : "NMDP Donor Status",
-      "description" : "Status codes for NMDP registered donors. These codes represent the\nenterprise Registry Status maintained by NMDP, indicating a donor's availability\nfor patient search, matching, and product request activities. Source: ODS\nDonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is\nconveyed as a valueString on the donor-status extension.",
+      "description" : "Registry status values emitted by the Donor API for donors and CBUs. The API maps the\nESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the\nvalue is conveyed as a valueString on the donor-status (or cbu-status) extension.",
       "exampleBoolean" : false
     },
     {
@@ -1342,7 +1401,23 @@ This IG depends on:
         "reference" : "ValueSet/nmdp-donor-status-vs"
       },
       "name" : "NMDP Donor Status ValueSet",
-      "description" : "All registry status codes for NMDP registered donors. Maps to ODS\nenterprise donor status values (AV, TU, AC, DE).",
+      "description" : "All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA).",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-nmdp-hemoglobinopathy-screening.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/nmdp-hemoglobinopathy-screening"
+      },
+      "name" : "NMDP Hemoglobinopathy Screening Code System",
+      "description" : "Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening.",
       "exampleBoolean" : false
     },
     {
@@ -1352,13 +1427,29 @@ This IG depends on:
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-nmdp-hemoglobin-observation.html"
+        "valueUri" : "StructureDefinition-nmdp-hemoglobinopathy-observation.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/nmdp-hemoglobin-observation"
+        "reference" : "StructureDefinition/nmdp-hemoglobinopathy-observation"
       },
-      "name" : "NMDP Hemoglobin Observation",
-      "description" : "An observation representing a CBU's hemoglobin level. Uses LOINC 718-7 (Hemoglobin [Mass/volume] in Blood) and valueQuantity in g/dL.",
+      "name" : "NMDP Hemoglobinopathy Screening Observation",
+      "description" : "A CBU's hemoglobinopathy screening result. There is no LOINC code for this categorical result, so both\nObservation.code and the value use the NMDP hemoglobinopathy screening code system.\n\nFor ESB code D (Not Done) the API returns status cancelled with dataAbsentReason not-performed and no value. For U\n(Unknown) it returns status final with dataAbsentReason unknown and no value. All other codes, including CD and NC,\nare returned as valueCodeableConcept.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-nmdp-hemoglobinopathy-screening-vs.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/nmdp-hemoglobinopathy-screening-vs"
+      },
+      "name" : "NMDP Hemoglobinopathy Screening Value Set",
+      "description" : "Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason.",
       "exampleBoolean" : false
     },
     {
@@ -1406,7 +1497,7 @@ This IG depends on:
         "reference" : "StructureDefinition/nmdp-hla-genotype"
       },
       "name" : "NMDP HLA Genotype Observation",
-      "description" : "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed.",
+      "description" : "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed.",
       "exampleBoolean" : false
     },
     {
@@ -1428,22 +1519,6 @@ This IG depends on:
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-nmdp-idm-order.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/nmdp-idm-order"
-      },
-      "name" : "NMDP IDM Order",
-      "description" : "A profile for Infectious Disease Marker (IDM) orders. IDM testing is required for donor clearance before stem cell collection.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "CodeSystem"
       },
       {
@@ -1454,7 +1529,7 @@ This IG depends on:
         "reference" : "CodeSystem/nmdp-order-type"
       },
       "name" : "NMDP Order Type Code System",
-      "description" : "Codes identifying the type of donor or CBU workup order in the NMDP system.",
+      "description" : "Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.\nThe code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other\nserviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because\nthat set is open-ended, this code system is a fragment and lists only the confirmed entries.",
       "exampleBoolean" : false
     },
     {
@@ -1470,7 +1545,7 @@ This IG depends on:
         "reference" : "ValueSet/nmdp-order-type-vs"
       },
       "name" : "NMDP Order Type Value Set",
-      "description" : "All codes from the NMDP Order Type code system.",
+      "description" : "Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values.",
       "exampleBoolean" : false
     },
     {
@@ -1480,45 +1555,13 @@ This IG depends on:
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-nmdp-organization.html"
+        "valueUri" : "StructureDefinition-nmdp-recipient-patient.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/nmdp-organization"
+        "reference" : "StructureDefinition/nmdp-recipient-patient"
       },
-      "name" : "NMDP Organization",
-      "description" : "An organization participating in the NMDP network (donor centers, transplant centers, collection centers, apheresis centers).",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "CodeSystem"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "CodeSystem-nmdp-specimen-type.html"
-      }],
-      "reference" : {
-        "reference" : "CodeSystem/nmdp-specimen-type"
-      },
-      "name" : "NMDP Specimen Type Code System",
-      "description" : "Codes identifying the type of specimen collected from a donor for HLA typing or infectious disease marker testing.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-nmdp-specimen-type-vs.html"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/nmdp-specimen-type-vs"
-      },
-      "name" : "NMDP Specimen Type Value Set",
-      "description" : "All specimen type codes for donor testing samples in the NMDP system.",
+      "name" : "NMDP Recipient Patient",
+      "description" : "The transplant recipient, returned only on the `rid` path of the Donor API. The scope is\ndeliberately small: id (the recipient enterprise GUID), identifiers, birthDate and gender. The API\nreturns no recipient name, race, ethnicity, weight or HLA.",
       "exampleBoolean" : false
     }],
     "page" : {

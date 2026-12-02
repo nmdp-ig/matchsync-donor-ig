@@ -7,104 +7,81 @@
 
 # Capability Statement
 
-The [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md) describes the expected capabilities of a server implementing the NMDP Donor API FHIR interface. The server provides read and search access to donor demographics, HLA typing results, and order information for authorized transplant centers.
-
-The summary below mirrors that generated artifact so the key capabilities live on this page. See the [full generated Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md) for the complete machine-readable definition (also linked from the Artifacts tab).
+The [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md) describes the NMDP Donor API as built. The API is one `GET` endpoint. It does not offer FHIR read or per-resource search interactions. See the [full generated Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md) for the machine-readable definition.
 
 ## Server Summary
 
 | | |
 | :--- | :--- |
 | FHIR Version | 4.0.1 (R4) |
-| Supported Formats | JSON, XML |
+| Supported Formats | JSON (`application/fhir+json`) |
 | Mode | Server |
 | Kind | Requirements |
 
+## Request
+
+The caller sends exactly one of these query parameters:
+
+| | | |
+| :--- | :--- | :--- |
+| `grid` | token | Donor GRID. Returns the donor, its Observations and its authorized orders. |
+| `cbuid` | token | CBU source ID. Returns the CBU, its Observations and its authorized orders. Cannot be combined with`grid`. |
+| `rid` | token | Recipient ID. Returns the recipient, plus each associated donor and CBU that has an authorized order, with their Observations and orders. Takes precedence over`grid`and`cbuid`. |
+
+## Response
+
+A successful response is a `Bundle` of type `collection`. Entries have `urn:uuid` `fullUrl` values, and Observations and ServiceRequests point to Patients through those values. Resources are listed in this order:
+
+* `grid`: the donor Patient, its Observations, then its ServiceRequests
+* `cbuid`: the CBU Patient, its Observations, then its ServiceRequests
+* `rid`: the recipient Patient, then each associated subject's Patient and Observations, then all ServiceRequests
+
+Donor and CBU data are returned only when the caller's transplant center has at least one authorized order for the subject, whatever the order status. Otherwise the API returns a 200 with an empty Bundle (`entry: []`). That response is identical to the one for an unknown subject, so a caller cannot tell the two apart.
+
 ## Supported Resources
 
-The server exposes the following resource types, each constrained by a profile defined in this IG:
-
-### Patient (NMDPDonorPatient)
-
-Profile: [`NMDPDonorPatient`](StructureDefinition-nmdp-donor-patient.md)
-
-Represents hematopoietic cell donors registered in the NMDP registry.
-
-**Interactions:**
+### Patient
 
 | | |
 | :--- | :--- |
-| `read` | Retrieve a single donor by logical ID |
-| `search-type` | Search for donors |
+| [`NMDPDonorPatient`](StructureDefinition-nmdp-donor-patient.md) | A donor |
+| [`NMDPCBUPatient`](StructureDefinition-nmdp-cbu-patient.md) | A CBU |
+| [`NMDPRecipientPatient`](StructureDefinition-nmdp-recipient-patient.md) | The recipient (`rid`only) |
 
-**Search Parameters:**
+### Observation
 
-| | | |
-| :--- | :--- | :--- |
-| `identifier` | token | Search by GRID, Donor ID (source-id), or CBU ID (cbu-source-id) |
-| `_id` | token | Search by logical resource ID |
-
-### Observation (NMDPHLAGenotype)
-
-Profile: [`NMDPHLAGenotype`](StructureDefinition-nmdp-hla-genotype.md)
-
-Represents HLA genotyping results for a donor at a specific gene locus.
-
-**Interactions:**
+Returned only inside the Bundle. There is no read or search interaction.
 
 | | |
 | :--- | :--- |
-| `read` | Retrieve a single HLA observation by logical ID |
-| `search-type` | Search for HLA observations |
+| [`NMDPABORhObservation`](StructureDefinition-nmdp-abo-rh-observation.md) | ABO and Rh group |
+| [`NMDPCMVObservation`](StructureDefinition-nmdp-cmv-observation.md) | CMV IgG antibody |
+| [`NMDPBodyWeightObservation`](StructureDefinition-nmdp-body-weight-observation.md) | Body weight in kg |
+| [`NMDPHLAGenotype`](StructureDefinition-nmdp-hla-genotype.md) | One per HLA locus present |
+| [`NMDPHemoglobinopathyObservation`](StructureDefinition-nmdp-hemoglobinopathy-observation.md) | CBU hemoglobinopathy screening |
 
-**Search Parameters:**
+An Observation is omitted when its source value is missing, nil, unmapped, or (for weight) zero.
 
-| | | |
-| :--- | :--- | :--- |
-| `subject` | reference | Search HLA observations by donor Patient reference |
-| `code` | token | Search by observation code (e.g., LOINC gene code) |
+### ServiceRequest
 
-### ServiceRequest (NMDPDonorOrder)
-
-Profile: [`NMDPDonorOrder`](StructureDefinition-nmdp-donor-order.md)
-
-Represents donor workup and collection orders (CT, IDM, PBSC, Marrow).
-
-**Interactions:**
+Returned only inside the Bundle, filtered to orders the caller's transplant center is authorized to see.
 
 | | |
 | :--- | :--- |
-| `read` | Retrieve a single order by logical ID |
-| `search-type` | Search for orders |
+| [`NMDPDonorOrder`](StructureDefinition-nmdp-donor-order.md) | Donor confirmatory typing orders |
+| [`NMDPCBUOrder`](StructureDefinition-nmdp-cbu-order.md) | CBU orders |
 
-**Search Parameters:**
+## Errors
 
-| | | |
-| :--- | :--- | :--- |
-| `subject` | reference | Search orders by donor Patient reference |
-| `identifier` | token | Search by NMDP Order ID |
-
-### Organization (NMDPOrganization)
-
-Profile: [`NMDPOrganization`](StructureDefinition-nmdp-organization.md)
-
-Represents donor centers, transplant centers, and collection centers participating in the NMDP network.
-
-**Interactions:**
+Errors are returned as an `OperationOutcome` with the HTTP status of the failure.
 
 | | |
 | :--- | :--- |
-| `read` | Retrieve a single organization by logical ID |
-| `search-type` | Search for organizations |
-
-**Search Parameters:**
-
-| | | |
-| :--- | :--- | :--- |
-| `identifier` | token | Search by NMDP Center ID |
-| `name` | string | Search by organization name |
+| 400 | None of`rid`,`grid`or`cbuid`was sent, or`grid`and`cbuid`were sent together |
+| 403 | The token has no transplant-center read role |
+| 502 / 503 | An upstream dependency failed (for example the business-party directory) |
 
 ## Security
 
-The NMDP Donor API requires OAuth 2.0 authorization. Only authenticated transplant centers with appropriate data-sharing agreements may access donor information. Access is scoped per transplant center — a center may only retrieve donors and orders relevant to its own search activities.
+The API requires an OAuth 2.0 bearer token. The token's `matchsync_donor_detail_authz_cc` claim must hold at least one role of the form `l2_role_matchsync_donor_tc_<TC>_detail_read`. A token with several such roles is authorized for each of those transplant centers. See [Connecting to the Donor API](connecting-to-the-donor-api.md) and [Security and Privacy](security-and-privacy.md).
 

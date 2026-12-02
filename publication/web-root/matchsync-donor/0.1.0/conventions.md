@@ -11,12 +11,12 @@ This page describes the naming conventions, namespace patterns, and file organiz
 
 ## Namespace Conventions
 
-NMDP FHIR artifacts follow a consistent URI structure across three namespace prefixes:
+The Donor API is the source of truth for every system URI in this IG. NMDP FHIR artifacts use these prefixes:
 
 | | | |
 | :--- | :--- | :--- |
-| Identifier systems | `http://terminology.nmdp.org/identifier/` | `http://terminology.nmdp.org/identifier/donor` |
-| Code systems | `http://terminology.nmdp.org/codesystem/` | `http://terminology.nmdp.org/codesystem/donor-center` |
+| Identifier systems | `http://nmdp.org/identifier/` | `http://nmdp.org/identifier/grid` |
+| Code systems | `http://fhir.nmdp.org/CodeSystem/` | `http://fhir.nmdp.org/CodeSystem/order-type` |
 | Extensions | `http://fhir.nmdp.org/StructureDefinition/` | `http://fhir.nmdp.org/StructureDefinition/donor-status` |
 
 Profiles and other StructureDefinitions published in this IG use the IG canonical as their base:
@@ -25,6 +25,8 @@ Profiles and other StructureDefinitions published in this IG use the IG canonica
 http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/<id>
 
 ```
+
+The extension StructureDefinitions are an exception. Each sets its `url` explicitly to the `http://fhir.nmdp.org/StructureDefinition/` form because that is the URL the API emits.
 
 ## Naming Patterns
 
@@ -66,31 +68,20 @@ All canonical URIs referenced across FSH files are defined as aliases in `input/
 
 | | | |
 | :--- | :--- | :--- |
-| `$nmdp-donor` | `http://terminology.nmdp.org/identifier/donor` | NMDP Donor ID |
-| `$nmdp-cbu` | `http://terminology.nmdp.org/identifier/cbu` | Cord Blood Unit ID |
-| `$nmdp-recipient` | `http://terminology.nmdp.org/identifier/recipient` | Recipient ID |
-| `$nmdp-local-id` | `http://terminology.nmdp.org/identifier/local-id` | Local ID (center-specific) |
-| `$nmdp-order` | `http://terminology.nmdp.org/identifier/order` | Order ID |
-| `$nmdp-hmlid` | `http://terminology.nmdp.org/identifier/hmlid` | HML message ID |
-| `$nmdp-specimen` | `http://terminology.nmdp.org/identifier/specimen` | Specimen ID |
+| `$nmdp-id-rid` | `http://nmdp.org/identifier/rid` | Recipient ID |
 | `$nmdp-id-grid` | `http://nmdp.org/identifier/grid` | NMDP GRID |
-| `$nmdp-id-source-id` | `http://nmdp.org/identifier/source-id` | Donor ID (source ID for a donor) |
-| `$nmdp-id-cbu-source-id` | `http://nmdp.org/identifier/cbu-source-id` | CBU ID (source ID for a cord blood unit) |
-| `$nmdp-id-cbu-registry-id` | `http://nmdp.org/identifier/cbu-registry-id` | CBU Registry ID |
-| `$nmdp-id-cbb-id` | `http://nmdp.org/identifier/cbb-id` | Cord Blood Bank ID |
-| `$cibmtr-crid` | `http://terminology.cibmtr.org/identifier/CRID` | CIBMTR CRID |
+| `$nmdp-id-source-id` | `http://nmdp.org/identifier/source-id` | Donor source ID |
+| `$nmdp-id-local-id` | `http://nmdp.org/identifier/local-id` | Recipient local ID |
+| `$nmdp-id-cbu-source-id` | `http://nmdp.org/identifier/cbu-source-id` | CBU source ID |
+| `$nmdp-id-matchsource-order` | `http://nmdp.org/identifier/matchsource-order` | MatchSource order number |
+| `$nmdp-id-recipient-guid` | `http://nmdp.org/identifier/recipient-guid` | Recipient GUID, used in logical references |
 
 ### Code System Aliases
 
 | | | |
 | :--- | :--- | :--- |
-| `$nmdp-center-type` | `http://terminology.nmdp.org/codesystem/center-type` | Center type codes |
-| `$nmdp-donor-center` | `http://terminology.nmdp.org/codesystem/donor-center` | Donor center codes |
-| `$nmdp-tc` | `http://terminology.nmdp.org/codesystem/transplant-center` | Transplant center codes |
-| `$nmdp-cc` | `http://terminology.nmdp.org/codesystem/collection-center` | Collection center codes |
-| `$nmdp-ac` | `http://terminology.nmdp.org/codesystem/apheresis-center` | Apheresis center codes |
-| `$cibmtr-tc` | `http://terminology.cibmtr.org/codesystem/transplant-center` | CIBMTR transplant center codes |
-| `$cibmtr-subject-type` | `http://terminology.cibmtr.org/codesystem/subject-type` | CIBMTR subject type codes |
+| `$fhir-nmdp-order-type` | `http://fhir.nmdp.org/CodeSystem/order-type` | Order type (ESB serviceCode) |
+| `$fhir-nmdp-hemoglobinopathy` | `http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code` | CBU hemoglobinopathy screening |
 
 ### External System Aliases
 
@@ -98,8 +89,12 @@ All canonical URIs referenced across FSH files are defined as aliases in `input/
 | :--- | :--- | :--- |
 | `$loinc` | `http://loinc.org` | LOINC |
 | `$sct` | `http://snomed.info/sct` | SNOMED CT |
+| `$glstring` | `http://glstring.org` | GL String |
+| `$ucum` | `http://unitsofmeasure.org` | UCUM |
 | `$us-core-race` | `http://hl7.org/fhir/us/core/StructureDefinition/us-core-race` | US Core Race extension |
 | `$us-core-ethnicity` | `http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity` | US Core Ethnicity extension |
+| `$cdc-race-ethnicity` | `urn:oid:2.16.840.1.113883.6.238` | OMB race and ethnicity categories |
+| `$data-absent-reason` | `http://terminology.hl7.org/CodeSystem/data-absent-reason` | Data absent reason |
 
 When adding new canonical URIs, define an alias in `aliases.fsh` first, then reference it by alias name in all other FSH files.
 

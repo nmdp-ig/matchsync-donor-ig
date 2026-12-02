@@ -161,166 +161,101 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
     <p><!-- white space is critical inside of capture --></p>
-<div class="markdown-toc">
-<ul id="markdown-toc">
-  <li><a href="#order-workflow" id="markdown-toc-order-workflow">Order Workflow</a>    <ul>
-      <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
-      <li><a href="#order-types" id="markdown-toc-order-types">Order Types</a></li>
-      <li><a href="#typical-order-sequence" id="markdown-toc-typical-order-sequence">Typical Order Sequence</a></li>
-      <li><a href="#profiles" id="markdown-toc-profiles">Profiles</a>        <ul>
-          <li><a href="#nmdpdonororder" id="markdown-toc-nmdpdonororder">NMDPDonorOrder</a></li>
-          <li><a href="#nmdpidmorder" id="markdown-toc-nmdpidmorder">NMDPIDMOrder</a></li>
-        </ul>
-      </li>
-      <li><a href="#requester-vs-performer" id="markdown-toc-requester-vs-performer">Requester vs. Performer</a></li>
-      <li><a href="#servicerequest-lifecycle" id="markdown-toc-servicerequest-lifecycle">ServiceRequest Lifecycle</a></li>
-      <li><a href="#examples" id="markdown-toc-examples">Examples</a></li>
-    </ul>
-  </li>
-</ul>
-
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
 </div>
 <h1 id="order-workflow">Order Workflow</h1>
 
-<p>This page describes the donor order workflow — how transplant centers request donor workup and collection through the NMDP system, and how those orders are represented in FHIR.</p>
+<p>This page describes how the Donor API represents orders. Each order the caller's transplant center is authorized to see is returned as a <a href="http://hl7.org/fhir/R4/servicerequest.html">ServiceRequest</a> in the response Bundle.</p>
 
-<h2 id="overview">Overview</h2>
+<h2 id="which-orders-are-returned">Which orders are returned</h2>
 
-<p>When a transplant center identifies a potential donor match, it initiates a series of orders through NMDP to confirm compatibility and ultimately collect stem cells. Each order is represented as a <a href="http://hl7.org/fhir/R4/servicerequest.html">ServiceRequest</a> resource conforming to the <a href="StructureDefinition-nmdp-donor-order.html"><code class="language-plaintext highlighter-rouge">NMDPDonorOrder</code></a> profile.</p>
+<p>The API reads the subject's orders from the ESB and keeps only those whose customer business-partner GUID belongs to one of the caller's transplant centers. The subject's Patient and Observations are returned only when at least one order remains. See the <a href="capability-statement.html">Capability Statement</a>.</p>
 
-<h2 id="order-types">Order Types</h2>
+<h2 id="donor-orders">Donor orders</h2>
 
-<p>The following order types are defined in the <a href="ValueSet-nmdp-order-type-vs.html"><code class="language-plaintext highlighter-rouge">NMDPOrderTypeVS</code></a> value set:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Code</th>
-      <th>Display</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">ct</code></td>
-      <td>Confirmatory Typing</td>
-      <td>HLA confirmatory typing to verify initial typing results</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">idm</code></td>
-      <td>Infectious Disease Markers</td>
-      <td>IDM testing required for donor clearance before collection</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">collection</code></td>
-      <td>Collection</td>
-      <td>Generic stem cell collection order</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">pbsc</code></td>
-      <td>Peripheral Blood Stem Cell</td>
-      <td>PBSC collection via apheresis</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">marrow</code></td>
-      <td>Bone Marrow</td>
-      <td>Bone marrow harvest collection</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="typical-order-sequence">Typical Order Sequence</h2>
-
-<p>A donor workup follows this general sequence:</p>
-
-<ol>
-  <li><strong>Confirmatory Typing (CT)</strong> — The transplant center requests repeat HLA typing to verify the donor's initial results match at high resolution.</li>
-  <li><strong>Infectious Disease Markers (IDM)</strong> — Once typing is confirmed, IDM testing screens the donor for transmissible infections (HIV, Hepatitis B/C, CMV, etc.).</li>
-  <li><strong>Collection (PBSC or Marrow)</strong> — After medical clearance, the transplant center requests the final stem cell collection, specifying the product type (peripheral blood via apheresis or bone marrow harvest).</li>
-</ol>
-
-<p>Each step is an independent ServiceRequest with its own lifecycle status. Orders progress through the standard FHIR <a href="http://hl7.org/fhir/R4/valueset-request-status.html">request status</a> values: <code class="language-plaintext highlighter-rouge">draft</code> → <code class="language-plaintext highlighter-rouge">active</code> → <code class="language-plaintext highlighter-rouge">completed</code> (or <code class="language-plaintext highlighter-rouge">cancelled</code>/<code class="language-plaintext highlighter-rouge">revoked</code>).</p>
-
-<h2 id="profiles">Profiles</h2>
-
-<h3 id="nmdpdonororder">NMDPDonorOrder</h3>
-
-<p><a href="StructureDefinition-nmdp-donor-order.html"><code class="language-plaintext highlighter-rouge">NMDPDonorOrder</code></a> is the base profile for all donor orders. It constrains <code class="language-plaintext highlighter-rouge">ServiceRequest</code> with:</p>
-
-<ul>
-  <li><strong>identifier</strong> — Required NMDP Order ID (<code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/order</code>)</li>
-  <li><strong>intent</strong> — Fixed to <code class="language-plaintext highlighter-rouge">#order</code></li>
-  <li><strong>code</strong> — The order type, drawn from <code class="language-plaintext highlighter-rouge">NMDPOrderTypeVS</code> (extensible binding)</li>
-  <li><strong>subject</strong> — The donor (<code class="language-plaintext highlighter-rouge">Patient</code> reference)</li>
-  <li><strong>authoredOn</strong> — When the order was created</li>
-  <li><strong>requester</strong> — The transplant center or practitioner initiating the order</li>
-  <li><strong>performer</strong> — The donor center, collection center, or lab fulfilling the order</li>
-</ul>
-
-<h3 id="nmdpidmorder">NMDPIDMOrder</h3>
-
-<p><a href="StructureDefinition-nmdp-idm-order.html"><code class="language-plaintext highlighter-rouge">NMDPIDMOrder</code></a> is a child profile that extends <code class="language-plaintext highlighter-rouge">NMDPDonorOrder</code> specifically for Infectious Disease Marker testing. It adds:</p>
-
-<ul>
-  <li><strong>code</strong> — Fixed to <code class="language-plaintext highlighter-rouge">NMDPOrderTypeCS#idm</code></li>
-  <li><strong>specimen</strong> — References to blood specimens collected for IDM testing</li>
-</ul>
-
-<h2 id="requester-vs-performer">Requester vs. Performer</h2>
-
-<p>The <code class="language-plaintext highlighter-rouge">requester</code> and <code class="language-plaintext highlighter-rouge">performer</code> roles clarify organizational responsibility:</p>
+<p><a href="StructureDefinition-nmdp-donor-order.html"><code class="language-plaintext highlighter-rouge">NMDPDonorOrder</code></a> is emitted only when the order's customer order has a line item with <code class="language-plaintext highlighter-rouge">serviceCode</code> <code class="language-plaintext highlighter-rouge">CT</code> (Confirmatory Typing). An order without a <code class="language-plaintext highlighter-rouge">CT</code> line item produces no donor ServiceRequest.</p>
 
 <table>
   <thead>
     <tr>
-      <th>Role</th>
-      <th>Description</th>
-      <th>Typical Organization</th>
+      <th>Element</th>
+      <th>Source</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">requester</code></td>
-      <td>The organization or practitioner who initiated the order</td>
-      <td>Transplant center</td>
+      <td><code class="language-plaintext highlighter-rouge">status</code> / <code class="language-plaintext highlighter-rouge">intent</code></td>
+      <td>Fixed to <code class="language-plaintext highlighter-rouge">active</code> and <code class="language-plaintext highlighter-rouge">order</code>. The ESB <code class="language-plaintext highlighter-rouge">orderStatusCode</code> is not mapped.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">performer</code></td>
-      <td>The organization responsible for executing the order</td>
-      <td>Donor center, collection center, or testing lab</td>
+      <td><code class="language-plaintext highlighter-rouge">identifier</code></td>
+      <td>The order number from the customer order header, or from the fulfillment header when absent. System <code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/matchsource-order</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code</code></td>
+      <td><code class="language-plaintext highlighter-rouge">CT</code>, "Confirmatory Typing"</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">authoredOn</code></td>
+      <td>The customer order open date, or the entry date when absent. Date only.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">occurrenceDateTime</code></td>
+      <td>The earliest fulfillment order tracking date whose <code class="language-plaintext highlighter-rouge">serviceCode</code> is <code class="language-plaintext highlighter-rouge">TB</code>. Date only. Omitted if none.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subject</code> and <code class="language-plaintext highlighter-rouge">performer</code></td>
+      <td>See below</td>
     </tr>
   </tbody>
 </table>
 
-<p>In the NMDP context, the transplant center caring for the patient (recipient) is typically the <strong>requester</strong>. NMDP coordinates with a <strong>donor center</strong> (for CT and IDM) or a <strong>collection center</strong> (for PBSC/Marrow) to perform the work.</p>
+<h2 id="cbu-orders">CBU orders</h2>
 
-<h2 id="servicerequest-lifecycle">ServiceRequest Lifecycle</h2>
+<p><a href="StructureDefinition-nmdp-cbu-order.html"><code class="language-plaintext highlighter-rouge">NMDPCBUOrder</code></a> is emitted once per order. The <code class="language-plaintext highlighter-rouge">code</code> is the first non-blank <code class="language-plaintext highlighter-rouge">serviceCode</code> on the customer order line items, then on the fulfillment order line items. It is not limited to <code class="language-plaintext highlighter-rouge">CT</code>. The <code class="language-plaintext highlighter-rouge">occurrenceDateTime</code> is the earliest fulfillment tracking date of any service code.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─────────┐      ┌─────────┐      ┌───────────┐
-│  draft  │ ───► │ active  │ ───► │ completed │
-└─────────┘      └─────────┘      └───────────┘
-                      │
-                      ▼
-               ┌─────────────┐
-               │  cancelled  │
-               │  / revoked  │
-               └─────────────┘
-</code></pre></div></div>
+<h2 id="order-type-codes">Order type codes</h2>
 
-<ul>
-  <li><strong>draft</strong> — Order created but not yet submitted</li>
-  <li><strong>active</strong> — Order accepted and in progress</li>
-  <li><strong>completed</strong> — Order fulfilled; results available</li>
-  <li><strong>cancelled / revoked</strong> — Order withdrawn before or during execution</li>
-</ul>
+<p><code class="language-plaintext highlighter-rouge">ServiceRequest.code</code> uses the <a href="CodeSystem-nmdp-order-type.html">NMDP Order Type code system</a> (<code class="language-plaintext highlighter-rouge">http://fhir.nmdp.org/CodeSystem/order-type</code>). The code is always the ESB <code class="language-plaintext highlighter-rouge">serviceCode</code>. The only code with a defined display is <code class="language-plaintext highlighter-rouge">CT</code>, "Confirmatory Typing". For any other service code, such as <code class="language-plaintext highlighter-rouge">FSRCH</code>, <code class="language-plaintext highlighter-rouge">TB</code> or <code class="language-plaintext highlighter-rouge">IDM</code>, the display is the code itself. Because the set of service codes is open, the code system is a fragment and the binding on the CBU order is extensible.</p>
+
+<h2 id="subject-and-performer">Subject and performer</h2>
+
+<p>The recipient is not always in the Bundle, so the references depend on the entry point:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Path</th>
+      <th><code class="language-plaintext highlighter-rouge">subject</code></th>
+      <th><code class="language-plaintext highlighter-rouge">performer</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">grid</code> or <code class="language-plaintext highlighter-rouge">cbuid</code>, order has a <code class="language-plaintext highlighter-rouge">recipientGuid</code></td>
+      <td>A logical reference: <code class="language-plaintext highlighter-rouge">type</code> <code class="language-plaintext highlighter-rouge">Patient</code> and an <code class="language-plaintext highlighter-rouge">identifier</code> under <code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/recipient-guid</code></td>
+      <td>The donor or CBU Patient in the Bundle</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">grid</code> or <code class="language-plaintext highlighter-rouge">cbuid</code>, no <code class="language-plaintext highlighter-rouge">recipientGuid</code></td>
+      <td>The donor or CBU Patient in the Bundle</td>
+      <td>Omitted</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rid</code></td>
+      <td>The recipient Patient in the Bundle</td>
+      <td>The donor or CBU Patient in the Bundle</td>
+    </tr>
+  </tbody>
+</table>
 
 <h2 id="examples">Examples</h2>
 
 <ul>
-  <li><a href="ServiceRequest-ExampleDonorOrder.html"><code class="language-plaintext highlighter-rouge">ExampleDonorOrder</code></a> — A confirmatory typing order</li>
-  <li><a href="ServiceRequest-ExampleIDMOrder.html"><code class="language-plaintext highlighter-rouge">ExampleIDMOrder</code></a> — An IDM testing order</li>
+  <li><a href="ServiceRequest-ExampleDonorOrder.html"><code class="language-plaintext highlighter-rouge">ExampleDonorOrder</code></a>, a confirmatory typing order on the grid path</li>
+  <li><a href="ServiceRequest-ExampleCBUOrder.html"><code class="language-plaintext highlighter-rouge">ExampleCBUOrder</code></a>, a CBU order on the rid path</li>
 </ul>
-
 
 
 
@@ -340,7 +275,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

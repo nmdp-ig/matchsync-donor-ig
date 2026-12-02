@@ -1,0 +1,98 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "nmdp-hemoglobinopathy-screening",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem nmdp-hemoglobinopathy-screening</b></p><a name=\"nmdp-hemoglobinopathy-screening\"> </a><a name=\"hcnmdp-hemoglobinopathy-screening\"> </a><p>This case-sensitive code system <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">hemoglobinopathy-screening<a name=\"nmdp-hemoglobinopathy-screening-hemoglobinopathy-screening\"> </a></td><td>Hemoglobinopathy screening</td><td>The Observation.code for the screening result.</td></tr><tr><td style=\"white-space:nowrap\">NM<a name=\"nmdp-hemoglobinopathy-screening-NM\"> </a></td><td>Normal (Hb F and A present)</td><td/></tr><tr><td style=\"white-space:nowrap\">HT<a name=\"nmdp-hemoglobinopathy-screening-HT\"> </a></td><td>Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)</td><td/></tr><tr><td style=\"white-space:nowrap\">H<a name=\"nmdp-hemoglobinopathy-screening-H\"> </a></td><td>Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)</td><td/></tr><tr><td style=\"white-space:nowrap\">ASC<a name=\"nmdp-hemoglobinopathy-screening-ASC\"> </a></td><td>Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)</td><td/></tr><tr><td style=\"white-space:nowrap\">ATT<a name=\"nmdp-hemoglobinopathy-screening-ATT\"> </a></td><td>Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)</td><td/></tr><tr><td style=\"white-space:nowrap\">BTT<a name=\"nmdp-hemoglobinopathy-screening-BTT\"> </a></td><td>Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)</td><td/></tr><tr><td style=\"white-space:nowrap\">SBT<a name=\"nmdp-hemoglobinopathy-screening-SBT\"> </a></td><td>Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)</td><td/></tr><tr><td style=\"white-space:nowrap\">HD<a name=\"nmdp-hemoglobinopathy-screening-HD\"> </a></td><td>Hemoglobin Disease (Hb F present with S, SC, SE)</td><td/></tr><tr><td style=\"white-space:nowrap\">ASD<a name=\"nmdp-hemoglobinopathy-screening-ASD\"> </a></td><td>Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)</td><td/></tr><tr><td style=\"white-space:nowrap\">MT<a name=\"nmdp-hemoglobinopathy-screening-MT\"> </a></td><td>Multiple Trait</td><td/></tr><tr><td style=\"white-space:nowrap\">D<a name=\"nmdp-hemoglobinopathy-screening-D\"> </a></td><td>Not Done</td><td/></tr><tr><td style=\"white-space:nowrap\">U<a name=\"nmdp-hemoglobinopathy-screening-U\"> </a></td><td>Unknown</td><td/></tr><tr><td style=\"white-space:nowrap\">CD<a name=\"nmdp-hemoglobinopathy-screening-CD\"> </a></td><td>Can be done</td><td/></tr><tr><td style=\"white-space:nowrap\">NC<a name=\"nmdp-hemoglobinopathy-screening-NC\"> </a></td><td>Cannot be done</td><td/></tr></table></div>"
+  },
+  "url" : "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code",
+  "version" : "0.1.0",
+  "name" : "NMDPHemoglobinopathyScreeningCS",
+  "title" : "NMDP Hemoglobinopathy Screening Code System",
+  "status" : "active",
+  "date" : "2026-12-02T22:28:59+00:00",
+  "publisher" : "National Marrow Donor Program (NMDP)",
+  "contact" : [{
+    "name" : "National Marrow Donor Program (NMDP)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.nmdp.org"
+    },
+    {
+      "system" : "email",
+      "value" : "fhir@nmdp.org"
+    }]
+  }],
+  "description" : "Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "US",
+      "display" : "United States of America"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 15,
+  "concept" : [{
+    "code" : "hemoglobinopathy-screening",
+    "display" : "Hemoglobinopathy screening",
+    "definition" : "The Observation.code for the screening result."
+  },
+  {
+    "code" : "NM",
+    "display" : "Normal (Hb F and A present)"
+  },
+  {
+    "code" : "HT",
+    "display" : "Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)"
+  },
+  {
+    "code" : "H",
+    "display" : "Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)"
+  },
+  {
+    "code" : "ASC",
+    "display" : "Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)"
+  },
+  {
+    "code" : "ATT",
+    "display" : "Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)"
+  },
+  {
+    "code" : "BTT",
+    "display" : "Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)"
+  },
+  {
+    "code" : "SBT",
+    "display" : "Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)"
+  },
+  {
+    "code" : "HD",
+    "display" : "Hemoglobin Disease (Hb F present with S, SC, SE)"
+  },
+  {
+    "code" : "ASD",
+    "display" : "Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)"
+  },
+  {
+    "code" : "MT",
+    "display" : "Multiple Trait"
+  },
+  {
+    "code" : "D",
+    "display" : "Not Done"
+  },
+  {
+    "code" : "U",
+    "display" : "Unknown"
+  },
+  {
+    "code" : "CD",
+    "display" : "Can be done"
+  },
+  {
+    "code" : "NC",
+    "display" : "Cannot be done"
+  }]
+}

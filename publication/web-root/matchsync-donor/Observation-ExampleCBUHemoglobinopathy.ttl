@@ -1,0 +1,51 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.nmdp.org/ig/donor-patient/Observation/ExampleCBUHemoglobinopathy> a fhir:Observation ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ExampleCBUHemoglobinopathy"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation" ;
+       fhir:index 0 ;
+       fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Observation ExampleCBUHemoglobinopathy</b></p><a name=\"ExampleCBUHemoglobinopathy\"> </a><a name=\"hcExampleCBUHemoglobinopathy\"> </a><div style=\"display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-nmdp-hemoglobinopathy-observation.html\">NMDP Hemoglobinopathy Screening Observation</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title=\"Codes:{http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code hemoglobinopathy-screening}\">Hemoglobinopathy screening</span></p><p><b>subject</b>: <a href=\"Patient-ExampleCBUPatient.html\">Anonymous Patient Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#994344845)</a></p><p><b>value</b>: <span title=\"Codes:{http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code NM}\">Normal (Hb F and A present)</span></p></div>"
+  ] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code" ] ;
+       fhir:Coding.code [ fhir:value "hemoglobinopathy-screening" ] ;
+       fhir:Coding.display [ fhir:value "Hemoglobinopathy screening" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:link <http://fhir.nmdp.org/ig/donor-patient/Patient/ExampleCBUPatient> ;
+     fhir:Reference.reference [ fhir:value "Patient/ExampleCBUPatient" ]
+  ] ;
+  fhir:Observation.valueCodeableConcept [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code" ] ;
+       fhir:Coding.code [ fhir:value "NM" ] ;
+       fhir:Coding.display [ fhir:value "Normal (Hb F and A present)" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Normal (Hb F and A present)" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.nmdp.org/ig/donor-patient/Observation/ExampleCBUHemoglobinopathy.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -9,10 +9,10 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-donor-status-vs | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPDonorStatusVS |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPDonorStatusVS |
 
  
-All registry status codes for NMDP registered donors. Maps to ODS enterprise donor status values (AV, TU, AC, DE). 
+All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA). 
 
  **References** 
 
@@ -50,7 +50,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "name" : "NMDPDonorStatusVS",
   "title" : "NMDP Donor Status ValueSet",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -63,7 +63,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "All registry status codes for NMDP registered donors. Maps to ODS\nenterprise donor status values (AV, TU, AC, DE).",
+  "description" : "All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA).",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",

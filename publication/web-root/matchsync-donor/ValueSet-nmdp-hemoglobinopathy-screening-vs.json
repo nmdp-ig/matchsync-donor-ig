@@ -1,0 +1,75 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "nmdp-hemoglobinopathy-screening-vs",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet nmdp-hemoglobinopathy-screening-vs</b></p><a name=\"nmdp-hemoglobinopathy-screening-vs\"> </a><a name=\"hcnmdp-hemoglobinopathy-screening-vs\"> </a><ul><li>Include these codes as defined in <a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html\"><code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;0.1.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-NM\">NM</a></td><td style=\"color: #cccccc\">Normal (Hb F and A present)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-HT\">HT</a></td><td style=\"color: #cccccc\">Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-H\">H</a></td><td style=\"color: #cccccc\">Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-ASC\">ASC</a></td><td style=\"color: #cccccc\">Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-ATT\">ATT</a></td><td style=\"color: #cccccc\">Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-BTT\">BTT</a></td><td style=\"color: #cccccc\">Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-SBT\">SBT</a></td><td style=\"color: #cccccc\">Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-HD\">HD</a></td><td style=\"color: #cccccc\">Hemoglobin Disease (Hb F present with S, SC, SE)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-ASD\">ASD</a></td><td style=\"color: #cccccc\">Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-MT\">MT</a></td><td style=\"color: #cccccc\">Multiple Trait</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-CD\">CD</a></td><td style=\"color: #cccccc\">Can be done</td></tr><tr><td><a href=\"CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-NC\">NC</a></td><td style=\"color: #cccccc\">Cannot be done</td></tr></table></li></ul></div>"
+  },
+  "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs",
+  "version" : "0.1.0",
+  "name" : "NMDPHemoglobinopathyScreeningVS",
+  "title" : "NMDP Hemoglobinopathy Screening Value Set",
+  "status" : "active",
+  "date" : "2026-12-02T22:28:59+00:00",
+  "publisher" : "National Marrow Donor Program (NMDP)",
+  "contact" : [{
+    "name" : "National Marrow Donor Program (NMDP)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.nmdp.org"
+    },
+    {
+      "system" : "email",
+      "value" : "fhir@nmdp.org"
+    }]
+  }],
+  "description" : "Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "US",
+      "display" : "United States of America"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code",
+      "concept" : [{
+        "code" : "NM"
+      },
+      {
+        "code" : "HT"
+      },
+      {
+        "code" : "H"
+      },
+      {
+        "code" : "ASC"
+      },
+      {
+        "code" : "ATT"
+      },
+      {
+        "code" : "BTT"
+      },
+      {
+        "code" : "SBT"
+      },
+      {
+        "code" : "HD"
+      },
+      {
+        "code" : "ASD"
+      },
+      {
+        "code" : "MT"
+      },
+      {
+        "code" : "CD"
+      },
+      {
+        "code" : "NC"
+      }]
+    }]
+  }
+}

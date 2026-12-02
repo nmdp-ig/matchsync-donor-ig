@@ -9,10 +9,10 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hla-genotype | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPHLAGenotype |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPHLAGenotype |
 
  
-A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed. 
+A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed. 
 
 **Usages:**
 
@@ -42,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-hla-genotype.cs
   "name" : "NMDPHLAGenotype",
   "title" : "NMDP HLA Genotype Observation",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -55,7 +55,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-hla-genotype.cs
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed.",
+  "description" : "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -135,8 +135,8 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-hla-genotype.cs
     {
       "id" : "Observation.value[x]",
       "path" : "Observation.value[x]",
-      "short" : "GL String Code representing the genotype",
-      "definition" : "The genotype expressed as a GL String Code from http://glstring.org. Format: hla#<IMGT/HLA-version>#<GL-String>",
+      "short" : "GL String representing the genotype",
+      "definition" : "The genotype as a GL String under http://glstring.org. The API prefixes each allele with the locus, orders them by typeNumber and joins them with +, with no hla#<version># prefix (for example HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN). Alleles are the ESB typeName values as-is, and are often MAC codes rather than two-field alleles. A single allele is returned without +.",
       "min" : 1,
       "type" : [{
         "code" : "CodeableConcept"

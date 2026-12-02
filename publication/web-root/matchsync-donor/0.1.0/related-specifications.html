@@ -203,24 +203,14 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td>LOINC <code class="language-plaintext highlighter-rouge">84413-4</code> (Genotype display name)</td>
+      <td>Locus-specific LOINC codes (e.g., <code class="language-plaintext highlighter-rouge">57290-9</code> for HLA-A)</td>
       <td><code class="language-plaintext highlighter-rouge">Observation.code</code> for HLA genotype observations</td>
-      <td>HL7 Genomics Reporting IG Genotype profile</td>
+      <td>LOINC</td>
     </tr>
     <tr>
-      <td>LOINC <code class="language-plaintext highlighter-rouge">48018-6</code> (Gene studied)</td>
-      <td><code class="language-plaintext highlighter-rouge">Observation.component</code> for gene/locus identification</td>
-      <td>HL7 Genomics Reporting IG</td>
-    </tr>
-    <tr>
-      <td>GL String Code (<code class="language-plaintext highlighter-rouge">http://glstring.org</code>)</td>
-      <td><code class="language-plaintext highlighter-rouge">Observation.value</code> encoding of HLA genotype strings</td>
+      <td>GL String (<code class="language-plaintext highlighter-rouge">http://glstring.org</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">Observation.value</code> encoding of HLA genotype strings. The API sends the GL String without a <code class="language-plaintext highlighter-rouge">hla#&lt;version&gt;#</code> prefix.</td>
       <td>NMDP HLA Reporting IG, HL7 Genomics Reporting IG</td>
-    </tr>
-    <tr>
-      <td>HGNC gene identifiers (e.g., <code class="language-plaintext highlighter-rouge">HGNC:4931</code> for HLA-A)</td>
-      <td>Locus identification in gene studied component</td>
-      <td>HL7 Genomics Reporting IG, NMDP HLA Reporting IG</td>
     </tr>
   </tbody>
 </table>
@@ -244,17 +234,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>This IG declares a formal dependency on <a href="http://hl7.org/fhir/us/core/">US Core 6.1.0</a> (<code class="language-plaintext highlighter-rouge">hl7.fhir.us.core#6.1.0</code>).</p>
 
-<p>The <code class="language-plaintext highlighter-rouge">NMDPDonorPatient</code> profile extends <code class="language-plaintext highlighter-rouge">USCorePatientProfile</code>, inheriting its requirements for:</p>
+<p>The Patient profiles (<code class="language-plaintext highlighter-rouge">NMDPDonorPatient</code>, <code class="language-plaintext highlighter-rouge">NMDPCBUPatient</code> and <code class="language-plaintext highlighter-rouge">NMDPRecipientPatient</code>) extend base <code class="language-plaintext highlighter-rouge">Patient</code>, not <code class="language-plaintext highlighter-rouge">USCorePatientProfile</code>. US Core requires <code class="language-plaintext highlighter-rouge">Patient.name</code>, and the Donor API never returns one. The profiles do reuse the US Core Race and Ethnicity extensions, which the API emits in the US Core shape.</p>
 
-<ul>
-  <li>Patient identifiers (MRN, SSN patterns)</li>
-  <li>Name, gender, birthDate</li>
-  <li>Race and ethnicity extensions</li>
-  <li>US-realm address constraints</li>
-</ul>
-
-<p>See <a href="https://github.com/ericbfriday/nmdp-donor-patient-ig/blob/main/docs/adr/0005-extend-uscore-patient.md">ADR-0005</a> for the decision rationale.</p>
-
+<p>See <a href="https://github.com/ericbfriday/nmdp-donor-patient-ig/blob/main/docs/adr/ADR-0007-api-is-source-of-truth-patient-parent.md">ADR-0007</a> for the decision rationale. It supersedes ADR-0005.</p>
 <h2 id="nmdp-grid">NMDP GRID</h2>
 
 <p>NMDP defines the Global Registration Identifier for Donors (GRID), used in this IG as a donor identifier:</p>
@@ -287,7 +269,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

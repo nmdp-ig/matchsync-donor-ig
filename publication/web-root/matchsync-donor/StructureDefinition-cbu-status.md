@@ -8,10 +8,10 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:CBUStatus |
+| *Official URL*:http://fhir.nmdp.org/StructureDefinition/cbu-status | *Version*:0.1.0 |
+| Draft as of 2026-12-02 | *Computable Name*:CBUStatus |
 
-The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available').
+The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available').
 
 **Context of Use**
 
@@ -42,12 +42,12 @@ Other representations of profile: [CSV](StructureDefinition-cbu-status.csv), [Ex
 {
   "resourceType" : "StructureDefinition",
   "id" : "cbu-status",
-  "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status",
+  "url" : "http://fhir.nmdp.org/StructureDefinition/cbu-status",
   "version" : "0.1.0",
   "name" : "CBUStatus",
   "title" : "CBU Status",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -60,7 +60,7 @@ Other representations of profile: [CSV](StructureDefinition-cbu-status.csv), [Ex
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available').",
+  "description" : "The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available').",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -88,7 +88,7 @@ Other representations of profile: [CSV](StructureDefinition-cbu-status.csv), [Ex
       "id" : "Extension",
       "path" : "Extension",
       "short" : "CBU Status",
-      "definition" : "The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available')."
+      "definition" : "The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available')."
     },
     {
       "id" : "Extension.extension",
@@ -98,13 +98,13 @@ Other representations of profile: [CSV](StructureDefinition-cbu-status.csv), [Ex
     {
       "id" : "Extension.url",
       "path" : "Extension.url",
-      "fixedUri" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status"
+      "fixedUri" : "http://fhir.nmdp.org/StructureDefinition/cbu-status"
     },
     {
       "id" : "Extension.value[x]",
       "path" : "Extension.value[x]",
-      "short" : "CBU availability status",
-      "definition" : "The current availability status of the cord blood unit in the NMDP registry.",
+      "short" : "CBU registry status",
+      "definition" : "The current registry status of the cord blood unit as a lowercase string. The same values as the donor status code system apply.",
       "min" : 1,
       "type" : [{
         "code" : "string"

@@ -17,7 +17,7 @@
   fhir:ImplementationGuide.name [ fhir:value "NMDPDonorPatient"] ;
   fhir:ImplementationGuide.title [ fhir:value "NMDP Donor Patient Implementation Guide"] ;
   fhir:ImplementationGuide.status [ fhir:value "draft"] ;
-  fhir:ImplementationGuide.date [ fhir:value "2026-11-24T17:50:22+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-12-02T22:28:59+00:00"^^xsd:dateTime] ;
   fhir:ImplementationGuide.publisher [ fhir:value "National Marrow Donor Program (NMDP)"] ;
   fhir:ImplementationGuide.contact [
      fhir:index 0 ;
@@ -75,7 +75,7 @@
        fhir:link <http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions>
      ] ;
      fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.fhir.uv.extensions.r4" ] ;
-     fhir:ImplementationGuide.dependsOn.version [ fhir:value "5.4.0" ]
+     fhir:ImplementationGuide.dependsOn.version [ fhir:value "5.4.1" ]
   ], [
      fhir:index 2 ;
      fhir:Element.id [ fhir:value "hl7_fhir_us_core" ] ;
@@ -116,7 +116,7 @@
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
-         fhir:Extension.valueString [ fhir:value "show-hierarchies" ]
+         fhir:Extension.valueString [ fhir:value "excludettl" ]
        ], [
          fhir:index 1 ;
          fhir:Extension.url [ fhir:value "value" ] ;
@@ -128,15 +128,87 @@
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
-         fhir:Extension.valueString [ fhir:value "excludettl" ]
+         fhir:Extension.valueString [ fhir:value "special-url" ]
        ], [
          fhir:index 1 ;
          fhir:Extension.url [ fhir:value "value" ] ;
-         fhir:Extension.valueString [ fhir:value "true" ]
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/cmv-status" ]
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
        fhir:index 4 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueString [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/donor-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 5 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueString [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 6 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueString [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/order-type" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 7 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueString [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://terminology.nmdp.org/codesystem/hla-gene-name" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 8 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueString [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/StructureDefinition/donor-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 9 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueString [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/StructureDefinition/cbu-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 10 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -148,7 +220,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 5 ;
+       fhir:index 11 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -160,7 +232,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 6 ;
+       fhir:index 12 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -172,7 +244,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 7 ;
+       fhir:index 13 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -184,7 +256,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 8 ;
+       fhir:index 14 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -196,7 +268,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 9 ;
+       fhir:index 15 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -208,7 +280,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 10 ;
+       fhir:index 16 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -220,7 +292,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 11 ;
+       fhir:index 17 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -232,7 +304,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 12 ;
+       fhir:index 18 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -244,7 +316,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 13 ;
+       fhir:index 19 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -256,7 +328,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 14 ;
+       fhir:index 20 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -268,7 +340,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 15 ;
+       fhir:index 21 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -280,7 +352,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 16 ;
+       fhir:index 22 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -292,7 +364,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 17 ;
+       fhir:index 23 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -304,7 +376,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 18 ;
+       fhir:index 24 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -316,7 +388,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 19 ;
+       fhir:index 25 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -328,7 +400,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 20 ;
+       fhir:index 26 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -340,7 +412,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 21 ;
+       fhir:index 27 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -352,7 +424,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 22 ;
+       fhir:index 28 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -364,7 +436,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 23 ;
+       fhir:index 29 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -376,7 +448,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 24 ;
+       fhir:index 30 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -388,7 +460,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 25 ;
+       fhir:index 31 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -400,7 +472,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 26 ;
+       fhir:index 32 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -412,11 +484,11 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 27 ;
+       fhir:index 33 ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency" ] ;
        fhir:Extension.valueCode [ fhir:value "hl7.fhir.uv.tools.r4#1.1.2" ]
      ], [
-       fhir:index 28 ;
+       fhir:index 34 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -428,7 +500,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 29 ;
+       fhir:index 35 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -440,19 +512,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 30 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "code" ] ;
-         fhir:Extension.valueCode [ fhir:value "show-hierarchies" ]
-       ], [
-         fhir:index 1 ;
-         fhir:Extension.url [ fhir:value "value" ] ;
-         fhir:Extension.valueString [ fhir:value "true" ]
-       ] ;
-       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
-     ], [
-       fhir:index 31 ;
+       fhir:index 36 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -464,7 +524,91 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 32 ;
+       fhir:index 37 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/cmv-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 38 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/donor-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 39 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 40 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/CodeSystem/order-type" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 41 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://terminology.nmdp.org/codesystem/hla-gene-name" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 42 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/StructureDefinition/donor-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 43 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.nmdp.org/StructureDefinition/cbu-status" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index 44 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -476,7 +620,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 33 ;
+       fhir:index 45 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -488,7 +632,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 34 ;
+       fhir:index 46 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -500,7 +644,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 35 ;
+       fhir:index 47 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -512,7 +656,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 36 ;
+       fhir:index 48 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -524,7 +668,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 37 ;
+       fhir:index 49 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -536,7 +680,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 38 ;
+       fhir:index 50 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -548,7 +692,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 39 ;
+       fhir:index 51 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -560,7 +704,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 40 ;
+       fhir:index 52 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -572,7 +716,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 41 ;
+       fhir:index 53 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -584,7 +728,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 42 ;
+       fhir:index 54 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -596,7 +740,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 43 ;
+       fhir:index 55 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -608,7 +752,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 44 ;
+       fhir:index 56 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -620,7 +764,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 45 ;
+       fhir:index 57 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -632,7 +776,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 46 ;
+       fhir:index 58 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -644,7 +788,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 47 ;
+       fhir:index 59 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -656,7 +800,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 48 ;
+       fhir:index 60 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -668,7 +812,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 49 ;
+       fhir:index 61 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -680,7 +824,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 50 ;
+       fhir:index 62 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -692,7 +836,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 51 ;
+       fhir:index 63 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -704,7 +848,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 52 ;
+       fhir:index 64 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -716,7 +860,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 53 ;
+       fhir:index 65 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -728,7 +872,7 @@
        ] ;
        fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
      ], [
-       fhir:index 54 ;
+       fhir:index 66 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "code" ] ;
@@ -766,7 +910,7 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/cbu-status" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "CBU Status" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available')." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available')." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 2 ;
@@ -780,7 +924,7 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/donor-status" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Donor Status" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable')." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 3 ;
@@ -790,14 +934,14 @@
          fhir:Extension.valueString [ fhir:value "Observation" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/Observation/ExampleCBUHemoglobin> ;
-         fhir:Reference.reference [ fhir:value "Observation/ExampleCBUHemoglobin" ]
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/Observation/ExampleCBUHemoglobinopathy> ;
+         fhir:Reference.reference [ fhir:value "Observation/ExampleCBUHemoglobinopathy" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example CBU Hemoglobin Observation" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example hemoglobin observation for a Cord Blood Unit (14.2 g/dL)." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example CBU Hemoglobinopathy Screening Observation" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A normal hemoglobinopathy screening result (code NM) for a Cord Blood Unit." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
-         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation" ;
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation>
+         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation" ;
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation>
        ]
      ], [
        fhir:index 4 ;
@@ -810,8 +954,8 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/ServiceRequest/ExampleCBUOrder> ;
          fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleCBUOrder" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example CBU Order" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example high resolution typing order for a Cord Blood Unit. Subject is the recipient, performer is the CBU." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example CBU Order (rid path)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example CBU order returned on the rid path. Both the subject (recipient) and the performer (CBU) are literal references to Patients in the Bundle. The code is an ESB serviceCode returned as-is, with the code and display equal." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-order" ;
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-order>
@@ -828,7 +972,7 @@
          fhir:Reference.reference [ fhir:value "Patient/ExampleCBUPatient" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example CBU Patient" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example Cord Blood Unit (CBU) registered in the NMDP registry, demonstrating all CBU identifier slices and demographics." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example Cord Blood Unit (CBU) returned on the cbuid path. The API returns the CBU source ID as Patient.id and as the cbu-source-id identifier, with no name." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-patient" ;
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-patient>
@@ -844,31 +988,14 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/Patient/ExampleDeceasedDonor> ;
          fhir:Reference.reference [ fhir:value "Patient/ExampleDeceasedDonor" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Deceased Donor" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A donor who is deceased, demonstrating the donor-status extension with Permanently Unavailable." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Deleted Donor" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A donor whose registry status is deleted (ESB code DE), demonstrating the donor-status extension." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient" ;
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient>
        ]
      ], [
        fhir:index 7 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "Patient" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/Patient/ExampleDeferredDonor> ;
-         fhir:Reference.reference [ fhir:value "Patient/ExampleDeferredDonor" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Deferred Donor" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A donor who is temporarily unavailable (e.g., post-collection)." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleCanonical [
-         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient" ;
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient>
-       ]
-     ], [
-       fhir:index 8 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -885,7 +1012,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-abo-rh-observation>
        ]
      ], [
-       fhir:index 9 ;
+       fhir:index 8 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -902,7 +1029,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-body-weight-observation>
        ]
      ], [
-       fhir:index 10 ;
+       fhir:index 9 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -919,7 +1046,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cmv-observation>
        ]
      ], [
-       fhir:index 11 ;
+       fhir:index 10 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -929,31 +1056,14 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/ServiceRequest/ExampleDonorOrder> ;
          fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleDonorOrder" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Donor CT Order" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example confirmatory typing order for an NMDP donor. Subject is the recipient, performer is the donor." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Donor CT Order (grid path)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example confirmatory typing order returned on the grid path. The recipient is not in the Bundle, so the subject is a logical reference by recipient GUID. The performer is the donor." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-order" ;
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-order>
        ]
      ], [
-       fhir:index 12 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "Specimen" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/Specimen/ExampleDonorSpecimen> ;
-         fhir:Reference.reference [ fhir:value "Specimen/ExampleDonorSpecimen" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Donor Specimen" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example blood specimen (EDTA tube) collected from a donor for HLA confirmatory typing." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleCanonical [
-         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen" ;
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen>
-       ]
-     ], [
-       fhir:index 13 ;
+       fhir:index 11 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -963,14 +1073,14 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/Patient/ExampleDonorNoGrid> ;
          fhir:Reference.reference [ fhir:value "Patient/ExampleDonorNoGrid" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Donor With GRID Only" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A donor with a GRID identifier and no source ID yet assigned." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Donor Without Identifier (rid path)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An associated donor returned on the rid path. The API identifies it only by its enterprise GUID in Patient.id and returns no identifier." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient" ;
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient>
        ]
      ], [
-       fhir:index 14 ;
+       fhir:index 12 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -987,7 +1097,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hla-genotype>
        ]
      ], [
-       fhir:index 15 ;
+       fhir:index 13 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1004,7 +1114,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hla-genotype>
        ]
      ], [
-       fhir:index 16 ;
+       fhir:index 14 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1021,7 +1131,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hla-genotype>
        ]
      ], [
-       fhir:index 17 ;
+       fhir:index 15 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1038,24 +1148,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hla-genotype>
        ]
      ], [
-       fhir:index 18 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ServiceRequest" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/ServiceRequest/ExampleIDMOrder> ;
-         fhir:Reference.reference [ fhir:value "ServiceRequest/ExampleIDMOrder" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example IDM Order" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example infectious disease marker testing order for a donor prior to collection." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleCanonical [
-         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order" ;
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order>
-       ]
-     ], [
-       fhir:index 19 ;
+       fhir:index 16 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1072,7 +1165,7 @@
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/matchsync-donor-patient>
        ]
      ], [
-       fhir:index 20 ;
+       fhir:index 17 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1083,30 +1176,13 @@
          fhir:Reference.reference [ fhir:value "Patient/ExampleNMDPDonor" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example NMDP Donor" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example donor registered in the NMDP registry." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example donor returned on the grid path. The API returns the GRID as Patient.id and as an identifier, with no name." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient" ;
          fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient>
        ]
      ], [
-       fhir:index 21 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "Organization" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/Organization/ExampleNMDPDonorCenter> ;
-         fhir:Reference.reference [ fhir:value "Organization/ExampleNMDPDonorCenter" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example NMDP Donor Center" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example donor center in the NMDP network." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleCanonical [
-         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization" ;
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization>
-       ]
-     ], [
-       fhir:index 22 ;
+       fhir:index 18 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1117,10 +1193,30 @@
          fhir:Reference.reference [ fhir:value "Patient/ExampleRecipientPatient" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Recipient Patient" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example recipient patient identified by RID and local ID. Used as the subject of donor and CBU orders." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "true"^^xsd:boolean ]
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An example recipient returned on the rid path. The API returns the recipient enterprise GUID as Patient.id, the RID and local ID as identifiers, birthDate and gender. It returns no name." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient" ;
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient>
+       ]
      ], [
-       fhir:index 23 ;
+       fhir:index 19 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Patient" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/Patient/ExampleDeferredDonor> ;
+         fhir:Reference.reference [ fhir:value "Patient/ExampleDeferredDonor" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Example Temporarily Unavailable Donor" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A donor who is temporarily unavailable (ESB code TU), with a source ID identifier alongside the GRID." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient" ;
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient>
+       ]
+     ], [
+       fhir:index 20 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1131,10 +1227,10 @@
          fhir:Reference.reference [ fhir:value "ValueSet/nmdp-glstring-vs" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "GL String Code Value Set" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A*01:01:01:01+HLA-A*01:02)." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A*02:RNFK or HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN)." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 24 ;
+       fhir:index 21 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1148,7 +1244,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "A minimal Patient profile used as the starting point for MatchSync donor data." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 25 ;
+       fhir:index 22 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1162,7 +1258,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "An observation representing a donor or CBU's ABO and Rh blood group type. Uses LOINC 882-1 and valueCodeableConcept with codes from LOINC Answer List LL2972-9." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 26 ;
+       fhir:index 23 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1176,7 +1272,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "An observation representing a donor's body weight. Uses LOINC 29463-7 and valueQuantity in kg." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 27 ;
+       fhir:index 24 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1187,38 +1283,10 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-cbu-order" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP CBU Order" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile representing a Cord Blood Unit (CBU) workup order in the NMDP system. CBU orders can include high resolution typing for individual loci or a full panel. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the CBU Patient." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A Cord Blood Unit (CBU) order, returned as a ServiceRequest. The API emits one ServiceRequest per\norder. ServiceRequest.code is the first non-blank serviceCode on the customer order line items (then the\nfulfillment order line items), returned as-is, so it is not limited to the codes in the NMDP Order Type code system.\n\nServiceRequest.performer references the CBU Patient. The subject follows the same rules as the donor order: a\nlogical recipient-guid reference on the `cbuid` path, or a literal Patient reference on the `rid` path." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 28 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type> ;
-         fhir:Reference.reference [ fhir:value "CodeSystem/nmdp-center-type" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Center Type" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Types of centers in the NMDP network." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 29 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-center-type-vs> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/nmdp-center-type-vs" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Center Type ValueSet" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "All center types in the NMDP network." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 30 ;
+       fhir:index 25 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1229,10 +1297,10 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-cmv-observation" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP CMV Observation" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative, Inconclusive, Untested)." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative)." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 31 ;
+       fhir:index 26 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1243,10 +1311,10 @@
          fhir:Reference.reference [ fhir:value "CodeSystem/nmdp-cmv-status" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP CMV Status Code System" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Text-based status codes for CMV IgG antibody presence in donor and CBU testing." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 32 ;
+       fhir:index 27 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1260,7 +1328,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Allowable text-based values for CMV IgG antibody presence status used in NMDP donor and CBU payloads." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 33 ;
+       fhir:index 28 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1271,10 +1339,10 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-cbu-patient" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Cord Blood Unit (CBU) Patient" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile representing a Cord Blood Unit (CBU) in the NMDP registry. CBUs are identified by having a cbu-source-id identifier (no GRID). CBUs are not tied to a real person — they represent a cord blood unit. The Patient.id should be the CBU source ID." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A Cord Blood Unit (CBU) in the NMDP registry, as returned by the Donor API. A CBU is not a\nreal person. On the `cbuid` path the Patient.id is the CBU source ID and the same value is returned as\nthe cbu-source-id identifier. On the `rid` path, associated CBUs are identified only by their\nenterprise GUID in Patient.id and carry no cbu-source-id. The API does not return a name, so this\nprofile does not require one (see ADR-0007)." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 34 ;
+       fhir:index 29 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1285,10 +1353,10 @@
          fhir:Reference.reference [ fhir:value "CapabilityStatement/NMDPDonorAPICapabilityStatement" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Donor API Capability Statement" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Describes the expected capabilities of the NMDP Donor API FHIR server, including supported resources, interactions, and search parameters." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Describes the capabilities of the NMDP Donor API. The API is a single GET endpoint selected by the rid, grid or cbuid query parameter. It returns a collection Bundle of Patient, Observation and ServiceRequest resources, or an OperationOutcome on error." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 35 ;
+       fhir:index 30 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1299,10 +1367,10 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-donor-order" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Donor Order" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile representing a donor workup order in the NMDP system. For donors, the ordered item is always confirmatory typing. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the donor Patient." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A donor order, returned as a ServiceRequest. The API emits a donor ServiceRequest only for an order\nwhose customer order has a line item with serviceCode CT (Confirmatory Typing).\n\nServiceRequest.performer references the donor Patient. On the `grid` path the recipient is not in the Bundle, so\nServiceRequest.subject is a logical reference: type Patient with an identifier under the recipient-guid system. If\nthe order has no recipientGuid, the subject is the donor Patient and performer is omitted. On the `rid` path both\nsubject and performer are literal references to Patients in the Bundle." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 36 ;
+       fhir:index 31 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1313,24 +1381,10 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-donor-patient" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Donor Patient" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile representing a hematopoietic cell donor registered in the NMDP registry. Donors are identified by having an NMDP GRID identifier. The Patient.id should be the GRID value." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A hematopoietic cell donor registered in the NMDP registry, as returned by the Donor API.\n\nOn the `grid` path the Patient.id is the GRID and the GRID is returned as an identifier. On the `rid`\npath, associated donors are identified only by their enterprise GUID in Patient.id and carry no\nidentifier. The API does not return a name, address or contact details, so this profile does not\nrequire them (see ADR-0007)." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 37 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-donor-specimen" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Donor Specimen" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile representing a testing specimen (blood tube, buccal swab, etc.) collected from a donor for HLA typing or infectious disease marker testing. Specimens are identified by Order Number + Donor GRID rather than individual specimen IDs." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 38 ;
+       fhir:index 32 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1341,10 +1395,10 @@
          fhir:Reference.reference [ fhir:value "CodeSystem/nmdp-donor-status" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Donor Status" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Status codes for NMDP registered donors. These codes represent the\nenterprise Registry Status maintained by NMDP, indicating a donor's availability\nfor patient search, matching, and product request activities. Source: ODS\nDonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is\nconveyed as a valueString on the donor-status extension." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Registry status values emitted by the Donor API for donors and CBUs. The API maps the\nESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the\nvalue is conveyed as a valueString on the donor-status (or cbu-status) extension." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 39 ;
+       fhir:index 33 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1355,24 +1409,52 @@
          fhir:Reference.reference [ fhir:value "ValueSet/nmdp-donor-status-vs" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Donor Status ValueSet" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "All registry status codes for NMDP registered donors. Maps to ODS\nenterprise donor status values (AV, TU, AC, DE)." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA)." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 40 ;
+       fhir:index 34 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-hemoglobinopathy-screening> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/nmdp-hemoglobinopathy-screening" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Hemoglobinopathy Screening Code System" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 35 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
          fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-hemoglobin-observation" ]
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-hemoglobinopathy-observation" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Hemoglobin Observation" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An observation representing a CBU's hemoglobin level. Uses LOINC 718-7 (Hemoglobin [Mass/volume] in Blood) and valueQuantity in g/dL." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Hemoglobinopathy Screening Observation" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A CBU's hemoglobinopathy screening result. There is no LOINC code for this categorical result, so both\nObservation.code and the value use the NMDP hemoglobinopathy screening code system.\n\nFor ESB code D (Not Done) the API returns status cancelled with dataAbsentReason not-performed and no value. For U\n(Unknown) it returns status final with dataAbsentReason unknown and no value. All other codes, including CD and NC,\nare returned as valueCodeableConcept." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 41 ;
+       fhir:index 36 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/nmdp-hemoglobinopathy-screening-vs" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Hemoglobinopathy Screening Value Set" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 37 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1386,7 +1468,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "HGNC Gene IDs for HLA loci used in donor typing. Subset of HGNC relevant to NMDP operations." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 42 ;
+       fhir:index 38 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1400,7 +1482,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "HLA gene names (HGNC IDs) for loci typed in NMDP donor operations." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 43 ;
+       fhir:index 39 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1411,10 +1493,10 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-hla-genotype" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP HLA Genotype Observation" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 44 ;
+       fhir:index 40 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1428,21 +1510,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "LOINC codes for HLA locus-specific high resolution typing observations used in NMDP donor and CBU payloads." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 45 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-idm-order" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP IDM Order" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A profile for Infectious Disease Marker (IDM) orders. IDM testing is required for donor clearance before stem cell collection." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 46 ;
+       fhir:index 41 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1453,10 +1521,10 @@
          fhir:Reference.reference [ fhir:value "CodeSystem/nmdp-order-type" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Order Type Code System" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Codes identifying the type of donor or CBU workup order in the NMDP system." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.\nThe code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other\nserviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because\nthat set is open-ended, this code system is a fragment and lists only the confirmed entries." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 47 ;
+       fhir:index 42 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1467,49 +1535,21 @@
          fhir:Reference.reference [ fhir:value "ValueSet/nmdp-order-type-vs" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Order Type Value Set" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "All codes from the NMDP Order Type code system." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 48 ;
+       fhir:index 43 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
          fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-organization" ]
+         fhir:link <http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/nmdp-recipient-patient" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Organization" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An organization participating in the NMDP network (donor centers, transplant centers, collection centers, apheresis centers)." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 49 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-specimen-type> ;
-         fhir:Reference.reference [ fhir:value "CodeSystem/nmdp-specimen-type" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Specimen Type Code System" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Codes identifying the type of specimen collected from a donor for HLA typing or infectious disease marker testing." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 50 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-specimen-type-vs> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/nmdp-specimen-type-vs" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Specimen Type Value Set" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "All specimen type codes for donor testing samples in the NMDP system." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NMDP Recipient Patient" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The transplant recipient, returned only on the `rid` path of the Donor API. The scope is\ndeliberately small: id (the recipient enterprise GUID), identifiers, birthDate and gender. The API\nreturns no recipient name, race, ethnicity, weight or HLA." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ] ;
      fhir:ImplementationGuide.definition.page [

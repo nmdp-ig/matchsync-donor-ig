@@ -7,119 +7,48 @@
 
 # Examples
 
-This page lists the example instances included in the NMDP Donor Patient IG and describes how to use them for validation testing.
+This page lists the example instances in the NMDP Donor Patient IG. The Donor API returns these resources inside a `collection` Bundle, so each example is one entry of such a response. The examples mirror what the API returns: no names, and lowercase registry status values.
 
-For a representative **response** returned by the Donor API (a search-result `Bundle`, which clients receive rather than send), see [Example Donor API Response](#example-donor-api-response) at the bottom of this page.
+For a representative **response** Bundle, see [Example Donor API Response](#example-donor-api-response) at the bottom of this page.
 
 ## Example Instances
 
 | | | |
 | :--- | :--- | :--- |
-| [ExampleNMDPDonor](Patient-ExampleNMDPDonor.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A complete donor registration with all required fields populated |
-| [ExampleDeferredDonor](Patient-ExampleDeferredDonor.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A donor who is temporarily deferred from donation |
-| [ExampleDonorNoGrid](Patient-ExampleDonorNoGrid.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A newly registered donor without a GRID |
-| [ExampleDeceasedDonor](Patient-ExampleDeceasedDonor.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A deceased donor demonstrating the deceased[x] element |
-| [ExampleDonorOrder](ServiceRequest-ExampleDonorOrder.md) | [NMDPDonorOrder](StructureDefinition-nmdp-donor-order.md) | A confirmatory typing order demonstrating the NMDPDonorOrder profile |
-| [ExampleNMDPDonorCenter](Organization-ExampleNMDPDonorCenter.md) | [NMDPOrganization](StructureDefinition-nmdp-organization.md) | An NMDP donor center demonstrating the NMDPOrganization profile |
-| [ExampleHLAGenotypeA](Observation-ExampleHLAGenotypeA.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-A genotype (HLA-A*02:01+HLA-A*03:01) |
-| [ExampleHLAGenotypeB](Observation-ExampleHLAGenotypeB.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-B genotype (HLA-B*07:02:01+HLA-B*44:02:01) |
-| [ExampleHLAGenotypeC](Observation-ExampleHLAGenotypeC.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-C genotype (HLA-C*07:02:01+HLA-C*05:01:01) |
-| [ExampleHLAGenotypeDRB1](Observation-ExampleHLAGenotypeDRB1.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-DRB1 genotype (HLA-DRB1*15:01:01+HLA-DRB1*03:01:01) |
+| [ExampleNMDPDonor](Patient-ExampleNMDPDonor.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A donor returned on the grid path |
+| [ExampleDeferredDonor](Patient-ExampleDeferredDonor.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A temporarily unavailable donor with both GRID and source-id |
+| [ExampleDonorNoGrid](Patient-ExampleDonorNoGrid.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | An associated donor on the rid path, with no identifier |
+| [ExampleDeceasedDonor](Patient-ExampleDeceasedDonor.md) | [NMDPDonorPatient](StructureDefinition-nmdp-donor-patient.md) | A donor whose registry status is deleted |
+| [ExampleCBUPatient](Patient-ExampleCBUPatient.md) | [NMDPCBUPatient](StructureDefinition-nmdp-cbu-patient.md) | A CBU returned on the cbuid path |
+| [ExampleRecipientPatient](Patient-ExampleRecipientPatient.md) | [NMDPRecipientPatient](StructureDefinition-nmdp-recipient-patient.md) | The recipient returned on the rid path |
+| [ExampleDonorOrder](ServiceRequest-ExampleDonorOrder.md) | [NMDPDonorOrder](StructureDefinition-nmdp-donor-order.md) | A confirmatory typing order with a logical recipient reference |
+| [ExampleCBUOrder](ServiceRequest-ExampleCBUOrder.md) | [NMDPCBUOrder](StructureDefinition-nmdp-cbu-order.md) | A CBU order with literal references |
+| [ExampleDonorABORh](Observation-ExampleDonorABORh.md) | [NMDPABORhObservation](StructureDefinition-nmdp-abo-rh-observation.md) | Donor ABO/Rh (O Pos) |
+| [ExampleDonorCMV](Observation-ExampleDonorCMV.md) | [NMDPCMVObservation](StructureDefinition-nmdp-cmv-observation.md) | Donor CMV (Negative) |
+| [ExampleDonorBodyWeight](Observation-ExampleDonorBodyWeight.md) | [NMDPBodyWeightObservation](StructureDefinition-nmdp-body-weight-observation.md) | Donor weight (82 kg) |
+| [ExampleCBUHemoglobinopathy](Observation-ExampleCBUHemoglobinopathy.md) | [NMDPHemoglobinopathyObservation](StructureDefinition-nmdp-hemoglobinopathy-observation.md) | CBU screening result NM (normal) |
+| [ExampleHLAGenotypeA](Observation-ExampleHLAGenotypeA.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-A genotype |
+| [ExampleHLAGenotypeB](Observation-ExampleHLAGenotypeB.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-B genotype |
+| [ExampleHLAGenotypeC](Observation-ExampleHLAGenotypeC.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-C genotype |
+| [ExampleHLAGenotypeDRB1](Observation-ExampleHLAGenotypeDRB1.md) | [NMDPHLAGenotype](StructureDefinition-nmdp-hla-genotype.md) | HLA-DRB1 genotype |
 
-### ExampleNMDPDonor
+### Patient examples
 
-This example demonstrates a fully conformant NMDP donor Patient resource including:
+* **ExampleNMDPDonor** carries the GRID (`6939DKM001392612726`), gender, birth date, US Core race and ethnicity, and `donor-status` `available`.
+* **ExampleDeferredDonor** has `donor-status` `temporarily unavailable` and a `source-id` identifier next to the GRID.
+* **ExampleDonorNoGrid** shows an associated donor on the `rid` path. The API identifies it only by its enterprise GUID in `Patient.id` and returns no identifier.
+* **ExampleDeceasedDonor** has `donor-status` `deleted`.
+* **ExampleCBUPatient** carries the `cbu-source-id` and `cbu-status` `available`.
+* **ExampleRecipientPatient** carries the `rid` and `local-id` identifiers, gender and birth date.
 
-* **GRID** (`6939DKM001392612726`) — the required NMDP global donor identifier
-* **Donor ID / source-id** (`SRC-77412`) — the NMDP donor source identifier
-* **Demographics** — name, gender, and date of birth (all required by the profile)
-* **Race/Ethnicity** — US Core race and ethnicity extensions
+### Order examples
 
-The example represents a typical adult donor registered in the NMDP Be The Match registry.
+* **ExampleDonorOrder** is a grid-path order. The recipient is not in the Bundle, so `subject` is a logical reference (`type` Patient plus an identifier under `http://nmdp.org/identifier/recipient-guid`) and `performer` is the donor. The order type is `CT`. `authoredOn` and `occurrenceDateTime` are dates without a time.
+* **ExampleCBUOrder** is a rid-path order. `subject` is the recipient Patient and `performer` is the CBU Patient. The code is an ESB service code returned as-is (`FSRCH`, with the display equal to the code).
 
-### ExampleDeferredDonor
+### HLA Genotype examples
 
-This example demonstrates a donor who is temporarily deferred:
-
-* **Donor Status** — `#deferred` indicating temporary unavailability
-* **No GRID** — demonstrates that GRID is optional
-* **Race/Ethnicity** — Asian race and Hispanic or Latino ethnicity
-
-### ExampleDonorNoGrid
-
-This example demonstrates a donor identified by GRID with no donor source ID yet assigned:
-
-* **GRID only** — no source-id slice present
-* **Donor Status** — `#active`
-* **Communication** — English language preference
-
-This is common for donors early in the registration process before a source ID is assigned.
-
-### ExampleDeceasedDonor
-
-This example demonstrates the `deceased[x]` element:
-
-* **deceasedDateTime** — date of death (`2025-06-15`)
-* **Donor Status** — `#unavailable`
-* **Both identifiers** — GRID and Donor ID (source-id) present
-
-### ExampleDonorOrder
-
-This example demonstrates the NMDPDonorOrder profile for donor workup orders:
-
-* **NMDP Order ID** (`ORD-2026-001234`) — the required order identifier
-* **Order type** — `#ct` (Confirmatory Typing) from NMDPOrderTypeVS
-* **Subject** — references ExampleNMDPDonor (the donor being tested)
-* **Requester** — the transplant center that initiated the order
-* **Performer** — the donor center performing the work
-
-This represents a typical confirmatory typing order placed by a transplant center during donor workup.
-
-### ExampleNMDPDonorCenter
-
-This example demonstrates the NMDPOrganization profile for donor centers:
-
-* **NMDP Center ID** — the required center identifier
-* **Organization type** — center-type code from NMDPCenterTypeVS
-* **Active status** — required boolean indicating operational status
-
-This represents a typical donor center in the NMDP network that manages donor registrations.
-
-### HLA Genotype Examples
-
-The following examples demonstrate the NMDPHLAGenotype profile for different HLA loci. Each observation represents a single-locus genotype expressed as a GL String Code.
-
-#### ExampleHLAGenotypeA
-
-* **Locus** — HLA-A (HGNC:4931)
-* **GL String** — `hla#3.59.0#HLA-A*02:01+HLA-A*03:01`
-* **Subject** — references ExampleNMDPDonor
-
-#### ExampleHLAGenotypeB
-
-* **Locus** — HLA-B (HGNC:4932)
-* **GL String** — `hla#3.59.0#HLA-B*07:02:01+HLA-B*44:02:01`
-* **Subject** — references ExampleNMDPDonor
-
-#### ExampleHLAGenotypeC
-
-* **Locus** — HLA-C (HGNC:4933)
-* **GL String** — `hla#3.59.0#HLA-C*07:02:01+HLA-C*05:01:01`
-* **Subject** — references ExampleNMDPDonor
-
-#### ExampleHLAGenotypeDRB1
-
-* **Locus** — HLA-DRB1 (HGNC:4948)
-* **GL String** — `hla#3.59.0#HLA-DRB1*15:01:01+HLA-DRB1*03:01:01`
-* **Subject** — references ExampleNMDPDonor
-
-All HLA genotype examples share the same structure:
-
-* **Status** — `#final` (typing is complete)
-* **Category** — `laboratory` (an HLA typing is a lab result)
-* **Code** — LOINC 84413-4 "Genotype display name"
-* **Value** — GL String from http://glstring.org encoding allele pairs with `+` separator
-* **Gene studied component** — HGNC gene ID from NMDPHLAGeneNameCS identifying which locus
+Each observation is a single-locus genotype. The `Observation.code` is the locus LOINC code (for example `57290-9` for HLA-A). The value is a GL String under `http://glstring.org` with no `hla#<version>#` prefix. Each allele carries the locus prefix and alleles are joined with `+`.
 
 ## Using Examples for Validation
 
@@ -143,8 +72,6 @@ pnpm sushi
 
 ```
 
-SUSHI will report errors if an example instance violates constraints defined in its profile (missing required fields, invalid value set bindings, etc.).
-
 ### Write Your Own Examples
 
 To add a new example, create a `.fsh` file in `input/fsh/examples/`:
@@ -155,10 +82,8 @@ InstanceOf: NMDPDonorPatient
 Usage: #example
 Title: "Example New Donor"
 Description: "Description of what this example demonstrates."
-* identifier[nmdpDonorId].system = $nmdp-donor
-* identifier[nmdpDonorId].value = "9999999"
-* name[0].family = "Smith"
-* name[0].given[0] = "Jane"
+* identifier[grid].system = $nmdp-id-grid
+* identifier[grid].value = "6939DKM001392612726"
 * gender = #female
 * birthDate = "1990-01-01"
 
@@ -167,15 +92,16 @@ Description: "Description of what this example demonstrates."
 Key requirements:
 
 * `InstanceOf` must reference a profile defined in this IG
-* `Usage: #example` marks it as an example (included in the IG narrative but not as a conformance resource)
-* All required elements per the profile must be populated
-* Use aliases from `aliases.fsh` for system URIs
+* `Usage: #example` marks it as an example
+* Use aliases from `aliases.fsh` for system URIs 
 
 ## Example Donor API Response
 
-This section shows a representative **response** returned by the NMDP Donor API for a single donor search. It is provided purely to illustrate the shape of the data a client receives.
+ 
 
-> **This is API output, not input.** Clients do **not** send this Bundle to the API. It is an example of what the Donor API returns. A client issues a search (for example, a `GET` against the Patient endpoint with the appropriate search parameters) and the server responds with a `Bundle` of type `collection` like the one below. Do not treat any part of this example as a required request payload.
+This section shows a representative **response** returned by the NMDP Donor API for a request. It is provided purely to illustrate the shape of the data a client receives.
+
+> **This is API output, not input.** Clients do **not** send this Bundle to the API. It is an example of what the Donor API returns. A client issues a search (for example, a `GET` with the `rid` query parameter) and the server responds with a `Bundle` of type `collection` like the one below. Do not treat any part of this example as a required request payload.
 
 ### What the response contains
 
@@ -184,7 +110,7 @@ The response is a FHIR `Bundle` (`type: collection`). In this condensed example 
 * **Donor `1ABCD2345EF6GH7`** — an adult male donor, with ABO/Rh, CMV, body weight, and HLA-A/B/DRB1 typing results.
 * **Donor `9ZYXW8765VU4TS3`** — an adult female donor, with ABO/Rh, CMV, body weight, and HLA-A/B/DRB1 typing results.
 
-Each `Observation` references its donor through the entry `fullUrl` using `subject.reference`. A full production response may contain additional donors, Cord Blood Units, recipients, and order (`ServiceRequest`) resources; those have been omitted here to keep the example focused on the donor data.
+Each `Observation` references its donor through the entry `fullUrl` using `subject.reference`. A `grid` response carries one donor. A `rid` response also carries the recipient Patient, any associated CBUs, and the authorized order (`ServiceRequest`) resources. This condensed example puts two donors in one Bundle, which a real response does not do. On the `rid` path, associated donors are identified only by their enterprise GUID and carry no identifier. Orders are omitted here to keep the example focused on the donor data.
 
 ### Example response Bundle
 

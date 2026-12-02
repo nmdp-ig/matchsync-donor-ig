@@ -9,14 +9,15 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cmv-observation | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPCMVObservation |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPCMVObservation |
 
  
-An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative, Inconclusive, Untested). 
+An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative). 
 
 **Usages:**
 
 * Examples for this Profile: [Observation/ExampleDonorCMV](Observation-ExampleDonorCMV.md)
+* CapabilityStatements using this Profile: [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/nmdp.fhir.donor-patient|current/StructureDefinition/StructureDefinition-nmdp-cmv-observation.json)
 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cmv-observation
   "name" : "NMDPCMVObservation",
   "title" : "NMDP CMV Observation",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -54,7 +55,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cmv-observation
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative, Inconclusive, Untested).",
+  "description" : "An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative).",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -112,12 +113,11 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cmv-observation
     {
       "id" : "Observation.code",
       "path" : "Observation.code",
-      "short" : "CMV IgG Ab [Presence] in Serum (LOINC 22244-8)",
+      "short" : "CMV IgG Ab [Presence] in Serum or Plasma (LOINC 22244-8)",
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "22244-8",
-          "display" : "CMV IgG Ab [Presence] in Serum"
+          "code" : "22244-8"
         }]
       },
       "mustSupport" : true
@@ -136,7 +136,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cmv-observation
     {
       "id" : "Observation.value[x]",
       "path" : "Observation.value[x]",
-      "short" : "CMV status (text-based: Positive, Negative, Inconclusive, Untested)",
+      "short" : "CMV status (text-based: Positive, Negative)",
       "definition" : "The CMV IgG antibody presence result. In FHIR Donor API payloads, this is conveyed as a text-only value in valueCodeableConcept.text.",
       "min" : 1,
       "type" : [{

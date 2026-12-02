@@ -9,7 +9,7 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-body-weight-observation | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPBodyWeightObservation |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPBodyWeightObservation |
 
  
 An observation representing a donor's body weight. Uses LOINC 29463-7 and valueQuantity in kg. 
@@ -17,6 +17,7 @@ An observation representing a donor's body weight. Uses LOINC 29463-7 and valueQ
 **Usages:**
 
 * Examples for this Profile: [Observation/ExampleDonorBodyWeight](Observation-ExampleDonorBodyWeight.md)
+* CapabilityStatements using this Profile: [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/nmdp.fhir.donor-patient|current/StructureDefinition/StructureDefinition-nmdp-body-weight-observation.json)
 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-body-weight-obs
   "name" : "NMDPBodyWeightObservation",
   "title" : "NMDP Body Weight Observation",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",

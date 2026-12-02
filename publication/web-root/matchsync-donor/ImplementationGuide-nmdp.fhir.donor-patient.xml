@@ -11,7 +11,7 @@
   <name value="NMDPDonorPatient"/>
   <title value="NMDP Donor Patient Implementation Guide"/>
   <status value="draft"/>
-  <date value="2026-11-24T17:50:22+00:00"/>
+  <date value="2026-12-02T22:28:59+00:00"/>
   <publisher value="National Marrow Donor Program (NMDP)"/>
   <contact>
     <name value="National Marrow Donor Program (NMDP)"/>
@@ -49,7 +49,7 @@
     </extension>
     <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
     <packageId value="hl7.fhir.uv.extensions.r4"/>
-    <version value="5.4.0"/>
+    <version value="5.4.1"/>
   </dependsOn>
   <dependsOn id="hl7_fhir_us_core">
     <uri value="http://hl7.org/fhir/us/core/ImplementationGuide/hl7.fhir.us.core"/>
@@ -75,7 +75,7 @@
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
       <extension url="code">
-        <valueString value="show-hierarchies"/>
+        <valueString value="excludettl"/>
       </extension>
       <extension url="value">
         <valueString value="true"/>
@@ -83,10 +83,58 @@
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
       <extension url="code">
-        <valueString value="excludettl"/>
+        <valueString value="special-url"/>
       </extension>
       <extension url="value">
-        <valueString value="true"/>
+        <valueString value="http://fhir.nmdp.org/CodeSystem/cmv-status"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueString value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueString value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueString value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/CodeSystem/order-type"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueString value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://terminology.nmdp.org/codesystem/hla-gene-name"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueString value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/StructureDefinition/donor-status"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueString value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/StructureDefinition/cbu-status"/>
       </extension>
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
@@ -294,7 +342,7 @@
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
       <extension url="code">
-        <valueCode value="show-hierarchies"/>
+        <valueCode value="excludettl"/>
       </extension>
       <extension url="value">
         <valueString value="true"/>
@@ -302,10 +350,58 @@
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
       <extension url="code">
-        <valueCode value="excludettl"/>
+        <valueCode value="special-url"/>
       </extension>
       <extension url="value">
-        <valueString value="true"/>
+        <valueString value="http://fhir.nmdp.org/CodeSystem/cmv-status"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/CodeSystem/order-type"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://terminology.nmdp.org/codesystem/hla-gene-name"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/StructureDefinition/donor-status"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.nmdp.org/StructureDefinition/cbu-status"/>
       </extension>
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
@@ -511,7 +607,7 @@
         <reference value="StructureDefinition/cbu-status"/>
       </reference>
       <name value="CBU Status"/>
-      <description value="The availability status of a Cord Blood Unit (CBU) in the NMDP registry. Conveyed as a simple string value (e.g., 'Available')."/>
+      <description value="The registry status of a Cord Blood Unit (CBU) in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string (e.g., 'available')."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -522,7 +618,7 @@
         <reference value="StructureDefinition/donor-status"/>
       </reference>
       <name value="Donor Status"/>
-      <description value="The registration status of a donor in the NMDP registry. Conveyed as a simple string value (e.g., 'Available', 'Temporarily Unavailable', 'Active', 'Permanently Unavailable')."/>
+      <description value="The registry status of a donor in the NMDP registry, derived from the ESB nmdpRegistryStatusCode. Conveyed as a lowercase string: 'available', 'active', 'temporarily unavailable', 'deleted' or 'not available'."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -530,11 +626,11 @@
         <valueString value="Observation"/>
       </extension>
       <reference>
-        <reference value="Observation/ExampleCBUHemoglobin"/>
+        <reference value="Observation/ExampleCBUHemoglobinopathy"/>
       </reference>
-      <name value="Example CBU Hemoglobin Observation"/>
-      <description value="An example hemoglobin observation for a Cord Blood Unit (14.2 g/dL)."/>
-      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation"/>
+      <name value="Example CBU Hemoglobinopathy Screening Observation"/>
+      <description value="A normal hemoglobinopathy screening result (code NM) for a Cord Blood Unit."/>
+      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -543,8 +639,8 @@
       <reference>
         <reference value="ServiceRequest/ExampleCBUOrder"/>
       </reference>
-      <name value="Example CBU Order"/>
-      <description value="An example high resolution typing order for a Cord Blood Unit. Subject is the recipient, performer is the CBU."/>
+      <name value="Example CBU Order (rid path)"/>
+      <description value="An example CBU order returned on the rid path. Both the subject (recipient) and the performer (CBU) are literal references to Patients in the Bundle. The code is an ESB serviceCode returned as-is, with the code and display equal."/>
       <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-order"/>
     </resource>
     <resource>
@@ -555,7 +651,7 @@
         <reference value="Patient/ExampleCBUPatient"/>
       </reference>
       <name value="Example CBU Patient"/>
-      <description value="An example Cord Blood Unit (CBU) registered in the NMDP registry, demonstrating all CBU identifier slices and demographics."/>
+      <description value="An example Cord Blood Unit (CBU) returned on the cbuid path. The API returns the CBU source ID as Patient.id and as the cbu-source-id identifier, with no name."/>
       <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-patient"/>
     </resource>
     <resource>
@@ -565,19 +661,8 @@
       <reference>
         <reference value="Patient/ExampleDeceasedDonor"/>
       </reference>
-      <name value="Example Deceased Donor"/>
-      <description value="A donor who is deceased, demonstrating the donor-status extension with Permanently Unavailable."/>
-      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Patient"/>
-      </extension>
-      <reference>
-        <reference value="Patient/ExampleDeferredDonor"/>
-      </reference>
-      <name value="Example Deferred Donor"/>
-      <description value="A donor who is temporarily unavailable (e.g., post-collection)."/>
+      <name value="Example Deleted Donor"/>
+      <description value="A donor whose registry status is deleted (ESB code DE), demonstrating the donor-status extension."/>
       <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"/>
     </resource>
     <resource>
@@ -620,20 +705,9 @@
       <reference>
         <reference value="ServiceRequest/ExampleDonorOrder"/>
       </reference>
-      <name value="Example Donor CT Order"/>
-      <description value="An example confirmatory typing order for an NMDP donor. Subject is the recipient, performer is the donor."/>
+      <name value="Example Donor CT Order (grid path)"/>
+      <description value="An example confirmatory typing order returned on the grid path. The recipient is not in the Bundle, so the subject is a logical reference by recipient GUID. The performer is the donor."/>
       <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-order"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Specimen"/>
-      </extension>
-      <reference>
-        <reference value="Specimen/ExampleDonorSpecimen"/>
-      </reference>
-      <name value="Example Donor Specimen"/>
-      <description value="An example blood specimen (EDTA tube) collected from a donor for HLA confirmatory typing."/>
-      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -642,8 +716,8 @@
       <reference>
         <reference value="Patient/ExampleDonorNoGrid"/>
       </reference>
-      <name value="Example Donor With GRID Only"/>
-      <description value="A donor with a GRID identifier and no source ID yet assigned."/>
+      <name value="Example Donor Without Identifier (rid path)"/>
+      <description value="An associated donor returned on the rid path. The API identifies it only by its enterprise GUID in Patient.id and returns no identifier."/>
       <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"/>
     </resource>
     <resource>
@@ -692,17 +766,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ServiceRequest"/>
-      </extension>
-      <reference>
-        <reference value="ServiceRequest/ExampleIDMOrder"/>
-      </reference>
-      <name value="Example IDM Order"/>
-      <description value="An example infectious disease marker testing order for a donor prior to collection."/>
-      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="Patient"/>
       </extension>
       <reference>
@@ -720,19 +783,8 @@
         <reference value="Patient/ExampleNMDPDonor"/>
       </reference>
       <name value="Example NMDP Donor"/>
-      <description value="An example donor registered in the NMDP registry."/>
+      <description value="An example donor returned on the grid path. The API returns the GRID as Patient.id and as an identifier, with no name."/>
       <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Organization"/>
-      </extension>
-      <reference>
-        <reference value="Organization/ExampleNMDPDonorCenter"/>
-      </reference>
-      <name value="Example NMDP Donor Center"/>
-      <description value="An example donor center in the NMDP network."/>
-      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -742,8 +794,19 @@
         <reference value="Patient/ExampleRecipientPatient"/>
       </reference>
       <name value="Example Recipient Patient"/>
-      <description value="An example recipient patient identified by RID and local ID. Used as the subject of donor and CBU orders."/>
-      <exampleBoolean value="true"/>
+      <description value="An example recipient returned on the rid path. The API returns the recipient enterprise GUID as Patient.id, the RID and local ID as identifiers, birthDate and gender. It returns no name."/>
+      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/ExampleDeferredDonor"/>
+      </reference>
+      <name value="Example Temporarily Unavailable Donor"/>
+      <description value="A donor who is temporarily unavailable (ESB code TU), with a source ID identifier alongside the GRID."/>
+      <exampleCanonical value="http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -753,7 +816,7 @@
         <reference value="ValueSet/nmdp-glstring-vs"/>
       </reference>
       <name value="GL String Code Value Set"/>
-      <description value="Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A*01:01:01:01+HLA-A*01:02)."/>
+      <description value="GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A*02:RNFK or HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN)."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -797,29 +860,7 @@
         <reference value="StructureDefinition/nmdp-cbu-order"/>
       </reference>
       <name value="NMDP CBU Order"/>
-      <description value="A profile representing a Cord Blood Unit (CBU) workup order in the NMDP system. CBU orders can include high resolution typing for individual loci or a full panel. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the CBU Patient."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/nmdp-center-type"/>
-      </reference>
-      <name value="NMDP Center Type"/>
-      <description value="Types of centers in the NMDP network."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/nmdp-center-type-vs"/>
-      </reference>
-      <name value="NMDP Center Type ValueSet"/>
-      <description value="All center types in the NMDP network."/>
+      <description value="A Cord Blood Unit (CBU) order, returned as a ServiceRequest. The API emits one ServiceRequest per&#xA;order. ServiceRequest.code is the first non-blank serviceCode on the customer order line items (then the&#xA;fulfillment order line items), returned as-is, so it is not limited to the codes in the NMDP Order Type code system.&#xA;&#xA;ServiceRequest.performer references the CBU Patient. The subject follows the same rules as the donor order: a&#xA;logical recipient-guid reference on the `cbuid` path, or a literal Patient reference on the `rid` path."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -830,7 +871,7 @@
         <reference value="StructureDefinition/nmdp-cmv-observation"/>
       </reference>
       <name value="NMDP CMV Observation"/>
-      <description value="An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative, Inconclusive, Untested)."/>
+      <description value="An observation representing a donor or CBU's CMV IgG antibody presence status. Uses LOINC 22244-8 and valueCodeableConcept with text-only values (Positive, Negative)."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -841,7 +882,7 @@
         <reference value="CodeSystem/nmdp-cmv-status"/>
       </reference>
       <name value="NMDP CMV Status Code System"/>
-      <description value="Text-based status codes for CMV IgG antibody presence in donor and CBU testing."/>
+      <description value="Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -863,7 +904,7 @@
         <reference value="StructureDefinition/nmdp-cbu-patient"/>
       </reference>
       <name value="NMDP Cord Blood Unit (CBU) Patient"/>
-      <description value="A profile representing a Cord Blood Unit (CBU) in the NMDP registry. CBUs are identified by having a cbu-source-id identifier (no GRID). CBUs are not tied to a real person — they represent a cord blood unit. The Patient.id should be the CBU source ID."/>
+      <description value="A Cord Blood Unit (CBU) in the NMDP registry, as returned by the Donor API. A CBU is not a&#xA;real person. On the `cbuid` path the Patient.id is the CBU source ID and the same value is returned as&#xA;the cbu-source-id identifier. On the `rid` path, associated CBUs are identified only by their&#xA;enterprise GUID in Patient.id and carry no cbu-source-id. The API does not return a name, so this&#xA;profile does not require one (see ADR-0007)."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -874,7 +915,7 @@
         <reference value="CapabilityStatement/NMDPDonorAPICapabilityStatement"/>
       </reference>
       <name value="NMDP Donor API Capability Statement"/>
-      <description value="Describes the expected capabilities of the NMDP Donor API FHIR server, including supported resources, interactions, and search parameters."/>
+      <description value="Describes the capabilities of the NMDP Donor API. The API is a single GET endpoint selected by the rid, grid or cbuid query parameter. It returns a collection Bundle of Patient, Observation and ServiceRequest resources, or an OperationOutcome on error."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -885,7 +926,7 @@
         <reference value="StructureDefinition/nmdp-donor-order"/>
       </reference>
       <name value="NMDP Donor Order"/>
-      <description value="A profile representing a donor workup order in the NMDP system. For donors, the ordered item is always confirmatory typing. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the donor Patient."/>
+      <description value="A donor order, returned as a ServiceRequest. The API emits a donor ServiceRequest only for an order&#xA;whose customer order has a line item with serviceCode CT (Confirmatory Typing).&#xA;&#xA;ServiceRequest.performer references the donor Patient. On the `grid` path the recipient is not in the Bundle, so&#xA;ServiceRequest.subject is a logical reference: type Patient with an identifier under the recipient-guid system. If&#xA;the order has no recipientGuid, the subject is the donor Patient and performer is omitted. On the `rid` path both&#xA;subject and performer are literal references to Patients in the Bundle."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -896,18 +937,7 @@
         <reference value="StructureDefinition/nmdp-donor-patient"/>
       </reference>
       <name value="NMDP Donor Patient"/>
-      <description value="A profile representing a hematopoietic cell donor registered in the NMDP registry. Donors are identified by having an NMDP GRID identifier. The Patient.id should be the GRID value."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/nmdp-donor-specimen"/>
-      </reference>
-      <name value="NMDP Donor Specimen"/>
-      <description value="A profile representing a testing specimen (blood tube, buccal swab, etc.) collected from a donor for HLA typing or infectious disease marker testing. Specimens are identified by Order Number + Donor GRID rather than individual specimen IDs."/>
+      <description value="A hematopoietic cell donor registered in the NMDP registry, as returned by the Donor API.&#xA;&#xA;On the `grid` path the Patient.id is the GRID and the GRID is returned as an identifier. On the `rid`&#xA;path, associated donors are identified only by their enterprise GUID in Patient.id and carry no&#xA;identifier. The API does not return a name, address or contact details, so this profile does not&#xA;require them (see ADR-0007)."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -918,7 +948,7 @@
         <reference value="CodeSystem/nmdp-donor-status"/>
       </reference>
       <name value="NMDP Donor Status"/>
-      <description value="Status codes for NMDP registered donors. These codes represent the&#xA;enterprise Registry Status maintained by NMDP, indicating a donor's availability&#xA;for patient search, matching, and product request activities. Source: ODS&#xA;DonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is&#xA;conveyed as a valueString on the donor-status extension."/>
+      <description value="Registry status values emitted by the Donor API for donors and CBUs. The API maps the&#xA;ESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the&#xA;value is conveyed as a valueString on the donor-status (or cbu-status) extension."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -929,7 +959,18 @@
         <reference value="ValueSet/nmdp-donor-status-vs"/>
       </reference>
       <name value="NMDP Donor Status ValueSet"/>
-      <description value="All registry status codes for NMDP registered donors. Maps to ODS&#xA;enterprise donor status values (AV, TU, AC, DE)."/>
+      <description value="All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/nmdp-hemoglobinopathy-screening"/>
+      </reference>
+      <name value="NMDP Hemoglobinopathy Screening Code System"/>
+      <description value="Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -937,10 +978,21 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/nmdp-hemoglobin-observation"/>
+        <reference value="StructureDefinition/nmdp-hemoglobinopathy-observation"/>
       </reference>
-      <name value="NMDP Hemoglobin Observation"/>
-      <description value="An observation representing a CBU's hemoglobin level. Uses LOINC 718-7 (Hemoglobin [Mass/volume] in Blood) and valueQuantity in g/dL."/>
+      <name value="NMDP Hemoglobinopathy Screening Observation"/>
+      <description value="A CBU's hemoglobinopathy screening result. There is no LOINC code for this categorical result, so both&#xA;Observation.code and the value use the NMDP hemoglobinopathy screening code system.&#xA;&#xA;For ESB code D (Not Done) the API returns status cancelled with dataAbsentReason not-performed and no value. For U&#xA;(Unknown) it returns status final with dataAbsentReason unknown and no value. All other codes, including CD and NC,&#xA;are returned as valueCodeableConcept."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/nmdp-hemoglobinopathy-screening-vs"/>
+      </reference>
+      <name value="NMDP Hemoglobinopathy Screening Value Set"/>
+      <description value="Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -973,7 +1025,7 @@
         <reference value="StructureDefinition/nmdp-hla-genotype"/>
       </reference>
       <name value="NMDP HLA Genotype Observation"/>
-      <description value="A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String Code. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed."/>
+      <description value="A profile for HLA genotype observations. Each instance represents a genotype for a single HLA locus, expressed as a GL String built by the Donor API from the ESB preferred test result. The Observation.code uses a locus-specific LOINC code identifying which HLA gene was typed."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -989,24 +1041,13 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/nmdp-idm-order"/>
-      </reference>
-      <name value="NMDP IDM Order"/>
-      <description value="A profile for Infectious Disease Marker (IDM) orders. IDM testing is required for donor clearance before stem cell collection."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
         <reference value="CodeSystem/nmdp-order-type"/>
       </reference>
       <name value="NMDP Order Type Code System"/>
-      <description value="Codes identifying the type of donor or CBU workup order in the NMDP system."/>
+      <description value="Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.&#xA;The code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other&#xA;serviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because&#xA;that set is open-ended, this code system is a fragment and lists only the confirmed entries."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1017,7 +1058,7 @@
         <reference value="ValueSet/nmdp-order-type-vs"/>
       </reference>
       <name value="NMDP Order Type Value Set"/>
-      <description value="All codes from the NMDP Order Type code system."/>
+      <description value="Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1025,32 +1066,10 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/nmdp-organization"/>
+        <reference value="StructureDefinition/nmdp-recipient-patient"/>
       </reference>
-      <name value="NMDP Organization"/>
-      <description value="An organization participating in the NMDP network (donor centers, transplant centers, collection centers, apheresis centers)."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/nmdp-specimen-type"/>
-      </reference>
-      <name value="NMDP Specimen Type Code System"/>
-      <description value="Codes identifying the type of specimen collected from a donor for HLA typing or infectious disease marker testing."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/nmdp-specimen-type-vs"/>
-      </reference>
-      <name value="NMDP Specimen Type Value Set"/>
-      <description value="All specimen type codes for donor testing samples in the NMDP system."/>
+      <name value="NMDP Recipient Patient"/>
+      <description value="The transplant recipient, returned only on the `rid` path of the Donor API. The scope is&#xA;deliberately small: id (the recipient enterprise GUID), identifiers, birthDate and gender. The API&#xA;returns no recipient name, race, ethnicity, weight or HLA."/>
       <exampleBoolean value="false"/>
     </resource>
     <page>

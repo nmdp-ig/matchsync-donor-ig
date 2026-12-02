@@ -5,14 +5,14 @@
   "jurisdiction": "US",
   "extensions": [
     {
-      "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status",
+      "url": "http://fhir.nmdp.org/StructureDefinition/cbu-status",
       "title": "CBU Status",
       "types": [
         "string"
       ]
     },
     {
-      "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status",
+      "url": "http://fhir.nmdp.org/StructureDefinition/donor-status",
       "title": "Donor Status",
       "types": [
         "string"
@@ -22,14 +22,14 @@
   "profiles": {
     "Patient": [
       {
-        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient",
-        "title": "NMDP Donor Patient"
+        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient",
+        "title": "NMDP Recipient Patient"
       }
     ],
     "Observation": [
       {
-        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobin-observation",
-        "title": "NMDP Hemoglobin Observation"
+        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hemoglobinopathy-observation",
+        "title": "NMDP Hemoglobinopathy Screening Observation"
       },
       {
         "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-hla-genotype",
@@ -38,28 +38,16 @@
     ],
     "ServiceRequest": [
       {
-        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-idm-order",
-        "title": "NMDP IDM Order"
-      }
-    ],
-    "Specimen": [
-      {
-        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-specimen",
-        "title": "NMDP Donor Specimen"
-      }
-    ],
-    "Organization": [
-      {
-        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization",
-        "title": "NMDP Organization"
+        "url": "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-order",
+        "title": "NMDP Donor Order"
       }
     ]
   },
   "usage": {
-    "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status": [
+    "http://fhir.nmdp.org/StructureDefinition/cbu-status": [
       "Patient"
     ],
-    "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status": [
+    "http://fhir.nmdp.org/StructureDefinition/donor-status": [
       "Patient"
     ],
     "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice": [
@@ -105,26 +93,11 @@
     "http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version": [
       "StructureDefinition.snapshot"
     ],
-    "http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex": [
-      "Patient"
-    ],
     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity": [
-      "Patient"
-    ],
-    "http://hl7.org/fhir/us/core/StructureDefinition/us-core-genderIdentity": [
       "Patient"
     ],
     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race": [
       "Patient"
-    ],
-    "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex": [
-      "Patient"
-    ],
-    "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation": [
-      "Patient"
-    ],
-    "http://hl7.org/fhir/us/core/StructureDefinition/uscdi-requirement": [
-      "StructureDefinition.snapshot.element"
     ]
   }
 }

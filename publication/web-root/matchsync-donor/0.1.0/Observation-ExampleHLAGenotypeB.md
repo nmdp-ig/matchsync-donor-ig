@@ -12,9 +12,9 @@ Profile: [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.m
 
 **code**: HLA-B [Type] by High resolution
 
-**subject**: [Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
+**subject**: [Anonymous Patient Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
 
-**value**: hla#3.53.0#HLA-B*07:02+HLA-B*44:02
+**value**: HLA-B*07:02+HLA-B*44:02
 
 
 
@@ -41,7 +41,7 @@ Profile: [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.m
   "valueCodeableConcept" : {
     "coding" : [{
       "system" : "http://glstring.org",
-      "code" : "hla#3.53.0#HLA-B*07:02+HLA-B*44:02"
+      "code" : "HLA-B*07:02+HLA-B*44:02"
     }]
   }
 }

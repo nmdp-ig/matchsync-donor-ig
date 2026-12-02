@@ -31,20 +31,29 @@ Exact hostnames, the Okta authorization server ID, and the granted scopes are pr
 Two independent controls decide the outcome of every request. Understanding the difference between them is the key to a smooth integration.
 
 1. **Scopes**decide**what a TC can do**— which FHIR resource types and operations (for example, reading and searching`Patient`) the token is permitted to use.
-1. **The Transplant Center affiliation claim**decides**what data a TC can see**— the API filters every response so a TC only receives donors and patients associated with its own center.
+1. **The transplant-center role in the token**decides**what data a TC can see**. The API reads the transplant-center roles from the token and returns only data tied to orders placed by those centers.
 
-Because these are separate controls, holding a valid token is never enough on its own to reach another center's data. Even a broad scope only returns records that the TC affiliation claim allows.
+Because these are separate controls, holding a valid token is never enough on its own to reach another center's data.
 
-### The Two-Claim Model
+### The Authorization Claim
 
-NMDP's Okta authorization servers carry **two custom claims** in the access token for the Donor API. This mirrors the pattern already used by other NMDP FHIR integrations (such as MatchSync Patient Import).
+The access token carries one custom claim that the API reads, `matchsync_donor_detail_authz_cc`. Its value is an array of role strings. A role of the following form grants read access for one transplant center, where `<TC>` is the center number:
 
-| | | |
-| :--- | :--- | :--- |
-| Authorization claim | Confirms the client is entitled to the Donor API and which access level it was granted. Derived from the client's assigned Okta scope and group membership. | `authz_donor_fhir_client` |
-| TC affiliation claim | Identifies the transplant center (or centers) the client acts on behalf of. The API uses this to filter results. | `tc_id: "TC-123"` |
+```
+l2_role_matchsync_donor_tc_<TC>_detail_read
 
-A single physical TC that operates under **multiple center IDs** is supported by carrying multiple values in the TC affiliation claim. During onboarding, tell NMDP every center ID your application needs to act for so the claim is provisioned correctly.
+```
+
+For example:
+
+```
+"matchsync_donor_detail_authz_cc": [
+  "l2_role_matchsync_donor_tc_346_detail_read"
+]
+
+```
+
+Only the exact `_detail_read` suffix grants read access. A token with several such roles is authorized for each of those transplant centers. The API resolves each center number to a business-partner GUID and keeps only orders whose customer business-partner GUID matches one of them. A token with no such role gets a `403`. During onboarding, tell NMDP every center number your application needs to act for so the roles are provisioned.
 
 ## Connection Flow
 
@@ -57,7 +66,7 @@ Transplant Center App
         v
       Okta  (Authorization Server)
         |
-        |  2. Access token (JWT) with authorization claim + TC affiliation claim
+        |  2. Access token (JWT) with the transplant-center read role(s)
         v
 Transplant Center App
         |
@@ -66,7 +75,7 @@ Transplant Center App
    Donor API  (FHIR R4 server, behind the NMDP API gateway)
         |
         |  4. Gateway validates the token and scopes;
-        |     API reads the TC affiliation claim and filters the response
+        |     API reads the transplant-center roles and filters the response
         v
    FHIR response containing only the TC's own donors / patients
 
@@ -78,7 +87,7 @@ Before you can request a token, NMDP registers your application as an Okta clien
 
 * Create an Okta client and issue a **`client_id`** and **`client_secret`** unique to your center.
 * Assign the Donor API **scope(s)** your application is entitled to.
-* Provision the **TC affiliation claim** with your center ID (or IDs).
+* Provision the **transplant-center read role** for each of your center numbers.
 * Provide the **token endpoint URL** and the **Donor API base URL** for each environment (test and production).
 
 You will typically be given values shaped like the following. NMDP supplies the real values:
@@ -163,14 +172,14 @@ A successful response returns a bearer token:
 
 ```
 
-The `access_token` is a JWT. When decoded, its payload contains the authorization claim and the TC affiliation claim described above, along with standard fields such as `exp` (expiry) and the granted `scp` (scopes). Your application does not need to inspect the token to use it, but doing so is useful when troubleshooting.
+The `access_token` is a JWT. When decoded, its payload contains the authorization claim described above, along with standard fields such as `exp` (expiry) and the granted `scp` (scopes). Your application does not need to inspect the token to use it, but doing so is useful when troubleshooting.
 
 ## Step 3 — Call the Donor API
 
 Include the token as a bearer credential on every request to the Donor API. The examples below use the Production environment; for Preprod, substitute the Preprod base URL.
 
 ```
-GET /msync_donor/1.0/fhir/r4/Patient?identifier=http://terminology.nmdp.org/identifier/donor-id|1234567 HTTP/1.1
+GET /msync_donor/1.0/fhir/r4/Patient?grid=6939DKM001392612726 HTTP/1.1
 Host: api.nmdp.org
 Authorization: Bearer <access_token>
 Accept: application/fhir+json
@@ -180,13 +189,13 @@ Accept: application/fhir+json
 Equivalent `curl` request:
 
 ```
-curl "https://api.nmdp.org/msync_donor/1.0/fhir/r4/Patient?identifier=http://terminology.nmdp.org/identifier/donor-id|1234567" \
+curl "https://api.nmdp.org/msync_donor/1.0/fhir/r4/Patient?grid=6939DKM001392612726" \
   -H "Authorization: Bearer <access_token>" \
   -H "Accept: application/fhir+json"
 
 ```
 
-The response contains only the records your center is authorized to see. A search that would match records belonging to another center simply omits those records rather than returning them.
+Send exactly one of `grid` (donor), `cbuid` (CBU) or `rid` (recipient). The response is a `Bundle` of type `collection`. It contains data only for subjects your center has an authorized order for. If there is none, the API returns a `200` with an empty Bundle, the same response it gives for an unknown subject. See the [Capability Statement](capability-statement.md).
 
 ## Token Lifecycle and Reuse
 
@@ -199,11 +208,13 @@ The response contains only the records your center is authorized to see. A searc
 | | | |
 | :--- | :--- | :--- |
 | `400 Bad Request`(from Okta) | Malformed token request | `grant_type`,`Content-Type`, and scope formatting |
+| `400 Bad Request`(from the Donor API) | None of`rid`,`grid`,`cbuid`was sent, or`grid`and`cbuid`were combined | The query parameters |
 | `401 Unauthorized` | Missing, expired, or invalid token | That the`Authorization: Bearer`header is present and the token has not expired; request a new token |
-| `403 Forbidden` | Token is valid but the operation or record is not permitted | Whether the request needs a scope you were not granted, or targets data outside your TC affiliation |
+| `403 Forbidden` | Token is valid but has no transplant-center read role | That the`matchsync_donor_detail_authz_cc`claim holds an`l2_role_matchsync_donor_tc_<TC>_detail_read`role |
+| `502 / 503` | An upstream dependency failed | Retry later |
 | `429 Too Many Requests` | Rate limit exceeded | Token caching and reuse; back off and retry |
 
-A `403` is expected — not an error to route around — when a request reaches beyond a center's authorized scope or data. The Donor API returns a FHIR `OperationOutcome` in the response body describing the reason.
+A `403` is expected — not an error to route around — when the token has no transplant-center read role. The Donor API returns a FHIR `OperationOutcome` in the response body describing the reason.
 
 ## Security Requirements for Transplant Centers
 
@@ -215,7 +226,7 @@ A `403` is expected — not an error to route around — when a request reaches 
 ## Related Pages
 
 * [Security and Privacy](security-and-privacy.md) — data sensitivity classification, TC-scoped authorization policy, transport security, and audit requirements.
-* [Identifiers](identifiers.md) — the identifier systems (Donor ID, GRID, Center ID) you will use in search parameters.
+* [Identifiers](identifiers.md) — the identifier systems (GRID, CBU source ID, RID) you will use in the query parameters.
 * [Order Workflow](order-workflow.md) — how orders relate to the donors and patients returned by the API.
 * [Capability Statement](capability-statement.md) — the FHIR interactions the Donor API server supports.
 

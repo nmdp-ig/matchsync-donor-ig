@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Example CBU Order - NMDP Donor Patient Implementation Guide v0.1.0</title>
+    <title>Example CBU Order (rid path) - NMDP Donor Patient Implementation Guide v0.1.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -41,8 +41,8 @@
 	  <script src="assets/js/prism.js"></script>
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"10.33"}
-    h3,h4,h5,h6{--heading-prefix:"10.33"}</style>
+    <style type="text/css">h2{--heading-prefix:"10.29"}
+    h3,h4,h5,h6{--heading-prefix:"10.29"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -125,7 +125,7 @@
     <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Example CBU Order</b></li>
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Example CBU Order (rid path)</b></li>
 
         </ul>
       </div>  <!-- /container -->
@@ -179,7 +179,7 @@
   <a name="root"> </a>
 
 
-  <h2 id="root">Example ServiceRequest: Example CBU Order</h2>
+  <h2 id="root">Example ServiceRequest: Example CBU Order (rid path)</h2>
 
 
 
@@ -189,7 +189,7 @@
 
 
 
-  <div xmlns="http://www.w3.org/1999/xhtml"><a name="ExampleCBUOrder"> </a><a name="hcExampleCBUOrder"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-nmdp-cbu-order.html">NMDP CBU Order</a></p></div><p><b>identifier</b>: <code>http://nmdp.org/identifier/matchsource-order</code>/MS-ORD-2026-99887</p><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>code</b>: <span title="Codes:{http://fhir.nmdp.org/CodeSystem/order-type A-HR}">HLA-A High Resolution</span></p><p><b>subject</b>: <a href="Patient-ExampleRecipientPatient.html">Maria Garcia  Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#RID-9988776)</a></p><p><b>occurrence</b>: 2026-08-10 10:00:00+0000</p><p><b>authoredOn</b>: 2026-08-01 14:30:00+0000</p><p><b>performer</b>: <a href="Patient-ExampleCBUPatient.html">Unit20180415 CordUnit  Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#CBU-SRC-20180415-001)</a></p></div>
+  <div xmlns="http://www.w3.org/1999/xhtml"><a name="ExampleCBUOrder"> </a><a name="hcExampleCBUOrder"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-nmdp-cbu-order.html">NMDP CBU Order</a></p></div><p><b>identifier</b>: <code>http://nmdp.org/identifier/matchsource-order</code>/MS-ORD-2026-99887</p><p><b>status</b>: Active</p><p><b>intent</b>: Order</p><p><b>code</b>: <span title="Codes:{http://fhir.nmdp.org/CodeSystem/order-type FSRCH}">FSRCH</span></p><p><b>subject</b>: <a href="Patient-ExampleRecipientPatient.html">Anonymous Patient Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#7216153)</a></p><p><b>occurrence</b>: 2026-08-10</p><p><b>authoredOn</b>: 2026-08-01</p><p><b>performer</b>: <a href="Patient-ExampleCBUPatient.html">Anonymous Patient Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#994344845)</a></p></div>
 
   
 
@@ -214,7 +214,7 @@
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

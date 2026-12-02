@@ -1,0 +1,117 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-hemoglobinopathy-screening> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "nmdp-hemoglobinopathy-screening"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem nmdp-hemoglobinopathy-screening</b></p><a name=\"nmdp-hemoglobinopathy-screening\"> </a><a name=\"hcnmdp-hemoglobinopathy-screening\"> </a><p>This case-sensitive code system <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">hemoglobinopathy-screening<a name=\"nmdp-hemoglobinopathy-screening-hemoglobinopathy-screening\"> </a></td><td>Hemoglobinopathy screening</td><td>The Observation.code for the screening result.</td></tr><tr><td style=\"white-space:nowrap\">NM<a name=\"nmdp-hemoglobinopathy-screening-NM\"> </a></td><td>Normal (Hb F and A present)</td><td/></tr><tr><td style=\"white-space:nowrap\">HT<a name=\"nmdp-hemoglobinopathy-screening-HT\"> </a></td><td>Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)</td><td/></tr><tr><td style=\"white-space:nowrap\">H<a name=\"nmdp-hemoglobinopathy-screening-H\"> </a></td><td>Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)</td><td/></tr><tr><td style=\"white-space:nowrap\">ASC<a name=\"nmdp-hemoglobinopathy-screening-ASC\"> </a></td><td>Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)</td><td/></tr><tr><td style=\"white-space:nowrap\">ATT<a name=\"nmdp-hemoglobinopathy-screening-ATT\"> </a></td><td>Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)</td><td/></tr><tr><td style=\"white-space:nowrap\">BTT<a name=\"nmdp-hemoglobinopathy-screening-BTT\"> </a></td><td>Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)</td><td/></tr><tr><td style=\"white-space:nowrap\">SBT<a name=\"nmdp-hemoglobinopathy-screening-SBT\"> </a></td><td>Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)</td><td/></tr><tr><td style=\"white-space:nowrap\">HD<a name=\"nmdp-hemoglobinopathy-screening-HD\"> </a></td><td>Hemoglobin Disease (Hb F present with S, SC, SE)</td><td/></tr><tr><td style=\"white-space:nowrap\">ASD<a name=\"nmdp-hemoglobinopathy-screening-ASD\"> </a></td><td>Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)</td><td/></tr><tr><td style=\"white-space:nowrap\">MT<a name=\"nmdp-hemoglobinopathy-screening-MT\"> </a></td><td>Multiple Trait</td><td/></tr><tr><td style=\"white-space:nowrap\">D<a name=\"nmdp-hemoglobinopathy-screening-D\"> </a></td><td>Not Done</td><td/></tr><tr><td style=\"white-space:nowrap\">U<a name=\"nmdp-hemoglobinopathy-screening-U\"> </a></td><td>Unknown</td><td/></tr><tr><td style=\"white-space:nowrap\">CD<a name=\"nmdp-hemoglobinopathy-screening-CD\"> </a></td><td>Can be done</td><td/></tr><tr><td style=\"white-space:nowrap\">NC<a name=\"nmdp-hemoglobinopathy-screening-NC\"> </a></td><td>Cannot be done</td><td/></tr></table></div>"
+  ] ;
+  fhir:CodeSystem.url [ fhir:value "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"] ;
+  fhir:CodeSystem.version [ fhir:value "0.1.0"] ;
+  fhir:CodeSystem.name [ fhir:value "NMDPHemoglobinopathyScreeningCS"] ;
+  fhir:CodeSystem.title [ fhir:value "NMDP Hemoglobinopathy Screening Code System"] ;
+  fhir:CodeSystem.status [ fhir:value "active"] ;
+  fhir:CodeSystem.date [ fhir:value "2026-12-02T22:28:59+00:00"^^xsd:dateTime] ;
+  fhir:CodeSystem.publisher [ fhir:value "National Marrow Donor Program (NMDP)"] ;
+  fhir:CodeSystem.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "National Marrow Donor Program (NMDP)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.nmdp.org" ]
+     ], [
+       fhir:index 1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "fhir@nmdp.org" ]
+     ]
+  ] ;
+  fhir:CodeSystem.description [ fhir:value "Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening."] ;
+  fhir:CodeSystem.jurisdiction [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "US" ] ;
+       fhir:Coding.display [ fhir:value "United States of America" ]
+     ]
+  ] ;
+  fhir:CodeSystem.caseSensitive [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.content [ fhir:value "complete"] ;
+  fhir:CodeSystem.count [ fhir:value "15"^^xsd:nonNegativeInteger] ;
+  fhir:CodeSystem.concept [
+     fhir:index 0 ;
+     fhir:CodeSystem.concept.code [ fhir:value "hemoglobinopathy-screening" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Hemoglobinopathy screening" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "The Observation.code for the screening result." ]
+  ], [
+     fhir:index 1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "NM" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Normal (Hb F and A present)" ]
+  ], [
+     fhir:index 2 ;
+     fhir:CodeSystem.concept.code [ fhir:value "HT" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)" ]
+  ], [
+     fhir:index 3 ;
+     fhir:CodeSystem.concept.code [ fhir:value "H" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)" ]
+  ], [
+     fhir:index 4 ;
+     fhir:CodeSystem.concept.code [ fhir:value "ASC" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)" ]
+  ], [
+     fhir:index 5 ;
+     fhir:CodeSystem.concept.code [ fhir:value "ATT" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)" ]
+  ], [
+     fhir:index 6 ;
+     fhir:CodeSystem.concept.code [ fhir:value "BTT" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)" ]
+  ], [
+     fhir:index 7 ;
+     fhir:CodeSystem.concept.code [ fhir:value "SBT" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)" ]
+  ], [
+     fhir:index 8 ;
+     fhir:CodeSystem.concept.code [ fhir:value "HD" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Hemoglobin Disease (Hb F present with S, SC, SE)" ]
+  ], [
+     fhir:index 9 ;
+     fhir:CodeSystem.concept.code [ fhir:value "ASD" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)" ]
+  ], [
+     fhir:index 10 ;
+     fhir:CodeSystem.concept.code [ fhir:value "MT" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Multiple Trait" ]
+  ], [
+     fhir:index 11 ;
+     fhir:CodeSystem.concept.code [ fhir:value "D" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Not Done" ]
+  ], [
+     fhir:index 12 ;
+     fhir:CodeSystem.concept.code [ fhir:value "U" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Unknown" ]
+  ], [
+     fhir:index 13 ;
+     fhir:CodeSystem.concept.code [ fhir:value "CD" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Can be done" ]
+  ], [
+     fhir:index 14 ;
+     fhir:CodeSystem.concept.code [ fhir:value "NC" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Cannot be done" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-hemoglobinopathy-screening.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

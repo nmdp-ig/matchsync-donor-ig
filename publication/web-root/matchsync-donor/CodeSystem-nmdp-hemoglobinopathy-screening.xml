@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="nmdp-hemoglobinopathy-screening"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem nmdp-hemoglobinopathy-screening</b></p><a name="nmdp-hemoglobinopathy-screening"> </a><a name="hcnmdp-hemoglobinopathy-screening"> </a><p>This case-sensitive code system <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">hemoglobinopathy-screening<a name="nmdp-hemoglobinopathy-screening-hemoglobinopathy-screening"> </a></td><td>Hemoglobinopathy screening</td><td>The Observation.code for the screening result.</td></tr><tr><td style="white-space:nowrap">NM<a name="nmdp-hemoglobinopathy-screening-NM"> </a></td><td>Normal (Hb F and A present)</td><td/></tr><tr><td style="white-space:nowrap">HT<a name="nmdp-hemoglobinopathy-screening-HT"> </a></td><td>Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)</td><td/></tr><tr><td style="white-space:nowrap">H<a name="nmdp-hemoglobinopathy-screening-H"> </a></td><td>Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)</td><td/></tr><tr><td style="white-space:nowrap">ASC<a name="nmdp-hemoglobinopathy-screening-ASC"> </a></td><td>Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)</td><td/></tr><tr><td style="white-space:nowrap">ATT<a name="nmdp-hemoglobinopathy-screening-ATT"> </a></td><td>Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)</td><td/></tr><tr><td style="white-space:nowrap">BTT<a name="nmdp-hemoglobinopathy-screening-BTT"> </a></td><td>Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)</td><td/></tr><tr><td style="white-space:nowrap">SBT<a name="nmdp-hemoglobinopathy-screening-SBT"> </a></td><td>Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)</td><td/></tr><tr><td style="white-space:nowrap">HD<a name="nmdp-hemoglobinopathy-screening-HD"> </a></td><td>Hemoglobin Disease (Hb F present with S, SC, SE)</td><td/></tr><tr><td style="white-space:nowrap">ASD<a name="nmdp-hemoglobinopathy-screening-ASD"> </a></td><td>Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)</td><td/></tr><tr><td style="white-space:nowrap">MT<a name="nmdp-hemoglobinopathy-screening-MT"> </a></td><td>Multiple Trait</td><td/></tr><tr><td style="white-space:nowrap">D<a name="nmdp-hemoglobinopathy-screening-D"> </a></td><td>Not Done</td><td/></tr><tr><td style="white-space:nowrap">U<a name="nmdp-hemoglobinopathy-screening-U"> </a></td><td>Unknown</td><td/></tr><tr><td style="white-space:nowrap">CD<a name="nmdp-hemoglobinopathy-screening-CD"> </a></td><td>Can be done</td><td/></tr><tr><td style="white-space:nowrap">NC<a name="nmdp-hemoglobinopathy-screening-NC"> </a></td><td>Cannot be done</td><td/></tr></table></div>
+  </text>
+  <url value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+  <version value="0.1.0"/>
+  <name value="NMDPHemoglobinopathyScreeningCS"/>
+  <title value="NMDP Hemoglobinopathy Screening Code System"/>
+  <status value="active"/>
+  <date value="2026-12-02T22:28:59+00:00"/>
+  <publisher value="National Marrow Donor Program (NMDP)"/>
+  <contact>
+    <name value="National Marrow Donor Program (NMDP)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.nmdp.org"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="fhir@nmdp.org"/>
+    </telecom>
+  </contact>
+  <description value="Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="US"/>
+      <display value="United States of America"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="15"/>
+  <concept>
+    <code value="hemoglobinopathy-screening"/>
+    <display value="Hemoglobinopathy screening"/>
+    <definition value="The Observation.code for the screening result."/>
+  </concept>
+  <concept>
+    <code value="NM"/>
+    <display value="Normal (Hb F and A present)"/>
+  </concept>
+  <concept>
+    <code value="HT"/>
+    <display value="Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)"/>
+  </concept>
+  <concept>
+    <code value="H"/>
+    <display value="Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)"/>
+  </concept>
+  <concept>
+    <code value="ASC"/>
+    <display value="Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)"/>
+  </concept>
+  <concept>
+    <code value="ATT"/>
+    <display value="Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)"/>
+  </concept>
+  <concept>
+    <code value="BTT"/>
+    <display value="Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)"/>
+  </concept>
+  <concept>
+    <code value="SBT"/>
+    <display value="Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)"/>
+  </concept>
+  <concept>
+    <code value="HD"/>
+    <display value="Hemoglobin Disease (Hb F present with S, SC, SE)"/>
+  </concept>
+  <concept>
+    <code value="ASD"/>
+    <display value="Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)"/>
+  </concept>
+  <concept>
+    <code value="MT"/>
+    <display value="Multiple Trait"/>
+  </concept>
+  <concept>
+    <code value="D"/>
+    <display value="Not Done"/>
+  </concept>
+  <concept>
+    <code value="U"/>
+    <display value="Unknown"/>
+  </concept>
+  <concept>
+    <code value="CD"/>
+    <display value="Can be done"/>
+  </concept>
+  <concept>
+    <code value="NC"/>
+    <display value="Cannot be done"/>
+  </concept>
+</CodeSystem>

@@ -23,10 +23,8 @@ The `NMDPHLAGenotype` profile in this IG maintains semantic compatibility with t
 
 | | | |
 | :--- | :--- | :--- |
-| LOINC`84413-4`(Genotype display name) | `Observation.code`for HLA genotype observations | HL7 Genomics Reporting IG Genotype profile |
-| LOINC`48018-6`(Gene studied) | `Observation.component`for gene/locus identification | HL7 Genomics Reporting IG |
-| GL String Code (`http://glstring.org`) | `Observation.value`encoding of HLA genotype strings | NMDP HLA Reporting IG, HL7 Genomics Reporting IG |
-| HGNC gene identifiers (e.g.,`HGNC:4931`for HLA-A) | Locus identification in gene studied component | HL7 Genomics Reporting IG, NMDP HLA Reporting IG |
+| Locus-specific LOINC codes (e.g.,`57290-9`for HLA-A) | `Observation.code`for HLA genotype observations | LOINC |
+| GL String (`http://glstring.org`) | `Observation.value`encoding of HLA genotype strings. The API sends the GL String without a`hla#<version>#`prefix. | NMDP HLA Reporting IG, HL7 Genomics Reporting IG |
 
 Data produced by this IG is interoperable with systems that consume HL7 Genomics Reporting IG or NMDP HLA Reporting IG data, without requiring a formal package dependency.
 
@@ -45,14 +43,9 @@ The Donor Patient IG's `NMDPHLAGenotype` profile is intentionally simpler — it
 
 This IG declares a formal dependency on [US Core 6.1.0](http://hl7.org/fhir/us/core/) (`hl7.fhir.us.core#6.1.0`).
 
-The `NMDPDonorPatient` profile extends `USCorePatientProfile`, inheriting its requirements for:
+The Patient profiles (`NMDPDonorPatient`, `NMDPCBUPatient` and `NMDPRecipientPatient`) extend base `Patient`, not `USCorePatientProfile`. US Core requires `Patient.name`, and the Donor API never returns one. The profiles do reuse the US Core Race and Ethnicity extensions, which the API emits in the US Core shape.
 
-* Patient identifiers (MRN, SSN patterns)
-* Name, gender, birthDate
-* Race and ethnicity extensions
-* US-realm address constraints
-
-See [ADR-0005](https://github.com/ericbfriday/nmdp-donor-patient-ig/blob/main/docs/adr/0005-extend-uscore-patient.md) for the decision rationale.
+See [ADR-0007](https://github.com/ericbfriday/nmdp-donor-patient-ig/blob/main/docs/adr/ADR-0007-api-is-source-of-truth-patient-parent.md) for the decision rationale. It supersedes ADR-0005.
 
 ## NMDP GRID
 

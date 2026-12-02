@@ -41,8 +41,8 @@
 	  <script src="assets/js/prism.js"></script>
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"10.28"}
-    h3,h4,h5,h6{--heading-prefix:"10.28"}</style>
+    <style type="text/css">h2{--heading-prefix:"10.24"}
+    h3,h4,h5,h6{--heading-prefix:"10.24"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -201,7 +201,7 @@
         
           Draft
           
-            as of 2026-11-24
+            as of 2026-12-02
           
         
       </td>
@@ -217,11 +217,9 @@
   </table>
 
 <p>
-<p>Status codes for NMDP registered donors. These codes represent the
-enterprise Registry Status maintained by NMDP, indicating a donor's availability
-for patient search, matching, and product request activities. Source: ODS
-DonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is
-conveyed as a valueString on the donor-status extension.</p>
+<p>Registry status values emitted by the Donor API for donors and CBUs. The API maps the
+ESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the
+value is conveyed as a valueString on the donor-status (or cbu-status) extension.</p>
 
 </p>
 
@@ -240,20 +238,18 @@ conveyed as a valueString on the donor-status extension.</p>
 </ul>
 
 
-  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="nmdp-donor-status"> </a><a name="hcnmdp-donor-status"> </a><p>This case-insensitive code system <code>http://fhir.nmdp.org/CodeSystem/donor-status</code> defines the following codes:</p>
-<table class="codes" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr>
-<tr><td style="white-space:nowrap">Available<a name="nmdp-donor-status-Available"> </a></td>
-<td>Available</td>
-<td>Donor is available for search, further typing, and collection/transplant (ODS code: AV).</td></tr>
-<tr><td style="white-space:nowrap">Temporarily-Unavailable<a name="nmdp-donor-status-Temporarily-Unavailable"> </a></td>
-<td>Temporarily Unavailable</td>
-<td>Donor is temporarily unavailable, typically post-collection with a future available date (ODS code: TU).</td></tr>
-<tr><td style="white-space:nowrap">Active<a name="nmdp-donor-status-Active"> </a></td>
-<td>Active</td>
-<td>Donor is currently active on a search — reserved for a specific patient case (ODS code: AC).</td></tr>
-<tr><td style="white-space:nowrap">Permanently-Unavailable<a name="nmdp-donor-status-Permanently-Unavailable"> </a></td>
-<td>Permanently Unavailable</td>
-<td>Donor has been permanently removed from the registry. Reasons include: not interested, permanently medically deferred, unable to contact, donor too old, or deceased (ODS code: DE).</td></tr></table></div>
+  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="nmdp-donor-status"> </a><a name="hcnmdp-donor-status"> </a><p>This case-sensitive code system <code>http://fhir.nmdp.org/CodeSystem/donor-status</code> defines the following codes:</p>
+<table class="codes" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Definition</b></td></tr>
+<tr><td style="white-space:nowrap">available<a name="nmdp-donor-status-available"> </a></td>
+<td>Donor or CBU is available for search and further workup (ESB code: AV).</td></tr>
+<tr><td style="white-space:nowrap">active<a name="nmdp-donor-status-active"> </a></td>
+<td>Donor or CBU is active on a search for a specific patient (ESB code: AC).</td></tr>
+<tr><td style="white-space:nowrap">temporarily unavailable<a name="nmdp-donor-status-temporarilyunavailable"> </a></td>
+<td>Donor is temporarily unavailable (ESB code: TU).</td></tr>
+<tr><td style="white-space:nowrap">deleted<a name="nmdp-donor-status-deleted"> </a></td>
+<td>Donor or CBU has been removed from the registry (ESB code: DE).</td></tr>
+<tr><td style="white-space:nowrap">not available<a name="nmdp-donor-status-notavailable"> </a></td>
+<td>Donor or CBU is not available (ESB code: NA).</td></tr></table></div>
 
   
 
@@ -280,7 +276,7 @@ conveyed as a valueString on the donor-status extension.</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

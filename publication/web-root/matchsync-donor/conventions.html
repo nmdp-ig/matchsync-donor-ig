@@ -184,7 +184,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h2 id="namespace-conventions">Namespace Conventions</h2>
 
-<p>NMDP FHIR artifacts follow a consistent URI structure across three namespace prefixes:</p>
+<p>The Donor API is the source of truth for every system URI in this IG. NMDP FHIR artifacts use these prefixes:</p>
 
 <table>
   <thead>
@@ -197,13 +197,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>Identifier systems</td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/donor</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/grid</code></td>
     </tr>
     <tr>
       <td>Code systems</td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/donor-center</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://fhir.nmdp.org/CodeSystem/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://fhir.nmdp.org/CodeSystem/order-type</code></td>
     </tr>
     <tr>
       <td>Extensions</td>
@@ -218,6 +218,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/&lt;id&gt;
 </code></pre></div></div>
 
+<p>The extension StructureDefinitions are an exception. Each sets its <code class="language-plaintext highlighter-rouge">url</code> explicitly to the <code class="language-plaintext highlighter-rouge">http://fhir.nmdp.org/StructureDefinition/</code> form because that is the URL the API emits.</p>
 <h2 id="naming-patterns">Naming Patterns</h2>
 
 <table>
@@ -299,39 +300,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-donor</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/donor</code></td>
-      <td>NMDP Donor ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-cbu</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/cbu</code></td>
-      <td>Cord Blood Unit ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-recipient</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/recipient</code></td>
+      <td><code class="language-plaintext highlighter-rouge">$nmdp-id-rid</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/rid</code></td>
       <td>Recipient ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-local-id</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/local-id</code></td>
-      <td>Local ID (center-specific)</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-order</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/order</code></td>
-      <td>Order ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-hmlid</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/hmlid</code></td>
-      <td>HML message ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-specimen</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/identifier/specimen</code></td>
-      <td>Specimen ID</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">$nmdp-id-grid</code></td>
@@ -341,27 +312,27 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><code class="language-plaintext highlighter-rouge">$nmdp-id-source-id</code></td>
       <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/source-id</code></td>
-      <td>Donor ID (source ID for a donor)</td>
+      <td>Donor source ID</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">$nmdp-id-local-id</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/local-id</code></td>
+      <td>Recipient local ID</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">$nmdp-id-cbu-source-id</code></td>
       <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/cbu-source-id</code></td>
-      <td>CBU ID (source ID for a cord blood unit)</td>
+      <td>CBU source ID</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-id-cbu-registry-id</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/cbu-registry-id</code></td>
-      <td>CBU Registry ID</td>
+      <td><code class="language-plaintext highlighter-rouge">$nmdp-id-matchsource-order</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/matchsource-order</code></td>
+      <td>MatchSource order number</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-id-cbb-id</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/cbb-id</code></td>
-      <td>Cord Blood Bank ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$cibmtr-crid</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.cibmtr.org/identifier/CRID</code></td>
-      <td>CIBMTR CRID</td>
+      <td><code class="language-plaintext highlighter-rouge">$nmdp-id-recipient-guid</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://nmdp.org/identifier/recipient-guid</code></td>
+      <td>Recipient GUID, used in logical references</td>
     </tr>
   </tbody>
 </table>
@@ -378,39 +349,14 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-center-type</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/center-type</code></td>
-      <td>Center type codes</td>
+      <td><code class="language-plaintext highlighter-rouge">$fhir-nmdp-order-type</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://fhir.nmdp.org/CodeSystem/order-type</code></td>
+      <td>Order type (ESB serviceCode)</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-donor-center</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/donor-center</code></td>
-      <td>Donor center codes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-tc</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/transplant-center</code></td>
-      <td>Transplant center codes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-cc</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/collection-center</code></td>
-      <td>Collection center codes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$nmdp-ac</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.nmdp.org/codesystem/apheresis-center</code></td>
-      <td>Apheresis center codes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$cibmtr-tc</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.cibmtr.org/codesystem/transplant-center</code></td>
-      <td>CIBMTR transplant center codes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">$cibmtr-subject-type</code></td>
-      <td><code class="language-plaintext highlighter-rouge">http://terminology.cibmtr.org/codesystem/subject-type</code></td>
-      <td>CIBMTR subject type codes</td>
+      <td><code class="language-plaintext highlighter-rouge">$fhir-nmdp-hemoglobinopathy</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code></td>
+      <td>CBU hemoglobinopathy screening</td>
     </tr>
   </tbody>
 </table>
@@ -437,6 +383,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>SNOMED CT</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">$glstring</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://glstring.org</code></td>
+      <td>GL String</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">$ucum</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://unitsofmeasure.org</code></td>
+      <td>UCUM</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">$us-core-race</code></td>
       <td><code class="language-plaintext highlighter-rouge">http://hl7.org/fhir/us/core/StructureDefinition/us-core-race</code></td>
       <td>US Core Race extension</td>
@@ -446,11 +402,20 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td><code class="language-plaintext highlighter-rouge">http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity</code></td>
       <td>US Core Ethnicity extension</td>
     </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">$cdc-race-ethnicity</code></td>
+      <td><code class="language-plaintext highlighter-rouge">urn:oid:2.16.840.1.113883.6.238</code></td>
+      <td>OMB race and ethnicity categories</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">$data-absent-reason</code></td>
+      <td><code class="language-plaintext highlighter-rouge">http://terminology.hl7.org/CodeSystem/data-absent-reason</code></td>
+      <td>Data absent reason</td>
+    </tr>
   </tbody>
 </table>
 
 <p>When adding new canonical URIs, define an alias in <code class="language-plaintext highlighter-rouge">aliases.fsh</code> first, then reference it by alias name in all other FSH files.</p>
-
 
 
 
@@ -470,7 +435,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

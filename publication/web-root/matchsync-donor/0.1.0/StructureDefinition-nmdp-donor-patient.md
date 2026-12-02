@@ -9,14 +9,14 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPDonorPatient |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPDonorPatient |
 
  
-A profile representing a hematopoietic cell donor registered in the NMDP registry. Donors are identified by having an NMDP GRID identifier. The Patient.id should be the GRID value. 
+A hematopoietic cell donor registered in the NMDP registry, as returned by the Donor API. 
+On the `grid` path the Patient.id is the GRID and the GRID is returned as an identifier. On the `rid` path, associated donors are identified only by their enterprise GUID in Patient.id and carry no identifier. The API does not return a name, address or contact details, so this profile does not require them (see ADR-0007). 
 
 **Usages:**
 
-* Refer to this Profile: [NMDP Donor Specimen](StructureDefinition-nmdp-donor-specimen.md)
 * Examples for this Profile: [Patient/ExampleDeceasedDonor](Patient-ExampleDeceasedDonor.md), [Patient/ExampleDeferredDonor](Patient-ExampleDeferredDonor.md), [Patient/ExampleDonorNoGrid](Patient-ExampleDonorNoGrid.md) and [Patient/ExampleNMDPDonor](Patient-ExampleNMDPDonor.md)
 * CapabilityStatements using this Profile: [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md)
 
@@ -43,7 +43,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-patient.c
   "name" : "NMDPDonorPatient",
   "title" : "NMDP Donor Patient",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -56,7 +56,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-patient.c
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "A profile representing a hematopoietic cell donor registered in the NMDP registry. Donors are identified by having an NMDP GRID identifier. The Patient.id should be the GRID value.",
+  "description" : "A hematopoietic cell donor registered in the NMDP registry, as returned by the Donor API.\n\nOn the `grid` path the Patient.id is the GRID and the GRID is returned as an identifier. On the `rid`\npath, associated donors are identified only by their enterprise GUID in Patient.id and carry no\nidentifier. The API does not return a name, address or contact details, so this profile does not\nrequire them (see ADR-0007).",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -93,7 +93,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-patient.c
   "kind" : "resource",
   "abstract" : false,
   "type" : "Patient",
-  "baseDefinition" : "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Patient",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
@@ -101,63 +101,118 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-donor-patient.c
       "path" : "Patient"
     },
     {
-      "id" : "Patient.extension:tribalAffiliation",
+      "id" : "Patient.extension",
       "path" : "Patient.extension",
-      "sliceName" : "tribalAffiliation",
-      "max" : "0"
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "url"
+        }],
+        "ordered" : false,
+        "rules" : "open"
+      }
     },
     {
-      "id" : "Patient.extension:birthsex",
+      "id" : "Patient.extension:race",
       "path" : "Patient.extension",
-      "sliceName" : "birthsex",
-      "max" : "0"
+      "sliceName" : "race",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"]
+      }],
+      "mustSupport" : true
     },
     {
-      "id" : "Patient.extension:sex",
+      "id" : "Patient.extension:ethnicity",
       "path" : "Patient.extension",
-      "sliceName" : "sex",
-      "max" : "0"
-    },
-    {
-      "id" : "Patient.extension:genderIdentity",
-      "path" : "Patient.extension",
-      "sliceName" : "genderIdentity",
-      "max" : "0"
+      "sliceName" : "ethnicity",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"]
+      }],
+      "mustSupport" : true
     },
     {
       "id" : "Patient.extension:donorStatus",
       "path" : "Patient.extension",
       "sliceName" : "donorStatus",
       "short" : "Donor registry status",
-      "definition" : "The current registration status of the donor (e.g., Available, Temporarily Unavailable, Active, Permanently Unavailable).",
+      "definition" : "The donor's registry status as a lowercase string (available, active, temporarily unavailable, deleted, not available). Omitted when the status is unmapped.",
       "min" : 0,
       "max" : "1",
       "type" : [{
         "code" : "Extension",
-        "profile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status"]
-      }]
+        "profile" : ["http://fhir.nmdp.org/StructureDefinition/donor-status"]
+      }],
+      "mustSupport" : true
     },
     {
       "id" : "Patient.identifier",
       "path" : "Patient.identifier",
-      "short" : "Donor identifier",
-      "definition" : "An identifier for the donor. May be any of the supported NMDP identifiers (e.g. GRID, Donor source ID). The identifier system distinguishes which identifier type is present.",
-      "max" : "1"
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "system"
+        }],
+        "description" : "Slice on identifier system",
+        "rules" : "open"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Patient.identifier:grid",
+      "path" : "Patient.identifier",
+      "sliceName" : "grid",
+      "short" : "Donor GRID",
+      "definition" : "The NMDP GRID. System: http://nmdp.org/identifier/grid. Present on the grid path.",
+      "min" : 0,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Patient.identifier:grid.system",
+      "path" : "Patient.identifier.system",
+      "min" : 1,
+      "patternUri" : "http://nmdp.org/identifier/grid"
+    },
+    {
+      "id" : "Patient.identifier:grid.value",
+      "path" : "Patient.identifier.value",
+      "min" : 1
+    },
+    {
+      "id" : "Patient.identifier:sourceId",
+      "path" : "Patient.identifier",
+      "sliceName" : "sourceId",
+      "short" : "Donor source ID",
+      "definition" : "The donor's source ID. Returned only when the ESB identifier has qualifier 1 and a business-partner GUID other than the sentinel value. System: http://nmdp.org/identifier/source-id",
+      "min" : 0,
+      "max" : "*",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Patient.identifier:sourceId.system",
+      "path" : "Patient.identifier.system",
+      "min" : 1,
+      "patternUri" : "http://nmdp.org/identifier/source-id"
+    },
+    {
+      "id" : "Patient.identifier:sourceId.value",
+      "path" : "Patient.identifier.value",
+      "min" : 1
+    },
+    {
+      "id" : "Patient.gender",
+      "path" : "Patient.gender",
+      "mustSupport" : true
     },
     {
       "id" : "Patient.birthDate",
       "path" : "Patient.birthDate",
-      "min" : 1
-    },
-    {
-      "id" : "Patient.managingOrganization",
-      "path" : "Patient.managingOrganization",
-      "short" : "Donor center (ION/DC ID)",
-      "definition" : "The NMDP donor center (identified by ION/DC ID) responsible for this donor.",
-      "type" : [{
-        "code" : "Reference",
-        "targetProfile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-organization"]
-      }],
       "mustSupport" : true
     }]
   }

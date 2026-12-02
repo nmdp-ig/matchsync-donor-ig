@@ -9,10 +9,10 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/CodeSystem/cmv-status | *Version*:0.1.0 |
-| Active as of 2026-11-24 | *Computable Name*:NMDPCMVStatusCS |
+| Active as of 2026-12-02 | *Computable Name*:NMDPCMVStatusCS |
 
  
-Text-based status codes for CMV IgG antibody presence in donor and CBU testing. 
+Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted. 
 
  This Code system is referenced in the content logical definition of the following value sets: 
 
@@ -31,7 +31,7 @@ Text-based status codes for CMV IgG antibody presence in donor and CBU testing.
   "name" : "NMDPCMVStatusCS",
   "title" : "NMDP CMV Status Code System",
   "status" : "active",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -44,7 +44,7 @@ Text-based status codes for CMV IgG antibody presence in donor and CBU testing.
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "Text-based status codes for CMV IgG antibody presence in donor and CBU testing.",
+  "description" : "Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -54,26 +54,16 @@ Text-based status codes for CMV IgG antibody presence in donor and CBU testing.
   }],
   "caseSensitive" : false,
   "content" : "complete",
-  "count" : 4,
+  "count" : 2,
   "concept" : [{
     "code" : "Positive",
     "display" : "Positive",
-    "definition" : "CMV IgG antibody detected."
+    "definition" : "CMV IgG antibody detected (ESB code: P)."
   },
   {
     "code" : "Negative",
     "display" : "Negative",
-    "definition" : "CMV IgG antibody not detected."
-  },
-  {
-    "code" : "Inconclusive",
-    "display" : "Inconclusive",
-    "definition" : "CMV IgG antibody test result is inconclusive."
-  },
-  {
-    "code" : "Untested",
-    "display" : "Untested",
-    "definition" : "CMV IgG antibody testing has not been performed."
+    "definition" : "CMV IgG antibody not detected (ESB code: N)."
   }]
 }
 

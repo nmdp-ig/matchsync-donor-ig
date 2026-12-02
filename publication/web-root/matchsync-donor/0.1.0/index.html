@@ -176,7 +176,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
         
           Draft
           
-            as of 2026-11-24
+            as of 2026-12-02
           
         
       </td>
@@ -205,19 +205,49 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h1 id="nmdp-donor-patient-implementation-guide">NMDP Donor Patient Implementation Guide</h1>
 
-<p>This Implementation Guide defines the FHIR profiles for representing hematopoietic cell donors in the NMDP (National Marrow Donor Program / Be The Match) registry.</p>
+<p>This Implementation Guide defines the FHIR data contract of the NMDP (National Marrow Donor Program / Be The Match) Donor API. The API returns donor, cord blood unit (CBU) and recipient data, together with the orders a transplant center is authorized to see. The Donor API is the source of truth for this IG: the profiles describe what the API returns.</p>
+
+<h2 id="how-the-api-works">How the API works</h2>
+
+<p>The API is a single <code class="language-plaintext highlighter-rouge">GET</code> endpoint. The caller sends exactly one of these query parameters:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Returns</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">grid</code></td>
+      <td>The donor with that GRID, its Observations, and its authorized orders</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cbuid</code></td>
+      <td>The CBU with that source ID, its Observations, and its authorized orders</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rid</code></td>
+      <td>The recipient, plus each associated donor and CBU that has an authorized order, with their Observations and orders</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">rid</code> takes precedence over <code class="language-plaintext highlighter-rouge">grid</code> and <code class="language-plaintext highlighter-rouge">cbuid</code>. Sending <code class="language-plaintext highlighter-rouge">grid</code> and <code class="language-plaintext highlighter-rouge">cbuid</code> together is rejected with a 400.</p>
+
+<p>The response is a FHIR <code class="language-plaintext highlighter-rouge">Bundle</code> of type <code class="language-plaintext highlighter-rouge">collection</code> whose entries are linked by <code class="language-plaintext highlighter-rouge">urn:uuid</code> <code class="language-plaintext highlighter-rouge">fullUrl</code> values. Donor and CBU data are returned only if the caller's transplant center has at least one authorized order for the subject. Otherwise the API returns a 200 with an empty Bundle, which is identical to the response for an unknown subject. Errors are returned as an <code class="language-plaintext highlighter-rouge">OperationOutcome</code>. See <a href="capability-statement.html">Capability Statement</a> and <a href="security-and-privacy.html">Security and Privacy</a>.</p>
 
 <h2 id="scope">Scope</h2>
 
-<p>The Donor Patient IG covers:</p>
-
 <ul>
-  <li><strong>Donor demographics</strong> — Date of Birth, Gender, Race, Ethnicity, HLA, Blood Type, Abo/Rh/CMV, Weight</li>
-  <li><strong>Cord Blood Unit demographics</strong> — Date of Birth, Gender, Race, Ethnicity, HLA, Blood Type, ABO/Rh/CMV, Hemoglobin</li>
-  <li><strong>Donor identifiers</strong> — Donor ID (source-id), GRID (Global Registration Identifier for Donors), ION ID (Issuing Organization Number)</li>
-  <li><strong>CBU identifiers</strong> — Registry ID, CBU Source ID, CBB (Cord Blood Bank) ID</li>
-  <li><strong>Donor/CBU status</strong> — active, inactive, deferred, unavailable</li>
+  <li><strong>Donor</strong> — date of birth, gender, race, ethnicity, ABO/Rh, CMV, weight, HLA, registry status</li>
+  <li><strong>CBU</strong> — date of birth, gender, race, ethnicity, ABO/Rh, CMV, weight, HLA, hemoglobinopathy screening, registry status</li>
+  <li><strong>Recipient</strong> — enterprise ID, RID, local ID, date of birth, gender</li>
+  <li><strong>Orders</strong> — donor confirmatory typing orders and CBU orders, as <code class="language-plaintext highlighter-rouge">ServiceRequest</code></li>
 </ul>
+
+<p>The API does not return names, addresses, contact details, organizations or specimens.</p>
 
 <h2 id="profiles">Profiles</h2>
 
@@ -233,7 +263,52 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><a href="StructureDefinition-nmdp-donor-patient.html">NMDPDonorPatient</a></td>
       <td>Patient</td>
-      <td>A hematopoietic cell donor registered in the NMDP registry</td>
+      <td>A donor</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-cbu-patient.html">NMDPCBUPatient</a></td>
+      <td>Patient</td>
+      <td>A cord blood unit</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-recipient-patient.html">NMDPRecipientPatient</a></td>
+      <td>Patient</td>
+      <td>The recipient (rid path only)</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-abo-rh-observation.html">NMDPABORhObservation</a></td>
+      <td>Observation</td>
+      <td>ABO and Rh group</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-cmv-observation.html">NMDPCMVObservation</a></td>
+      <td>Observation</td>
+      <td>CMV IgG antibody</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-body-weight-observation.html">NMDPBodyWeightObservation</a></td>
+      <td>Observation</td>
+      <td>Body weight in kg</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-hla-genotype.html">NMDPHLAGenotype</a></td>
+      <td>Observation</td>
+      <td>HLA genotype for one locus</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-hemoglobinopathy-observation.html">NMDPHemoglobinopathyObservation</a></td>
+      <td>Observation</td>
+      <td>CBU hemoglobinopathy screening</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-donor-order.html">NMDPDonorOrder</a></td>
+      <td>ServiceRequest</td>
+      <td>A donor order (confirmatory typing)</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-nmdp-cbu-order.html">NMDPCBUOrder</a></td>
+      <td>ServiceRequest</td>
+      <td>A CBU order</td>
     </tr>
   </tbody>
 </table>
@@ -252,7 +327,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><a href="StructureDefinition-donor-status.html">DonorStatus</a></td>
       <td>Patient</td>
-      <td>The registration status of a donor</td>
+      <td>The registry status of a donor</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-cbu-status.html">CBUStatus</a></td>
+      <td>Patient</td>
+      <td>The registry status of a CBU</td>
     </tr>
   </tbody>
 </table>
@@ -260,9 +340,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h2 id="dependencies">Dependencies</h2>
 
 <p>This IG depends on:</p>
+
 <ul>
   <li><a href="http://hl7.org/fhir/R4/">FHIR R4 (4.0.1)</a></li>
-  <li><a href="http://hl7.org/fhir/us/core/STU6.1/">US Core 6.1.0</a></li>
+  <li><a href="http://hl7.org/fhir/us/core/STU6.1/">US Core 6.1.0</a>, for the Race and Ethnicity extensions only</li>
 </ul>
 
 
@@ -284,7 +365,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 17:50+0000">2026-11-24</span>
+          IG &#169; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nmdp.org">National Marrow Donor Program (NMDP)</a>.  Package nmdp.fhir.donor-patient#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 2, 2026 22:28+0000">2026-12-02</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

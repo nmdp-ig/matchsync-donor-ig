@@ -9,14 +9,16 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-order | *Version*:0.1.0 |
-| Draft as of 2026-11-24 | *Computable Name*:NMDPCBUOrder |
+| Draft as of 2026-12-02 | *Computable Name*:NMDPCBUOrder |
 
  
-A profile representing a Cord Blood Unit (CBU) workup order in the NMDP system. CBU orders can include high resolution typing for individual loci or a full panel. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the CBU Patient. 
+A Cord Blood Unit (CBU) order, returned as a ServiceRequest. The API emits one ServiceRequest per order. ServiceRequest.code is the first non-blank serviceCode on the customer order line items (then the fulfillment order line items), returned as-is, so it is not limited to the codes in the NMDP Order Type code system. 
+ServiceRequest.performer references the CBU Patient. The subject follows the same rules as the donor order: a logical recipient-guid reference on the `cbuid` path, or a literal Patient reference on the `rid` path. 
 
 **Usages:**
 
 * Examples for this Profile: [ServiceRequest/ExampleCBUOrder](ServiceRequest-ExampleCBUOrder.md)
+* CapabilityStatements using this Profile: [NMDP Donor API Capability Statement](CapabilityStatement-NMDPDonorAPICapabilityStatement.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/nmdp.fhir.donor-patient|current/StructureDefinition/StructureDefinition-nmdp-cbu-order.json)
 
@@ -41,7 +43,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
   "name" : "NMDPCBUOrder",
   "title" : "NMDP CBU Order",
   "status" : "draft",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -54,7 +56,7 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "A profile representing a Cord Blood Unit (CBU) workup order in the NMDP system. CBU orders can include high resolution typing for individual loci or a full panel. ServiceRequest.subject references the recipient Patient, and ServiceRequest.performer references the CBU Patient.",
+  "description" : "A Cord Blood Unit (CBU) order, returned as a ServiceRequest. The API emits one ServiceRequest per\norder. ServiceRequest.code is the first non-blank serviceCode on the customer order line items (then the\nfulfillment order line items), returned as-is, so it is not limited to the codes in the NMDP Order Type code system.\n\nServiceRequest.performer references the CBU Patient. The subject follows the same rules as the donor order: a\nlogical recipient-guid reference on the `cbuid` path, or a literal Patient reference on the `rid` path.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -103,12 +105,11 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
       "path" : "ServiceRequest.identifier",
       "slicing" : {
         "discriminator" : [{
-          "type" : "pattern",
+          "type" : "value",
           "path" : "system"
         }],
         "rules" : "open"
       },
-      "min" : 1,
       "mustSupport" : true
     },
     {
@@ -116,8 +117,8 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
       "path" : "ServiceRequest.identifier",
       "sliceName" : "matchsourceOrder",
       "short" : "MatchSource order number",
-      "definition" : "The order number assigned by the NMDP MatchSource system. System: http://nmdp.org/identifier/matchsource-order",
-      "min" : 1,
+      "definition" : "The order number from the customer order header (or the fulfillment header when absent). Omitted if neither is present. System: http://nmdp.org/identifier/matchsource-order",
+      "min" : 0,
       "max" : "1",
       "mustSupport" : true
     },
@@ -135,20 +136,18 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
     {
       "id" : "ServiceRequest.status",
       "path" : "ServiceRequest.status",
-      "mustSupport" : true
+      "patternCode" : "active"
     },
     {
       "id" : "ServiceRequest.intent",
       "path" : "ServiceRequest.intent",
-      "patternCode" : "order",
-      "mustSupport" : true
+      "patternCode" : "order"
     },
     {
       "id" : "ServiceRequest.code",
       "path" : "ServiceRequest.code",
-      "short" : "Type of CBU order (A-HR, B-HR, C-HR, ABC-DRB1-DQB1-DPB1-HR)",
-      "definition" : "The type of CBU order. Can include individual locus high resolution typing or a full panel. Multiple codes may be present in a single ServiceRequest.",
-      "min" : 1,
+      "short" : "Order type (ESB serviceCode, returned as-is)",
+      "definition" : "The first non-blank serviceCode on the order. The code and display are the same value unless a display is defined in the NMDP Order Type code system. Omitted if no serviceCode is present.",
       "mustSupport" : true,
       "binding" : {
         "strength" : "extensible",
@@ -158,8 +157,8 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
     {
       "id" : "ServiceRequest.subject",
       "path" : "ServiceRequest.subject",
-      "short" : "The recipient Patient this order is for",
-      "definition" : "The recipient Patient (identified by RID) that this CBU order is associated with.",
+      "short" : "The recipient, or the CBU when the order has no recipientGuid",
+      "definition" : "On the cbuid path, a logical reference to the recipient: type Patient, identifier under http://nmdp.org/identifier/recipient-guid. On the rid path, a literal reference to the recipient Patient in the Bundle. If the order carries no recipientGuid, the CBU Patient.",
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://hl7.org/fhir/StructureDefinition/Patient"]
@@ -182,7 +181,8 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
       "id" : "ServiceRequest.occurrence[x]:occurrenceDateTime",
       "path" : "ServiceRequest.occurrence[x]",
       "sliceName" : "occurrenceDateTime",
-      "short" : "CT sample ship date",
+      "short" : "Earliest fulfillment tracking date",
+      "definition" : "The earliest fulfillment order tracking date of any serviceCode. Date only (YYYY-MM-DD). Omitted if there is no tracking date.",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -193,15 +193,15 @@ Other representations of profile: [CSV](StructureDefinition-nmdp-cbu-order.csv),
     {
       "id" : "ServiceRequest.authoredOn",
       "path" : "ServiceRequest.authoredOn",
-      "short" : "Order submitted date",
-      "min" : 1,
+      "short" : "Order open date",
+      "definition" : "The customer order's open date, falling back to its entry date. Date only (YYYY-MM-DD). Omitted if neither is present.",
       "mustSupport" : true
     },
     {
       "id" : "ServiceRequest.performer",
       "path" : "ServiceRequest.performer",
-      "short" : "The CBU Patient performing this order",
-      "definition" : "The CBU Patient (identified by cbu-source-id) that will undergo the ordered procedure.",
+      "short" : "The CBU Patient",
+      "definition" : "The CBU Patient this order is for. Omitted when the CBU is already the subject.",
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://hl7.org/fhir/StructureDefinition/Patient"]

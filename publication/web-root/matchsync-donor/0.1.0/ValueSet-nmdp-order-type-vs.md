@@ -9,15 +9,14 @@
 | | |
 | :--- | :--- |
 | *Official URL*:http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-order-type-vs | *Version*:0.1.0 |
-| Active as of 2026-11-24 | *Computable Name*:NMDPOrderTypeVS |
+| Active as of 2026-12-02 | *Computable Name*:NMDPOrderTypeVS |
 
  
-All codes from the NMDP Order Type code system. 
+Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values. 
 
  **References** 
 
 * [NMDP CBU Order](StructureDefinition-nmdp-cbu-order.md)
-* [NMDP Donor Order](StructureDefinition-nmdp-donor-order.md)
 
 ### Logical Definition (CLD)
 
@@ -51,7 +50,7 @@ All codes from the NMDP Order Type code system.
   "name" : "NMDPOrderTypeVS",
   "title" : "NMDP Order Type Value Set",
   "status" : "active",
-  "date" : "2026-11-24T17:50:22+00:00",
+  "date" : "2026-12-02T22:28:59+00:00",
   "publisher" : "National Marrow Donor Program (NMDP)",
   "contact" : [{
     "name" : "National Marrow Donor Program (NMDP)",
@@ -64,7 +63,7 @@ All codes from the NMDP Order Type code system.
       "value" : "fhir@nmdp.org"
     }]
   }],
-  "description" : "All codes from the NMDP Order Type code system.",
+  "description" : "Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",

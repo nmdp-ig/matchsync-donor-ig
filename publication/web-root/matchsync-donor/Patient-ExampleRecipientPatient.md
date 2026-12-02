@@ -6,15 +6,15 @@
 
 ## Example Patient: Example Recipient Patient
 
-Profile: [US Core Patient Profile](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html)
+Profile: [NMDP Recipient Patient](StructureDefinition-nmdp-recipient-patient.md)
 
-Maria Garcia Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#RID-9988776)
+Anonymous Patient Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#7216153)
 
 -------
 
 | | |
 | :--- | :--- |
-| Other Id: | `http://nmdp.org/identifier/local-id`/TC-LOCAL-44321 |
+| Other Id: | `http://nmdp.org/identifier/local-id`/3228174 |
 
 
 
@@ -25,19 +25,15 @@ Maria Garcia Female, DoB: 1975-06-20 ( http://nmdp.org/identifier/rid#RID-998877
   "resourceType" : "Patient",
   "id" : "ExampleRecipientPatient",
   "meta" : {
-    "profile" : ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"]
+    "profile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-recipient-patient"]
   },
   "identifier" : [{
     "system" : "http://nmdp.org/identifier/rid",
-    "value" : "RID-9988776"
+    "value" : "7216153"
   },
   {
     "system" : "http://nmdp.org/identifier/local-id",
-    "value" : "TC-LOCAL-44321"
-  }],
-  "name" : [{
-    "family" : "Garcia",
-    "given" : ["Maria"]
+    "value" : "3228174"
   }],
   "gender" : "female",
   "birthDate" : "1975-06-20"

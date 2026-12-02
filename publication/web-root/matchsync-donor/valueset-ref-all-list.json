@@ -12,18 +12,6 @@
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation"
   },
   {
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-center-type-vs",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "NMDPCenterTypeVS",
-    "title" : "NMDP Center Type ValueSet",
-    "description" : "All center types in the NMDP network.",
-    "systems" : ["http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-organization.html" : "NMDP Organization"
-  },
-  {
     "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-cmv-status-vs",
     "version" : "0.1.0",
     "status" : "active",
@@ -38,7 +26,7 @@
     "status" : "draft",
     "name" : "NMDPDonorStatusVS",
     "title" : "NMDP Donor Status ValueSet",
-    "description" : "All registry status codes for NMDP registered donors. Maps to ODS\nenterprise donor status values (AV, TU, AC, DE).",
+    "description" : "All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA).",
     "systems" : ["http://fhir.nmdp.org/CodeSystem/donor-status"]
   },
   {
@@ -47,11 +35,23 @@
     "status" : "active",
     "name" : "NMDPGLStringVS",
     "title" : "GL String Code Value Set",
-    "description" : "Genotype List String Codes from glstring.org. Codes represent HLA genotypes in GL String format (e.g., hla#3.25.0#HLA-A*01:01:01:01+HLA-A*01:02).",
+    "description" : "GL Strings from glstring.org as returned by the Donor API. Codes represent HLA genotypes in GL String format without a version prefix (e.g., HLA-A*02:RNFK or HLA-DRB1*03:UXPE+HLA-DRB1*04:UZPN).",
     "systems" : ["http://glstring.org"],
     "uses" : {
     },
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation"
+  },
+  {
+    "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "NMDPHemoglobinopathyScreeningVS",
+    "title" : "NMDP Hemoglobinopathy Screening Value Set",
+    "description" : "Result values for the CBU hemoglobinopathy screening Observation. The D (Not Done) and U (Unknown) codes are never returned as a value. They are expressed as dataAbsentReason.",
+    "systems" : ["http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"],
+    "uses" : {
+    },
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation"
   },
   {
     "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hla-gene-name-vs",
@@ -80,55 +80,11 @@
     "status" : "active",
     "name" : "NMDPOrderTypeVS",
     "title" : "NMDP Order Type Value Set",
-    "description" : "All codes from the NMDP Order Type code system.",
+    "description" : "Known order type codes from the NMDP Order Type code system. Bindings to this value set are extensible because the API can return other ESB serviceCode values.",
     "systems" : ["http://fhir.nmdp.org/CodeSystem/order-type"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
-    "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
-  },
-  {
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-specimen-type-vs",
-    "version" : "0.1.0",
-    "status" : "active",
-    "name" : "NMDPSpecimenTypeVS",
-    "title" : "NMDP Specimen Type Value Set",
-    "description" : "All specimen type codes for donor testing samples in the NMDP system.",
-    "systems" : ["http://terminology.nmdp.org/codesystem/specimen-type"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/address-type",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "AddressType",
-    "title" : "AddressType",
-    "description" : "The type of an address (physical / postal).",
-    "systems" : ["http://hl7.org/fhir/address-type"],
-    "oids" : ["2.16.840.1.113883.4.642.3.69"],
-    "sources" : ["2.16.840.1.113883.4.642.3.69"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/address-use",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "AddressUse",
-    "title" : "AddressUse",
-    "description" : "The use of an address.",
-    "systems" : ["http://hl7.org/fhir/address-use"],
-    "oids" : ["2.16.840.1.113883.4.642.3.67"],
-    "sources" : ["2.16.840.1.113883.4.642.3.67"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/administrative-gender",
@@ -142,9 +98,10 @@
     "sources" : ["2.16.840.1.113883.4.642.3.1"],
     "uses" : {
     },
-    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/body-site",
@@ -158,59 +115,13 @@
     "sources" : ["2.16.840.1.113883.4.642.3.141"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
+    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
-    "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order",
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/contact-point-system",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "ContactPointSystem",
-    "title" : "ContactPointSystem",
-    "description" : "Telecommunications form for contact point.",
-    "systems" : ["http://hl7.org/fhir/contact-point-system"],
-    "oids" : ["2.16.840.1.113883.4.642.3.71"],
-    "sources" : ["2.16.840.1.113883.4.642.3.71"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/contact-point-use",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "ContactPointUse",
-    "title" : "ContactPointUse",
-    "description" : "Use of contact point.",
-    "systems" : ["http://hl7.org/fhir/contact-point-use"],
-    "oids" : ["2.16.840.1.113883.4.642.3.73"],
-    "sources" : ["2.16.840.1.113883.4.642.3.73"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/contactentity-type",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "ContactEntityType",
-    "title" : "Contact entity type",
-    "description" : "This example value set defines a set of codes that can be used to indicate the purpose for which you would contact a contact party.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/contactentity-type"],
-    "oids" : ["2.16.840.1.113883.4.642.3.416"],
-    "sources" : ["2.16.840.1.113883.4.642.3.416"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-organization.html" : "NMDP Organization"
+    "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/data-absent-reason",
@@ -225,10 +136,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/identifier-type",
@@ -242,12 +153,11 @@
     "sources" : ["2.16.840.1.113883.4.642.3.45"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-organization.html" : "NMDP Organization",
-    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
+    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/identifier-use",
@@ -261,12 +171,11 @@
     "sources" : ["2.16.840.1.113883.4.642.3.57"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-organization.html" : "NMDP Organization",
-    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
+    "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/languages",
@@ -280,19 +189,17 @@
     "sources" : ["2.16.840.1.113883.4.642.3.20"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-organization.html" : "NMDP Organization",
-    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
-    "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order",
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen",
+    "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
+    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
+    "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order",
+    "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient",
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/link-type",
@@ -306,9 +213,10 @@
     "sources" : ["2.16.840.1.113883.4.642.3.423"],
     "uses" : {
     },
-    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/marital-status",
@@ -323,9 +231,10 @@
     "sources" : ["2.16.840.1.113883.4.642.3.29"],
     "uses" : {
     },
-    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/medication-as-needed-reason",
@@ -340,7 +249,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -355,9 +263,7 @@
     "sources" : ["2.16.840.1.113883.4.642.3.65"],
     "uses" : {
     },
-    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-category",
@@ -372,10 +278,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-codes",
@@ -390,10 +296,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-interpretation",
@@ -408,10 +314,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-methods",
@@ -426,10 +332,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-status",
@@ -444,10 +350,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/participant-role",
@@ -462,7 +368,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -477,9 +382,24 @@
     "sources" : ["2.16.840.1.113883.4.642.3.1130"],
     "uses" : {
     },
-    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
     "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
+    "StructureDefinition-matchsync-donor-patient.html" : "MatchSync Donor Patient",
+    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient",
+    "StructureDefinition-nmdp-recipient-patient.html" : "NMDP Recipient Patient"
+  },
+  {
+    "url" : "http://hl7.org/fhir/ValueSet/procedure-code",
+    "version" : "4.0.1",
+    "status" : "draft",
+    "name" : "ProcedureCodes(SNOMEDCT)",
+    "title" : "Procedure Codes (SNOMED CT)",
+    "description" : "Procedure Code: All SNOMED CT procedure codes.",
+    "systems" : ["http://snomed.info/sct"],
+    "oids" : ["2.16.840.1.113883.4.642.3.427"],
+    "sources" : ["2.16.840.1.113883.4.642.3.427"],
+    "uses" : {
+    },
+    "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/procedure-reason",
@@ -494,7 +414,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -509,8 +428,7 @@
     "sources" : ["2.16.840.1.113883.4.642.3.59"],
     "uses" : {
     },
-    "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/referencerange-appliesto",
@@ -526,10 +444,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/referencerange-meaning",
@@ -544,10 +462,10 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-body-weight-observation.html" : "NMDP Body Weight Observation",
-    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation",
     "StructureDefinition-nmdp-hla-genotype.html" : "NMDP HLA Genotype Observation",
+    "StructureDefinition-nmdp-hemoglobinopathy-observation.html" : "NMDP Hemoglobinopathy Screening Observation",
     "StructureDefinition-nmdp-abo-rh-observation.html" : "NMDP ABO/Rh Observation",
-    "StructureDefinition-nmdp-hemoglobin-observation.html" : "NMDP Hemoglobin Observation"
+    "StructureDefinition-nmdp-cmv-observation.html" : "NMDP CMV Observation"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/request-intent",
@@ -562,7 +480,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -578,7 +495,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -594,7 +510,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -610,7 +525,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   },
   {
@@ -626,134 +540,7 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/specimen-collection-method",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "FHIRSpecimenCollectionMethod",
-    "title" : "FHIR Specimen Collection Method",
-    "description" : " This example value set defines a set of codes that can be used to indicate the method by which a specimen was collected.",
-    "systems" : ["http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.468"],
-    "sources" : ["2.16.840.1.113883.4.642.3.468"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/specimen-container-type",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "SpecimenContainerType",
-    "title" : "Specimen Container Type",
-    "description" : "Checks on the patient prior specimen collection. All SNOMED CT concepts descendants of 706041008 |Device for body fluid and tissue collection/transfer/processing (physical object)|",
-    "systems" : ["http://snomed.info/sct"],
-    "oids" : ["2.16.840.1.113883.4.642.3.470"],
-    "sources" : ["2.16.840.1.113883.4.642.3.470"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/specimen-processing-procedure",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "SpecimenProcessingProcedure",
-    "title" : "Specimen processing procedure",
-    "description" : "The technique that is used to perform the process or preserve the specimen.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v2-0373"],
-    "oids" : ["2.16.840.1.113883.4.642.3.469"],
-    "sources" : ["2.16.840.1.113883.4.642.3.469"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://hl7.org/fhir/ValueSet/specimen-status",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "SpecimenStatus",
-    "title" : "SpecimenStatus",
-    "description" : "Codes providing the status/availability of a specimen.",
-    "systems" : ["http://hl7.org/fhir/specimen-status"],
-    "oids" : ["2.16.840.1.113883.4.642.3.471"],
-    "sources" : ["2.16.840.1.113883.4.642.3.471"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://hl7.org/fhir/us/core/ValueSet/simple-language",
-    "version" : "6.1.0",
-    "status" : "active",
-    "name" : "LanguageCodesWithLanguageAndOptionallyARegionModifier",
-    "title" : "Language codes with language and optionally a region modifier",
-    "description" : "This value set includes codes from [BCP-47](http://tools.ietf.org/html/bcp47). This value set matches the ONC 2015 Edition LanguageCommunication data element value set within C-CDA to use a 2 character language code if one exists,   and a 3 character code if a 2 character code does not exist. It points back to [RFC 5646](https://tools.ietf.org/html/rfc5646), however only the language codes are required, all other elements are optional.",
-    "systems" : ["urn:ietf:bcp:47"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
-  },
-  {
-    "url" : "http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state",
-    "version" : "6.1.0",
-    "status" : "active",
-    "name" : "UspsTwoLetterAlphabeticCodes",
-    "title" : "USPS Two Letter Alphabetic Codes",
-    "description" : "This value set defines two letter USPS alphabetic codes.",
-    "systems" : ["https://www.usps.com/"],
-    "oids" : ["2.16.840.1.113883.4.642.3.40"],
-    "sources" : ["2.16.840.1.113883.4.642.3.40"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-cbu-patient.html" : "NMDP Cord Blood Unit (CBU) Patient",
-    "StructureDefinition-nmdp-donor-patient.html" : "NMDP Donor Patient"
-  },
-  {
-    "url" : "http://terminology.hl7.org/ValueSet/v2-0371",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "Hl7VSAdditivePreservative",
-    "title" : "hl7VS-additivePreservative",
-    "description" : "Concepts specifying any additive introduced to the specimen before or at the time of collection.  These additives may be introduced in order to preserve, maintain or enhance the particular nature or component of the specimen.  Used in Version 2 messaging in the SPM segment.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v2-0371"],
-    "oids" : ["2.16.840.1.113883.21.245"],
-    "sources" : ["2.16.840.1.113883.21.245"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://terminology.hl7.org/ValueSet/v2-0493",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "Hl7VSSpecimenCondition",
-    "title" : "hl7VS-specimenCondition",
-    "description" : "Concepts of modes or states of being that describe the nature of a specimen.  Used in Version 2 messaging in the SPM segment.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v2-0493"],
-    "oids" : ["2.16.840.1.113883.21.333"],
-    "sources" : ["2.16.840.1.113883.21.333"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
-  },
-  {
-    "url" : "http://terminology.hl7.org/ValueSet/v2-0916",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "Hl7VSRelevantClincialInformation",
-    "title" : "hl7VS-relevantClincialInformation",
-    "description" : "Value Set of codes that specify additional clinical information about the patient or specimen to report the supporting and/or suspected diagnosis and clinical findings on requests for interpreted diagnostic studies.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v2-0916"],
-    "oids" : ["2.16.840.1.113883.21.440"],
-    "sources" : ["2.16.840.1.113883.21.440"],
-    "uses" : {
-    },
-    "StructureDefinition-nmdp-donor-specimen.html" : "NMDP Donor Specimen"
   },
   {
     "url" : "http://terminology.hl7.org/ValueSet/v3-ServiceDeliveryLocationRoleType",
@@ -768,7 +555,6 @@
     "uses" : {
     },
     "StructureDefinition-nmdp-cbu-order.html" : "NMDP CBU Order",
-    "StructureDefinition-nmdp-idm-order.html" : "NMDP IDM Order",
     "StructureDefinition-nmdp-donor-order.html" : "NMDP Donor Order"
   }]
 }

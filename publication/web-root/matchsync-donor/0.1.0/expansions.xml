@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <Bundle xmlns="http://hl7.org/fhir">
-  <id value="f4b74ac0-b4e7-4dd5-9954-b0a439c14271"/>
+  <id value="3a0e65b5-2f76-447b-baed-1a2d75e05468"/>
   <meta>
-    <lastUpdated value="2026-11-24T17:50:22.637+00:00"/>
+    <lastUpdated value="2026-12-02T22:28:59.804+00:00"/>
   </meta>
   <type value="collection"/>
   <entry>
@@ -206,7 +206,7 @@
         <name value="NMDPABORhTypeVS"/>
         <title value="ABO/Rh Blood Type Value Set"/>
         <status value="active"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -215,8 +215,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:eb470502-88de-418a-b385-4ec6878798af"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
+          <identifier value="urn:uuid:73d0e095-52b1-4d4a-b8ea-e2a9161734fd"/>
+          <timestamp value="2026-12-02T22:30:31+00:00"/>
           <total value="8"/>
           <offset value="0"/>
           <parameter>
@@ -292,217 +292,6 @@
     </resource>
   </entry>
   <entry>
-    <fullUrl value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-center-type-vs"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion performed internally based on 
-              <a href="CodeSystem-nmdp-center-type.html">codesystem NMDP Center Type v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type|0.1.0" title="Click to Copy URL" class="btn-copy"> </button>
-              </span>
-            </p>
-            <p>This value set contains 5 concepts</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Code</b>
-                </td>
-                <td>
-                  <b>Display (en)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type-donor-center"> </a>
-                  <code>http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-center-type.html#nmdp-center-type-donor-center">donor-center</a>
-                </td>
-                <td>Donor Center</td>
-                <td>A center that recruits and manages donors.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;donor-center&quot;, &quot;display&quot;: &quot;Donor Center&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;donor-center&quot;&gt;&lt;display value=&quot;Donor Center&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type-transplant-center"> </a>
-                  <code>http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-center-type.html#nmdp-center-type-transplant-center">transplant-center</a>
-                </td>
-                <td>Transplant Center</td>
-                <td>A center that performs transplants.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;transplant-center&quot;, &quot;display&quot;: &quot;Transplant Center&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;transplant-center&quot;&gt;&lt;display value=&quot;Transplant Center&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type-collection-center"> </a>
-                  <code>http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-center-type.html#nmdp-center-type-collection-center">collection-center</a>
-                </td>
-                <td>Collection Center</td>
-                <td>A center that collects stem cells or marrow.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;collection-center&quot;, &quot;display&quot;: &quot;Collection Center&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;collection-center&quot;&gt;&lt;display value=&quot;Collection Center&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type-apheresis-center"> </a>
-                  <code>http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-center-type.html#nmdp-center-type-apheresis-center">apheresis-center</a>
-                </td>
-                <td>Apheresis Center</td>
-                <td>A center that performs apheresis procedures.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;apheresis-center&quot;, &quot;display&quot;: &quot;Apheresis Center&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;apheresis-center&quot;&gt;&lt;display value=&quot;Apheresis Center&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type-cord-blood-bank"> </a>
-                  <code>http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-center-type.html#nmdp-center-type-cord-blood-bank">cord-blood-bank</a>
-                </td>
-                <td>Cord Blood Bank</td>
-                <td>A facility that stores cord blood units.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;cord-blood-bank&quot;, &quot;display&quot;: &quot;Cord Blood Bank&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;cord-blood-bank&quot;&gt;&lt;display value=&quot;Cord Blood Bank&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-center-type-vs"/>
-        <version value="0.1.0"/>
-        <name value="NMDPCenterTypeVS"/>
-        <title value="NMDP Center Type ValueSet"/>
-        <status value="draft"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="US"/>
-            <display value="United States of America"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <identifier value="urn:uuid:6bbf507a-f4d5-41bd-9626-bcdeb2608a74"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
-          <total value="5"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="en"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"/>
-            <code value="donor-center"/>
-            <display value="Donor Center"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"/>
-            <code value="transplant-center"/>
-            <display value="Transplant Center"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"/>
-            <code value="collection-center"/>
-            <display value="Collection Center"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"/>
-            <code value="apheresis-center"/>
-            <display value="Apheresis Center"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type"/>
-            <code value="cord-blood-bank"/>
-            <display value="Cord Blood Bank"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
     <fullUrl value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-cmv-status-vs"/>
     <resource>
       <ValueSet>
@@ -516,7 +305,7 @@
                 <button data-clipboard-text="http://fhir.nmdp.org/CodeSystem/cmv-status|0.1.0" title="Click to Copy URL" class="btn-copy"> </button>
               </span>
             </p>
-            <p>This value set contains 4 concepts</p>
+            <p>This value set contains 2 concepts</p>
             <table class="codes" data-fhir="generated">
               <tr>
                 <td>
@@ -547,7 +336,7 @@
                   <a href="CodeSystem-nmdp-cmv-status.html#nmdp-cmv-status-Positive">Positive</a>
                 </td>
                 <td>Positive</td>
-                <td>CMV IgG antibody detected.</td>
+                <td>CMV IgG antibody detected (ESB code: P).</td>
                 <td>
                   <span class="copy-text-inline">
                     <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/cmv-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Positive&quot;, &quot;display&quot;: &quot;Positive&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
@@ -568,7 +357,7 @@
                   <a href="CodeSystem-nmdp-cmv-status.html#nmdp-cmv-status-Negative">Negative</a>
                 </td>
                 <td>Negative</td>
-                <td>CMV IgG antibody not detected.</td>
+                <td>CMV IgG antibody not detected (ESB code: N).</td>
                 <td>
                   <span class="copy-text-inline">
                     <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/cmv-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Negative&quot;, &quot;display&quot;: &quot;Negative&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
@@ -580,48 +369,6 @@
                   </span>
                 </td>
               </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/cmv-status-Inconclusive"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/cmv-status</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-cmv-status.html#nmdp-cmv-status-Inconclusive">Inconclusive</a>
-                </td>
-                <td>Inconclusive</td>
-                <td>CMV IgG antibody test result is inconclusive.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/cmv-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Inconclusive&quot;, &quot;display&quot;: &quot;Inconclusive&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/cmv-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;Inconclusive&quot;&gt;&lt;display value=&quot;Inconclusive&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/cmv-status-Untested"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/cmv-status</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-cmv-status.html#nmdp-cmv-status-Untested">Untested</a>
-                </td>
-                <td>Untested</td>
-                <td>CMV IgG antibody testing has not been performed.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/cmv-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Untested&quot;, &quot;display&quot;: &quot;Untested&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/cmv-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;Untested&quot;&gt;&lt;display value=&quot;Untested&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
             </table>
           </div>
         </text>
@@ -630,7 +377,7 @@
         <name value="NMDPCMVStatusVS"/>
         <title value="NMDP CMV Status Value Set"/>
         <status value="active"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -639,9 +386,9 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:2f5c747f-1081-45d8-b18a-3b1e090c157e"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
-          <total value="4"/>
+          <identifier value="urn:uuid:916e2caa-24d4-4758-b4d5-32d4a3f2f7e4"/>
+          <timestamp value="2026-12-02T22:30:31+00:00"/>
+          <total value="2"/>
           <offset value="0"/>
           <parameter>
             <name value="displayLanguage"/>
@@ -673,16 +420,6 @@
             <code value="Negative"/>
             <display value="Negative"/>
           </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/cmv-status"/>
-            <code value="Inconclusive"/>
-            <display value="Inconclusive"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/cmv-status"/>
-            <code value="Untested"/>
-            <display value="Untested"/>
-          </contains>
         </expansion>
       </ValueSet>
     </resource>
@@ -701,7 +438,7 @@
                 <button data-clipboard-text="http://fhir.nmdp.org/CodeSystem/donor-status|0.1.0" title="Click to Copy URL" class="btn-copy"> </button>
               </span>
             </p>
-            <p>This value set contains 4 concepts</p>
+            <p>This value set contains 5 concepts</p>
             <table class="codes" data-fhir="generated">
               <tr>
                 <td>
@@ -725,85 +462,106 @@
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-Available"> </a>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-available"> </a>
                   <code>http://fhir.nmdp.org/CodeSystem/donor-status</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-Available">Available</a>
+                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-available">available</a>
                 </td>
-                <td>Available</td>
-                <td>Donor is available for search, further typing, and collection/transplant (ODS code: AV).</td>
+                <td>available</td>
+                <td>Donor or CBU is available for search and further workup (ESB code: AV).</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Available&quot;, &quot;display&quot;: &quot;Available&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;available&quot;, &quot;display&quot;: &quot;available&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;Available&quot;&gt;&lt;display value=&quot;Available&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;available&quot;&gt;&lt;display value=&quot;available&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-Temporarily-Unavailable"> </a>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-active"> </a>
                   <code>http://fhir.nmdp.org/CodeSystem/donor-status</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-Temporarily-Unavailable">Temporarily-Unavailable</a>
+                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-active">active</a>
                 </td>
-                <td>Temporarily Unavailable</td>
-                <td>Donor is temporarily unavailable, typically post-collection with a future available date (ODS code: TU).</td>
+                <td>active</td>
+                <td>Donor or CBU is active on a search for a specific patient (ESB code: AC).</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Temporarily-Unavailable&quot;, &quot;display&quot;: &quot;Temporarily Unavailable&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;active&quot;, &quot;display&quot;: &quot;active&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;Temporarily-Unavailable&quot;&gt;&lt;display value=&quot;Temporarily Unavailable&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;active&quot;&gt;&lt;display value=&quot;active&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-Active"> </a>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-temporarily|20unavailable"> </a>
                   <code>http://fhir.nmdp.org/CodeSystem/donor-status</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-Active">Active</a>
+                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-temporarilyunavailable">temporarily unavailable</a>
                 </td>
-                <td>Active</td>
-                <td>Donor is currently active on a search — reserved for a specific patient case (ODS code: AC).</td>
+                <td>temporarily unavailable</td>
+                <td>Donor is temporarily unavailable (ESB code: TU).</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Active&quot;, &quot;display&quot;: &quot;Active&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;temporarily unavailable&quot;, &quot;display&quot;: &quot;temporarily unavailable&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;Active&quot;&gt;&lt;display value=&quot;Active&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;temporarily unavailable&quot;&gt;&lt;display value=&quot;temporarily unavailable&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-Permanently-Unavailable"> </a>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-deleted"> </a>
                   <code>http://fhir.nmdp.org/CodeSystem/donor-status</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-Permanently-Unavailable">Permanently-Unavailable</a>
+                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-deleted">deleted</a>
                 </td>
-                <td>Permanently Unavailable</td>
-                <td>Donor has been permanently removed from the registry. Reasons include: not interested, permanently medically deferred, unable to contact, donor too old, or deceased (ODS code: DE).</td>
+                <td>deleted</td>
+                <td>Donor or CBU has been removed from the registry (ESB code: DE).</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;Permanently-Unavailable&quot;, &quot;display&quot;: &quot;Permanently Unavailable&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;deleted&quot;, &quot;display&quot;: &quot;deleted&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;Permanently-Unavailable&quot;&gt;&lt;display value=&quot;Permanently Unavailable&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;deleted&quot;&gt;&lt;display value=&quot;deleted&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/donor-status-not|20available"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/donor-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-donor-status.html#nmdp-donor-status-notavailable">not available</a>
+                </td>
+                <td>not available</td>
+                <td>Donor or CBU is not available (ESB code: NA).</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;not available&quot;, &quot;display&quot;: &quot;not available&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/donor-status&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;not available&quot;&gt;&lt;display value=&quot;not available&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
               </tr>
@@ -815,7 +573,7 @@
         <name value="NMDPDonorStatusVS"/>
         <title value="NMDP Donor Status ValueSet"/>
         <status value="draft"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -824,9 +582,9 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:b0616d06-ce5f-482a-a71f-d6ab7d37006b"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
-          <total value="4"/>
+          <identifier value="urn:uuid:2779fe12-b6b3-4e11-a378-9bb7b7a51c88"/>
+          <timestamp value="2026-12-02T22:30:31+00:00"/>
+          <total value="5"/>
           <offset value="0"/>
           <parameter>
             <name value="displayLanguage"/>
@@ -850,23 +608,406 @@
           </parameter>
           <contains>
             <system value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
-            <code value="Available"/>
-            <display value="Available"/>
+            <code value="available"/>
+            <display value="available"/>
           </contains>
           <contains>
             <system value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
-            <code value="Temporarily-Unavailable"/>
-            <display value="Temporarily Unavailable"/>
+            <code value="active"/>
+            <display value="active"/>
           </contains>
           <contains>
             <system value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
-            <code value="Active"/>
-            <display value="Active"/>
+            <code value="temporarily unavailable"/>
+            <display value="temporarily unavailable"/>
           </contains>
           <contains>
             <system value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
-            <code value="Permanently-Unavailable"/>
-            <display value="Permanently Unavailable"/>
+            <code value="deleted"/>
+            <display value="deleted"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/donor-status"/>
+            <code value="not available"/>
+            <display value="not available"/>
+          </contains>
+        </expansion>
+      </ValueSet>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs"/>
+    <resource>
+      <ValueSet>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
+            <p class="res-header-id"/>
+            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion performed internally based on 
+              <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html">codesystem NMDP Hemoglobinopathy Screening Code System v0.1.0 (CodeSystem)</a>
+              <span class="copy-text-inline">
+                <button data-clipboard-text="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code|0.1.0" title="Click to Copy URL" class="btn-copy"> </button>
+              </span>
+            </p>
+            <p>This value set contains 12 concepts</p>
+            <table class="codes" data-fhir="generated">
+              <tr>
+                <td>
+                  <b>System</b>
+                </td>
+                <td style="white-space:nowrap">
+                  <b>Code</b>
+                </td>
+                <td>
+                  <b>Display (en)</b>
+                </td>
+                <td>
+                  <b>JSON</b>
+                </td>
+                <td>
+                  <b>XML</b>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-NM"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-NM">NM</a>
+                </td>
+                <td>Normal (Hb F and A present)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;NM&quot;, &quot;display&quot;: &quot;Normal (Hb F and A present)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;NM&quot;&gt;&lt;display value=&quot;Normal (Hb F and A present)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-HT"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-HT">HT</a>
+                </td>
+                <td>Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;HT&quot;, &quot;display&quot;: &quot;Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;HT&quot;&gt;&lt;display value=&quot;Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-H"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-H">H</a>
+                </td>
+                <td>Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;H&quot;, &quot;display&quot;: &quot;Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;H&quot;&gt;&lt;display value=&quot;Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-ASC"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-ASC">ASC</a>
+                </td>
+                <td>Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;ASC&quot;, &quot;display&quot;: &quot;Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;ASC&quot;&gt;&lt;display value=&quot;Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-ATT"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-ATT">ATT</a>
+                </td>
+                <td>Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;ATT&quot;, &quot;display&quot;: &quot;Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;ATT&quot;&gt;&lt;display value=&quot;Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-BTT"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-BTT">BTT</a>
+                </td>
+                <td>Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;BTT&quot;, &quot;display&quot;: &quot;Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;BTT&quot;&gt;&lt;display value=&quot;Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-SBT"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-SBT">SBT</a>
+                </td>
+                <td>Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;SBT&quot;, &quot;display&quot;: &quot;Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;SBT&quot;&gt;&lt;display value=&quot;Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-HD"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-HD">HD</a>
+                </td>
+                <td>Hemoglobin Disease (Hb F present with S, SC, SE)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;HD&quot;, &quot;display&quot;: &quot;Hemoglobin Disease (Hb F present with S, SC, SE)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;HD&quot;&gt;&lt;display value=&quot;Hemoglobin Disease (Hb F present with S, SC, SE)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-ASD"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-ASD">ASD</a>
+                </td>
+                <td>Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;ASD&quot;, &quot;display&quot;: &quot;Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;ASD&quot;&gt;&lt;display value=&quot;Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-MT"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-MT">MT</a>
+                </td>
+                <td>Multiple Trait</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;MT&quot;, &quot;display&quot;: &quot;Multiple Trait&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;MT&quot;&gt;&lt;display value=&quot;Multiple Trait&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-CD"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-CD">CD</a>
+                </td>
+                <td>Can be done</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;CD&quot;, &quot;display&quot;: &quot;Can be done&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;CD&quot;&gt;&lt;display value=&quot;Can be done&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code-NC"> </a>
+                  <code>http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-nmdp-hemoglobinopathy-screening.html#nmdp-hemoglobinopathy-screening-NC">NC</a>
+                </td>
+                <td>Cannot be done</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;NC&quot;, &quot;display&quot;: &quot;Cannot be done&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;NC&quot;&gt;&lt;display value=&quot;Cannot be done&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                  </span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </text>
+        <url value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-hemoglobinopathy-screening-vs"/>
+        <version value="0.1.0"/>
+        <name value="NMDPHemoglobinopathyScreeningVS"/>
+        <title value="NMDP Hemoglobinopathy Screening Value Set"/>
+        <status value="active"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
+        <jurisdiction>
+          <coding>
+            <system value="urn:iso:std:iso:3166"/>
+            <code value="US"/>
+            <display value="United States of America"/>
+          </coding>
+        </jurisdiction>
+        <expansion>
+          <identifier value="urn:uuid:c668e282-8fac-401f-a492-4c58eb79c057"/>
+          <timestamp value="2026-12-02T22:30:31+00:00"/>
+          <total value="12"/>
+          <offset value="0"/>
+          <parameter>
+            <name value="displayLanguage"/>
+            <valueCode value="en"/>
+          </parameter>
+          <parameter>
+            <name value="count"/>
+            <valueInteger value="1000"/>
+          </parameter>
+          <parameter>
+            <name value="offset"/>
+            <valueInteger value="0"/>
+          </parameter>
+          <parameter>
+            <name value="excludeNested"/>
+            <valueBoolean value="false"/>
+          </parameter>
+          <parameter>
+            <name value="used-codesystem"/>
+            <valueUri value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code|0.1.0"/>
+          </parameter>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="NM"/>
+            <display value="Normal (Hb F and A present)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="HT"/>
+            <display value="Hemoglobin Trait (Hb F and A present with S, C, or E or other structural variants where A is quantitatively greater)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="H"/>
+            <display value="Homozygous C or E, non-disease (Hb F present with C, E, other structural variants in the absence of A)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="ASC"/>
+            <display value="Alpha Thalassemia, Silent Carrier (One alpha gene deletion, silent carrier)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="ATT"/>
+            <display value="Alpha Thalassemia Trait (Two alpha gene deletions, alpha thalassemia trait)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="BTT"/>
+            <display value="Beta Thalassemia plus structural variants (Hb F and A present with C or E or other structural variants that are quantitatively greater than A)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="SBT"/>
+            <display value="Sickle Beta Thalassemia (Hb F and A present where S is quantitatively greater than A)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="HD"/>
+            <display value="Hemoglobin Disease (Hb F present with S, SC, SE)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="ASD"/>
+            <display value="Alpha Thalassemia, severe disease (Three alpha gene deletions, severe disease)"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="MT"/>
+            <display value="Multiple Trait"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="CD"/>
+            <display value="Can be done"/>
+          </contains>
+          <contains>
+            <system value="http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code"/>
+            <code value="NC"/>
+            <display value="Cannot be done"/>
           </contains>
         </expansion>
       </ValueSet>
@@ -1042,7 +1183,7 @@
         <name value="NMDPHLAGeneNameVS"/>
         <title value="NMDP HLA Gene Name Value Set"/>
         <status value="active"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -1051,8 +1192,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:f645004d-0de4-4d1a-8f0e-79be719ae21e"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
+          <identifier value="urn:uuid:8bf2e8e8-eee2-497b-8163-ee90d1cbb0ed"/>
+          <timestamp value="2026-12-02T22:30:32+00:00"/>
           <total value="6"/>
           <offset value="0"/>
           <parameter>
@@ -1369,7 +1510,7 @@
         <name value="NMDPHLALocusLOINCVS"/>
         <title value="NMDP HLA Locus LOINC Value Set"/>
         <status value="active"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -1378,8 +1519,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:a948e8a4-de1c-49c3-9b10-2982aa38510d"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
+          <identifier value="urn:uuid:504ad28c-4754-477a-a3bb-7b782c003fc9"/>
+          <timestamp value="2026-12-02T22:30:32+00:00"/>
           <total value="11"/>
           <offset value="0"/>
           <parameter>
@@ -1483,7 +1624,7 @@
                 <button data-clipboard-text="http://fhir.nmdp.org/CodeSystem/order-type|0.1.0" title="Click to Copy URL" class="btn-copy"> </button>
               </span>
             </p>
-            <p>This value set contains 9 concepts</p>
+            <p>This value set contains 1 concepts</p>
             <table class="codes" data-fhir="generated">
               <tr>
                 <td>
@@ -1507,190 +1648,22 @@
               </tr>
               <tr>
                 <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-confirmatory-typing"> </a>
+                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-CT"> </a>
                   <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
                 </td>
                 <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-confirmatory-typing">confirmatory-typing</a>
+                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-CT">CT</a>
                 </td>
                 <td>Confirmatory Typing</td>
-                <td>HLA confirmatory typing order to verify initial typing results.</td>
+                <td>Confirmatory typing order (ESB serviceCode CT).</td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;confirmatory-typing&quot;, &quot;display&quot;: &quot;Confirmatory Typing&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;CT&quot;, &quot;display&quot;: &quot;Confirmatory Typing&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
                 <td>
                   <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;confirmatory-typing&quot;&gt;&lt;display value=&quot;Confirmatory Typing&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-idm"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-idm">idm</a>
-                </td>
-                <td>Infectious Disease Markers</td>
-                <td>Infectious disease marker testing order for donor clearance.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;idm&quot;, &quot;display&quot;: &quot;Infectious Disease Markers&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;idm&quot;&gt;&lt;display value=&quot;Infectious Disease Markers&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-collection"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-collection">collection</a>
-                </td>
-                <td>Collection</td>
-                <td>Generic stem cell collection order.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;collection&quot;, &quot;display&quot;: &quot;Collection&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;collection&quot;&gt;&lt;display value=&quot;Collection&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-pbsc"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-pbsc">pbsc</a>
-                </td>
-                <td>Peripheral Blood Stem Cell</td>
-                <td>Peripheral blood stem cell collection via apheresis.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;pbsc&quot;, &quot;display&quot;: &quot;Peripheral Blood Stem Cell&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;pbsc&quot;&gt;&lt;display value=&quot;Peripheral Blood Stem Cell&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-marrow"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-marrow">marrow</a>
-                </td>
-                <td>Bone Marrow</td>
-                <td>Bone marrow harvest collection.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;marrow&quot;, &quot;display&quot;: &quot;Bone Marrow&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;marrow&quot;&gt;&lt;display value=&quot;Bone Marrow&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-A-HR"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-A-HR">A-HR</a>
-                </td>
-                <td>HLA-A High Resolution</td>
-                <td>HLA-A high resolution typing order for CBU.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;A-HR&quot;, &quot;display&quot;: &quot;HLA-A High Resolution&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;A-HR&quot;&gt;&lt;display value=&quot;HLA-A High Resolution&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-B-HR"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-B-HR">B-HR</a>
-                </td>
-                <td>HLA-B High Resolution</td>
-                <td>HLA-B high resolution typing order for CBU.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;B-HR&quot;, &quot;display&quot;: &quot;HLA-B High Resolution&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;B-HR&quot;&gt;&lt;display value=&quot;HLA-B High Resolution&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-C-HR"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-C-HR">C-HR</a>
-                </td>
-                <td>HLA-C High Resolution</td>
-                <td>HLA-C high resolution typing order for CBU.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;C-HR&quot;, &quot;display&quot;: &quot;HLA-C High Resolution&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;C-HR&quot;&gt;&lt;display value=&quot;HLA-C High Resolution&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://fhir.nmdp.org/CodeSystem/order-type-ABC-DRB1-DQB1-DPB1-HR"> </a>
-                  <code>http://fhir.nmdp.org/CodeSystem/order-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-order-type.html#nmdp-order-type-ABC-DRB1-DQB1-DPB1-HR">ABC-DRB1-DQB1-DPB1-HR</a>
-                </td>
-                <td>Full Panel High Resolution</td>
-                <td>Full panel high resolution typing (HLA-A, B, C, DRB1, DQB1, DPB1) order for CBU.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;ABC-DRB1-DQB1-DPB1-HR&quot;, &quot;display&quot;: &quot;Full Panel High Resolution&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;ABC-DRB1-DQB1-DPB1-HR&quot;&gt;&lt;display value=&quot;Full Panel High Resolution&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://fhir.nmdp.org/CodeSystem/order-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;CT&quot;&gt;&lt;display value=&quot;Confirmatory Typing&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
                   </span>
                 </td>
               </tr>
@@ -1702,7 +1675,7 @@
         <name value="NMDPOrderTypeVS"/>
         <title value="NMDP Order Type Value Set"/>
         <status value="active"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
+        <date value="2026-12-02T22:28:59+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -1711,9 +1684,15 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:158b3fb1-0edd-4c84-9994-1761d7225870"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
-          <total value="9"/>
+          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed">
+            <valueBoolean value="true"/>
+          </extension>
+          <extension url="http://hl7.org/fhir/StructureDefinition/valueset-unclosed-reason">
+            <valueString value="This extension is based on a fragment of the code system http://fhir.nmdp.org/CodeSystem/order-type"/>
+          </extension>
+          <identifier value="urn:uuid:1d5f1ee4-a4be-45d4-915c-3445d7a4fa24"/>
+          <timestamp value="2026-12-02T22:30:32+00:00"/>
+          <total value="1"/>
           <offset value="0"/>
           <parameter>
             <name value="displayLanguage"/>
@@ -1735,313 +1714,14 @@
             <name value="used-codesystem"/>
             <valueUri value="http://fhir.nmdp.org/CodeSystem/order-type|0.1.0"/>
           </parameter>
+          <parameter>
+            <name value="used-fragment"/>
+            <valueUri value="http://fhir.nmdp.org/CodeSystem/order-type|0.1.0"/>
+          </parameter>
           <contains>
             <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="confirmatory-typing"/>
+            <code value="CT"/>
             <display value="Confirmatory Typing"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="idm"/>
-            <display value="Infectious Disease Markers"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="collection"/>
-            <display value="Collection"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="pbsc"/>
-            <display value="Peripheral Blood Stem Cell"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="marrow"/>
-            <display value="Bone Marrow"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="A-HR"/>
-            <display value="HLA-A High Resolution"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="B-HR"/>
-            <display value="HLA-B High Resolution"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="C-HR"/>
-            <display value="HLA-C High Resolution"/>
-          </contains>
-          <contains>
-            <system value="http://fhir.nmdp.org/CodeSystem/order-type"/>
-            <code value="ABC-DRB1-DQB1-DPB1-HR"/>
-            <display value="Full Panel High Resolution"/>
-          </contains>
-        </expansion>
-      </ValueSet>
-    </resource>
-  </entry>
-  <entry>
-    <fullUrl value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-specimen-type-vs"/>
-    <resource>
-      <ValueSet>
-        <text>
-          <status value="generated"/>
-          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
-            <p class="res-header-id"/>
-            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion performed internally based on 
-              <a href="CodeSystem-nmdp-specimen-type.html">codesystem NMDP Specimen Type Code System v0.1.0 (CodeSystem)</a>
-              <span class="copy-text-inline">
-                <button data-clipboard-text="http://terminology.nmdp.org/codesystem/specimen-type|0.1.0" title="Click to Copy URL" class="btn-copy"> </button>
-              </span>
-            </p>
-            <p>This value set contains 7 concepts</p>
-            <table class="codes" data-fhir="generated">
-              <tr>
-                <td>
-                  <b>System</b>
-                </td>
-                <td style="white-space:nowrap">
-                  <b>Code</b>
-                </td>
-                <td>
-                  <b>Display (en)</b>
-                </td>
-                <td>
-                  <b>Definition</b>
-                </td>
-                <td>
-                  <b>JSON</b>
-                </td>
-                <td>
-                  <b>XML</b>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-blood-acd"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-blood-acd">blood-acd</a>
-                </td>
-                <td>Blood (ACD)</td>
-                <td>Whole blood collected in an ACD (Acid Citrate Dextrose) anticoagulant tube.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;blood-acd&quot;, &quot;display&quot;: &quot;Blood (ACD)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;blood-acd&quot;&gt;&lt;display value=&quot;Blood (ACD)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-blood-edta"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-blood-edta">blood-edta</a>
-                </td>
-                <td>Blood (EDTA)</td>
-                <td>Whole blood collected in an EDTA anticoagulant tube.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;blood-edta&quot;, &quot;display&quot;: &quot;Blood (EDTA)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;blood-edta&quot;&gt;&lt;display value=&quot;Blood (EDTA)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-blood-no-anticoagulant"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-blood-no-anticoagulant">blood-no-anticoagulant</a>
-                </td>
-                <td>Blood (No Anticoagulant)</td>
-                <td>Whole blood collected without anticoagulant.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;blood-no-anticoagulant&quot;, &quot;display&quot;: &quot;Blood (No Anticoagulant)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;blood-no-anticoagulant&quot;&gt;&lt;display value=&quot;Blood (No Anticoagulant)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-blood-sodium-heparin"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-blood-sodium-heparin">blood-sodium-heparin</a>
-                </td>
-                <td>Blood (Sodium Heparin)</td>
-                <td>Whole blood collected in a sodium heparin anticoagulant tube.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;blood-sodium-heparin&quot;, &quot;display&quot;: &quot;Blood (Sodium Heparin)&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;blood-sodium-heparin&quot;&gt;&lt;display value=&quot;Blood (Sodium Heparin)&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-buccal-swab"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-buccal-swab">buccal-swab</a>
-                </td>
-                <td>Buccal Swab</td>
-                <td>Buccal epithelial cells collected via oral swab.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;buccal-swab&quot;, &quot;display&quot;: &quot;Buccal Swab&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;buccal-swab&quot;&gt;&lt;display value=&quot;Buccal Swab&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-hair-root"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-hair-root">hair-root</a>
-                </td>
-                <td>Hair Root</td>
-                <td>Hair follicle root sample for DNA extraction.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;hair-root&quot;, &quot;display&quot;: &quot;Hair Root&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;hair-root&quot;&gt;&lt;display value=&quot;Hair Root&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <a name="x-http://terminology.nmdp.org/codesystem/specimen-type-saliva"> </a>
-                  <code>http://terminology.nmdp.org/codesystem/specimen-type</code>
-                </td>
-                <td style="white-space:nowrap">  
-                  <a href="CodeSystem-nmdp-specimen-type.html#nmdp-specimen-type-saliva">saliva</a>
-                </td>
-                <td>Saliva</td>
-                <td>Saliva sample for DNA extraction.</td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;code&quot;: &quot;saliva&quot;, &quot;display&quot;: &quot;Saliva&quot;}" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-                <td>
-                  <span class="copy-text-inline">
-                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.nmdp.org/codesystem/specimen-type&quot;&gt;&lt;version value=&quot;0.1.0&quot;&gt;&lt;code value=&quot;saliva&quot;&gt;&lt;display value=&quot;Saliva&quot;&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy"> </button>
-                  </span>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </text>
-        <url value="http://fhir.nmdp.org/ig/donor-patient/ValueSet/nmdp-specimen-type-vs"/>
-        <version value="0.1.0"/>
-        <name value="NMDPSpecimenTypeVS"/>
-        <title value="NMDP Specimen Type Value Set"/>
-        <status value="active"/>
-        <date value="2026-11-24T17:50:22+00:00"/>
-        <jurisdiction>
-          <coding>
-            <system value="urn:iso:std:iso:3166"/>
-            <code value="US"/>
-            <display value="United States of America"/>
-          </coding>
-        </jurisdiction>
-        <expansion>
-          <identifier value="urn:uuid:57c634f2-11be-4f71-9c11-4c7a16255e3b"/>
-          <timestamp value="2026-11-24T17:56:17+00:00"/>
-          <total value="7"/>
-          <offset value="0"/>
-          <parameter>
-            <name value="displayLanguage"/>
-            <valueCode value="en"/>
-          </parameter>
-          <parameter>
-            <name value="count"/>
-            <valueInteger value="1000"/>
-          </parameter>
-          <parameter>
-            <name value="offset"/>
-            <valueInteger value="0"/>
-          </parameter>
-          <parameter>
-            <name value="excludeNested"/>
-            <valueBoolean value="false"/>
-          </parameter>
-          <parameter>
-            <name value="used-codesystem"/>
-            <valueUri value="http://terminology.nmdp.org/codesystem/specimen-type|0.1.0"/>
-          </parameter>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="blood-acd"/>
-            <display value="Blood (ACD)"/>
-          </contains>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="blood-edta"/>
-            <display value="Blood (EDTA)"/>
-          </contains>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="blood-no-anticoagulant"/>
-            <display value="Blood (No Anticoagulant)"/>
-          </contains>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="blood-sodium-heparin"/>
-            <display value="Blood (Sodium Heparin)"/>
-          </contains>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="buccal-swab"/>
-            <display value="Buccal Swab"/>
-          </contains>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="hair-root"/>
-            <display value="Hair Root"/>
-          </contains>
-          <contains>
-            <system value="http://terminology.nmdp.org/codesystem/specimen-type"/>
-            <code value="saliva"/>
-            <display value="Saliva"/>
           </contains>
         </expansion>
       </ValueSet>

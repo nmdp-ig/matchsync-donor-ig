@@ -8,19 +8,16 @@
 
 Profile: [NMDP Cord Blood Unit (CBU) Patient](StructureDefinition-nmdp-cbu-patient.md)
 
-Unit20180415 CordUnit Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#CBU-SRC-20180415-001)
+Anonymous Patient Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-source-id#994344845)
 
 -------
 
 | | |
 | :--- | :--- |
-| Other Ids: | * `http://nmdp.org/identifier/cbu-registry-id`/REG-CBU-887744
-* `http://nmdp.org/identifier/cbb-id`/CBB-5521
- |
 | US Core Ethnicity Extension: | * ombCategory: [CDC Race and Ethnicity: 2186-5](http://terminology.hl7.org/5.0.0/CodeSystem-CDCREC.html#CDCREC-2186-5) (Not Hispanic or Latino)
 * text: Not Hispanic or Latino
  |
-| [CBU Status](StructureDefinition-cbu-status.md) | Available |
+| [CBU Status](StructureDefinition-cbu-status.md) | available |
 | US Core Race Extension: | * ombCategory: [CDC Race and Ethnicity: 2054-5](http://terminology.hl7.org/5.0.0/CodeSystem-CDCREC.html#CDCREC-2054-5) (Black or African American)
 * text: Black or African American
  |
@@ -37,8 +34,8 @@ Unit20180415 CordUnit Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-s
     "profile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-cbu-patient"]
   },
   "extension" : [{
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/cbu-status",
-    "valueString" : "Available"
+    "url" : "http://fhir.nmdp.org/StructureDefinition/cbu-status",
+    "valueString" : "available"
   },
   {
     "extension" : [{
@@ -72,19 +69,7 @@ Unit20180415 CordUnit Female, DoB: 2018-04-15 ( http://nmdp.org/identifier/cbu-s
   }],
   "identifier" : [{
     "system" : "http://nmdp.org/identifier/cbu-source-id",
-    "value" : "CBU-SRC-20180415-001"
-  },
-  {
-    "system" : "http://nmdp.org/identifier/cbu-registry-id",
-    "value" : "REG-CBU-887744"
-  },
-  {
-    "system" : "http://nmdp.org/identifier/cbb-id",
-    "value" : "CBB-5521"
-  }],
-  "name" : [{
-    "family" : "CordUnit",
-    "given" : ["Unit20180415"]
+    "value" : "994344845"
   }],
   "gender" : "female",
   "birthDate" : "2018-04-15"

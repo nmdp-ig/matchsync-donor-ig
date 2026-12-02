@@ -10,9 +10,9 @@ Profile: [NMDP CMV Observation](StructureDefinition-nmdp-cmv-observation.md)
 
 **status**: Final
 
-**code**: CMV IgG Ab [Presence] in Serum
+**code**: Cytomegalovirus IgG Ab [Presence] in Serum or Plasma
 
-**subject**: [Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
+**subject**: [Anonymous Patient Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
 
 **value**: Negative
 
@@ -32,7 +32,7 @@ Profile: [NMDP CMV Observation](StructureDefinition-nmdp-cmv-observation.md)
     "coding" : [{
       "system" : "http://loinc.org",
       "code" : "22244-8",
-      "display" : "CMV IgG Ab [Presence] in Serum"
+      "display" : "Cytomegalovirus IgG Ab [Presence] in Serum or Plasma"
     }]
   },
   "subject" : {

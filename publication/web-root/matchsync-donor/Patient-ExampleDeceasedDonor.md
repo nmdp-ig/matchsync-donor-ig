@@ -1,20 +1,20 @@
-# Example Deceased Donor - NMDP Donor Patient Implementation Guide v0.1.0
+# Example Deleted Donor - NMDP Donor Patient Implementation Guide v0.1.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Example Deceased Donor**
+* **Example Deleted Donor**
 
-## Example Patient: Example Deceased Donor
+## Example Patient: Example Deleted Donor
 
 Profile: [NMDP Donor Patient](StructureDefinition-nmdp-donor-patient.md)
 
-Erik Johansson Male, DoB: 1970-04-10 ( http://nmdp.org/identifier/grid#3553DKM004182337541)
+Anonymous Patient Male, DoB: 1970-04-10 ( http://nmdp.org/identifier/grid#3553DKM004182337541)
 
 -------
 
 | | |
 | :--- | :--- |
-| [Donor Status](StructureDefinition-donor-status.md) | Permanently Unavailable |
+| [Donor Status](StructureDefinition-donor-status.md) | deleted |
 
 
 
@@ -28,16 +28,12 @@ Erik Johansson Male, DoB: 1970-04-10 ( http://nmdp.org/identifier/grid#3553DKM00
     "profile" : ["http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/nmdp-donor-patient"]
   },
   "extension" : [{
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/StructureDefinition/donor-status",
-    "valueString" : "Permanently Unavailable"
+    "url" : "http://fhir.nmdp.org/StructureDefinition/donor-status",
+    "valueString" : "deleted"
   }],
   "identifier" : [{
     "system" : "http://nmdp.org/identifier/grid",
     "value" : "3553DKM004182337541"
-  }],
-  "name" : [{
-    "family" : "Johansson",
-    "given" : ["Erik"]
   }],
   "gender" : "male",
   "birthDate" : "1970-04-10"

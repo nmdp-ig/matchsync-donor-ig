@@ -12,9 +12,9 @@ Profile: [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.m
 
 **code**: HLA-DRB1 [Type] by High resolution
 
-**subject**: [Marcus Reynolds Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
+**subject**: [Anonymous Patient Male, DoB: 1985-03-15 ( http://nmdp.org/identifier/grid#6939DKM001392612726)](Patient-ExampleNMDPDonor.md)
 
-**value**: hla#3.53.0#HLA-DRB1*15:01+HLA-DRB1*03:01
+**value**: HLA-DRB1*15:01+HLA-DRB1*03:01
 
 
 
@@ -41,7 +41,7 @@ Profile: [NMDP HLA Genotype Observation](StructureDefinition-nmdp-hla-genotype.m
   "valueCodeableConcept" : {
     "coding" : [{
       "system" : "http://glstring.org",
-      "code" : "hla#3.53.0#HLA-DRB1*15:01+HLA-DRB1*03:01"
+      "code" : "HLA-DRB1*15:01+HLA-DRB1*03:01"
     }]
   }
 }

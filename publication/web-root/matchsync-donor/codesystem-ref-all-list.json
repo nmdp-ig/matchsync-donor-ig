@@ -5,7 +5,7 @@
     "status" : "active",
     "name" : "NMDPCMVStatusCS",
     "title" : "NMDP CMV Status Code System",
-    "description" : "Text-based status codes for CMV IgG antibody presence in donor and CBU testing.",
+    "description" : "Text-based CMV IgG antibody presence values emitted by the Donor API for donors and CBUs. ESB cmvStatus N maps to Negative and P maps to Positive. Other ESB values are omitted.",
     "uses" : {
     },
     "ValueSet-nmdp-cmv-status-vs.html" : "NMDP CMV Status Value Set"
@@ -16,10 +16,21 @@
     "status" : "draft",
     "name" : "NMDPDonorStatusCS",
     "title" : "NMDP Donor Status",
-    "description" : "Status codes for NMDP registered donors. These codes represent the\nenterprise Registry Status maintained by NMDP, indicating a donor's availability\nfor patient search, matching, and product request activities. Source: ODS\nDonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is\nconveyed as a valueString on the donor-status extension.",
+    "description" : "Registry status values emitted by the Donor API for donors and CBUs. The API maps the\nESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the\nvalue is conveyed as a valueString on the donor-status (or cbu-status) extension.",
     "uses" : {
     },
     "ValueSet-nmdp-donor-status-vs.html" : "NMDP Donor Status ValueSet"
+  },
+  {
+    "url" : "http://fhir.nmdp.org/CodeSystem/hemoglobinopathy-screening-code",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "NMDPHemoglobinopathyScreeningCS",
+    "title" : "NMDP Hemoglobinopathy Screening Code System",
+    "description" : "Hemoglobinopathy screening results for a Cord Blood Unit, taken from the ESB hemoglobinopathyScreeningCode. No standard terminology exists for this categorical result. The same system also holds the Observation.code, hemoglobinopathy-screening.",
+    "uses" : {
+    },
+    "ValueSet-nmdp-hemoglobinopathy-screening-vs.html" : "NMDP Hemoglobinopathy Screening Value Set"
   },
   {
     "url" : "http://fhir.nmdp.org/CodeSystem/order-type",
@@ -27,45 +38,10 @@
     "status" : "active",
     "name" : "NMDPOrderTypeCS",
     "title" : "NMDP Order Type Code System",
-    "description" : "Codes identifying the type of donor or CBU workup order in the NMDP system.",
+    "description" : "Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.\nThe code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other\nserviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because\nthat set is open-ended, this code system is a fragment and lists only the confirmed entries.",
     "uses" : {
     },
     "ValueSet-nmdp-order-type-vs.html" : "NMDP Order Type Value Set"
-  },
-  {
-    "url" : "http://fhir.nmdp.org/ig/donor-patient/CodeSystem/nmdp-center-type",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "NMDPCenterTypeCS",
-    "title" : "NMDP Center Type",
-    "description" : "Types of centers in the NMDP network.",
-    "uses" : {
-    },
-    "ValueSet-nmdp-center-type-vs.html" : "NMDP Center Type ValueSet"
-  },
-  {
-    "url" : "http://hl7.org/fhir/address-type",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "AddressType",
-    "title" : "AddressType",
-    "description" : "The type of an address (physical / postal).",
-    "oids" : ["2.16.840.1.113883.4.642.4.70"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-address-type.html" : "AddressType"
-  },
-  {
-    "url" : "http://hl7.org/fhir/address-use",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "AddressUse",
-    "title" : "AddressUse",
-    "description" : "The use of an address.",
-    "oids" : ["2.16.840.1.113883.4.642.4.68"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-address-use.html" : "AddressUse"
   },
   {
     "url" : "http://hl7.org/fhir/administrative-gender",
@@ -78,30 +54,6 @@
     "uses" : {
     },
     "http://hl7.org/fhir/R4/valueset-administrative-gender.html" : "AdministrativeGender"
-  },
-  {
-    "url" : "http://hl7.org/fhir/contact-point-system",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "ContactPointSystem",
-    "title" : "ContactPointSystem",
-    "description" : "Telecommunications form for contact point.",
-    "oids" : ["2.16.840.1.113883.4.642.4.72"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-contact-point-system.html" : "ContactPointSystem"
-  },
-  {
-    "url" : "http://hl7.org/fhir/contact-point-use",
-    "version" : "4.0.1",
-    "status" : "active",
-    "name" : "ContactPointUse",
-    "title" : "ContactPointUse",
-    "description" : "Use of contact point.",
-    "oids" : ["2.16.840.1.113883.4.642.4.74"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-contact-point-use.html" : "ContactPointUse"
   },
   {
     "url" : "http://hl7.org/fhir/identifier-use",
@@ -200,18 +152,6 @@
     "http://hl7.org/fhir/R4/valueset-request-status.html" : "RequestStatus"
   },
   {
-    "url" : "http://hl7.org/fhir/specimen-status",
-    "version" : "4.0.1",
-    "status" : "draft",
-    "name" : "SpecimenStatus",
-    "title" : "SpecimenStatus",
-    "description" : "Codes providing the status/availability of a specimen.",
-    "oids" : ["2.16.840.1.113883.4.642.4.472"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-specimen-status.html" : "SpecimenStatus"
-  },
-  {
     "url" : "http://loinc.org",
     "version" : "3.0.1",
     "status" : "active",
@@ -221,8 +161,8 @@
     "oids" : ["2.16.840.1.113883.6.1"],
     "uses" : {
     },
-    "ValueSet-nmdp-hla-locus-loinc-vs.html" : "NMDP HLA Locus LOINC Value Set",
     "http://hl7.org/fhir/R4/valueset-observation-codes.html" : "LOINC Codes",
+    "ValueSet-nmdp-hla-locus-loinc-vs.html" : "NMDP HLA Locus LOINC Value Set",
     "ValueSet-nmdp-abo-rh-type-vs.html" : "ABO/Rh Blood Type Value Set"
   },
   {
@@ -236,27 +176,14 @@
     "uses" : {
     },
     "http://hl7.org/fhir/R4/valueset-participant-role.html" : "Participant Roles",
-    "http://hl7.org/fhir/R4/valueset-specimen-collection-method.html" : "FHIR Specimen Collection Method",
-    "http://hl7.org/fhir/R4/valueset-procedure-reason.html" : "Procedure Reason Codes",
-    "http://hl7.org/fhir/R4/valueset-servicerequest-category.html" : "Service Request Category Codes",
-    "http://hl7.org/fhir/R4/valueset-servicerequest-orderdetail.html" : "Service Request Order Details Codes",
     "http://hl7.org/fhir/R4/valueset-referencerange-appliesto.html" : "Observation Reference Range Applies To Codes",
     "http://hl7.org/fhir/R4/valueset-medication-as-needed-reason.html" : "SNOMED CT Medication As Needed Reason Codes",
     "http://hl7.org/fhir/R4/valueset-body-site.html" : "SNOMED CT Body Structures",
     "http://hl7.org/fhir/R4/valueset-observation-methods.html" : "Observation Methods",
-    "http://hl7.org/fhir/R4/valueset-specimen-container-type.html" : "Specimen Container Type"
-  },
-  {
-    "url" : "http://terminology.hl7.org/CodeSystem/contactentity-type",
-    "version" : "2.0.0",
-    "status" : "active",
-    "name" : "ContactEntityType",
-    "title" : "Contact entity type",
-    "description" : "This example value set defines a set of codes that can be used to indicate the purpose for which you would contact a contact party.",
-    "oids" : ["2.16.840.1.113883.4.642.1.1129"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-contactentity-type.html" : "Contact entity type"
+    "http://hl7.org/fhir/R4/valueset-procedure-code.html" : "Procedure Codes (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-procedure-reason.html" : "Procedure Reason Codes",
+    "http://hl7.org/fhir/R4/valueset-servicerequest-category.html" : "Service Request Category Codes",
+    "http://hl7.org/fhir/R4/valueset-servicerequest-orderdetail.html" : "Service Request Order Details Codes"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/data-absent-reason",
@@ -319,54 +246,6 @@
     "http://hl7.org/fhir/R4/valueset-identifier-type.html" : "IdentifierType"
   },
   {
-    "url" : "http://terminology.hl7.org/CodeSystem/v2-0371",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "AdditivePreservative",
-    "title" : "additivePreservative",
-    "description" : "HL7-defined code system of concepts specifying any additive introduced to the specimen before or at the time of collection.  These additives may be introduced in order to preserve, maintain or enhance the particular nature or component of the specimen.  Used in HL7 Version 2.x messaging in the SPM and SAC segments.",
-    "oids" : ["2.16.840.1.113883.18.229"],
-    "uses" : {
-    },
-    "http://terminology.hl7.org/7.5.0/ValueSet-v2-0371.html" : "hl7VS-additivePreservative"
-  },
-  {
-    "url" : "http://terminology.hl7.org/CodeSystem/v2-0373",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "Treatment",
-    "title" : "treatment",
-    "description" : "Code system of concepts that identify the specimen treatment performed during lab processing.  Used in the Interaction Specimen Container Detail (SAC) segment in HL7 Version 2.x messaging.",
-    "oids" : ["2.16.840.1.113883.18.231"],
-    "uses" : {
-    },
-    "http://hl7.org/fhir/R4/valueset-specimen-processing-procedure.html" : "Specimen processing procedure"
-  },
-  {
-    "url" : "http://terminology.hl7.org/CodeSystem/v2-0493",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "SpecimenCondition",
-    "title" : "specimenCondition",
-    "description" : "Code system of concepts specifying a mode or state of being that describes the nature of the specimen.  Used in HL7 Version 2.x messaging in the SPM segment.",
-    "oids" : ["2.16.840.1.113883.18.317"],
-    "uses" : {
-    },
-    "http://terminology.hl7.org/7.5.0/ValueSet-v2-0493.html" : "hl7VS-specimenCondition"
-  },
-  {
-    "url" : "http://terminology.hl7.org/CodeSystem/v2-0916",
-    "version" : "3.0.0",
-    "status" : "active",
-    "name" : "RelevantClincialInformation",
-    "title" : "relevantClincialInformation",
-    "description" : "Code system of concepts specifying additional clinical information about the patient or specimen to report the supporting and/or suspected diagnosis and clinical findings on requests for interpreted diagnostic studies. Used in HL7 Version 2.x messaging in the OBR segment.",
-    "oids" : ["2.16.840.1.113883.18.422"],
-    "uses" : {
-    },
-    "http://terminology.hl7.org/7.5.0/ValueSet-v2-0916.html" : "hl7VS-relevantClincialInformation"
-  },
-  {
     "url" : "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
     "version" : "5.0.0",
     "status" : "active",
@@ -426,17 +305,6 @@
     "ValueSet-nmdp-hla-gene-name-vs.html" : "NMDP HLA Gene Name Value Set"
   },
   {
-    "url" : "http://terminology.nmdp.org/codesystem/specimen-type",
-    "version" : "0.1.0",
-    "status" : "active",
-    "name" : "NMDPSpecimenTypeCS",
-    "title" : "NMDP Specimen Type Code System",
-    "description" : "Codes identifying the type of specimen collected from a donor for HLA typing or infectious disease marker testing.",
-    "uses" : {
-    },
-    "ValueSet-nmdp-specimen-type-vs.html" : "NMDP Specimen Type Value Set"
-  },
-  {
     "url" : "urn:ietf:bcp:47",
     "version" : "2.0.1",
     "status" : "active",
@@ -446,7 +314,6 @@
     "oids" : ["2.16.840.1.113883.6.121"],
     "uses" : {
     },
-    "http://hl7.org/fhir/us/core/STU6.1/ValueSet-simple-language.html" : "Language codes with language and optionally a region modifier",
     "http://hl7.org/fhir/R4/valueset-languages.html" : "Common Languages"
   }]
 }

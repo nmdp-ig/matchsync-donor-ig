@@ -3,14 +3,14 @@
 <CodeSystem xmlns="http://hl7.org/fhir">
   <id value="nmdp-order-type"/>
   <text>
-    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem nmdp-order-type</b></p><a name="nmdp-order-type"> </a><a name="hcnmdp-order-type"> </a><p>This case-sensitive code system <code>http://fhir.nmdp.org/CodeSystem/order-type</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">confirmatory-typing<a name="nmdp-order-type-confirmatory-typing"> </a></td><td>Confirmatory Typing</td><td>HLA confirmatory typing order to verify initial typing results.</td></tr><tr><td style="white-space:nowrap">idm<a name="nmdp-order-type-idm"> </a></td><td>Infectious Disease Markers</td><td>Infectious disease marker testing order for donor clearance.</td></tr><tr><td style="white-space:nowrap">collection<a name="nmdp-order-type-collection"> </a></td><td>Collection</td><td>Generic stem cell collection order.</td></tr><tr><td style="white-space:nowrap">pbsc<a name="nmdp-order-type-pbsc"> </a></td><td>Peripheral Blood Stem Cell</td><td>Peripheral blood stem cell collection via apheresis.</td></tr><tr><td style="white-space:nowrap">marrow<a name="nmdp-order-type-marrow"> </a></td><td>Bone Marrow</td><td>Bone marrow harvest collection.</td></tr><tr><td style="white-space:nowrap">A-HR<a name="nmdp-order-type-A-HR"> </a></td><td>HLA-A High Resolution</td><td>HLA-A high resolution typing order for CBU.</td></tr><tr><td style="white-space:nowrap">B-HR<a name="nmdp-order-type-B-HR"> </a></td><td>HLA-B High Resolution</td><td>HLA-B high resolution typing order for CBU.</td></tr><tr><td style="white-space:nowrap">C-HR<a name="nmdp-order-type-C-HR"> </a></td><td>HLA-C High Resolution</td><td>HLA-C high resolution typing order for CBU.</td></tr><tr><td style="white-space:nowrap">ABC-DRB1-DQB1-DPB1-HR<a name="nmdp-order-type-ABC-DRB1-DQB1-DPB1-HR"> </a></td><td>Full Panel High Resolution</td><td>Full panel high resolution typing (HLA-A, B, C, DRB1, DQB1, DPB1) order for CBU.</td></tr></table></div>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem nmdp-order-type</b></p><a name="nmdp-order-type"> </a><a name="hcnmdp-order-type"> </a><p>This case-sensitive code system <code>http://fhir.nmdp.org/CodeSystem/order-type</code> provides <b>a fragment</b> that includes following code:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">CT<a name="nmdp-order-type-CT"> </a></td><td>Confirmatory Typing</td><td>Confirmatory typing order (ESB serviceCode CT).</td></tr></table></div>
   </text>
   <url value="http://fhir.nmdp.org/CodeSystem/order-type"/>
   <version value="0.1.0"/>
   <name value="NMDPOrderTypeCS"/>
   <title value="NMDP Order Type Code System"/>
   <status value="active"/>
-  <date value="2026-11-24T17:50:22+00:00"/>
+  <date value="2026-12-02T22:28:59+00:00"/>
   <publisher value="National Marrow Donor Program (NMDP)"/>
   <contact>
     <name value="National Marrow Donor Program (NMDP)"/>
@@ -23,7 +23,7 @@
       <value value="fhir@nmdp.org"/>
     </telecom>
   </contact>
-  <description value="Codes identifying the type of donor or CBU workup order in the NMDP system."/>
+  <description value="Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.&#xA;The code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other&#xA;serviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because&#xA;that set is open-ended, this code system is a fragment and lists only the confirmed entries."/>
   <jurisdiction>
     <coding>
       <system value="urn:iso:std:iso:3166"/>
@@ -32,51 +32,10 @@
     </coding>
   </jurisdiction>
   <caseSensitive value="true"/>
-  <content value="complete"/>
-  <count value="9"/>
+  <content value="fragment"/>
   <concept>
-    <code value="confirmatory-typing"/>
+    <code value="CT"/>
     <display value="Confirmatory Typing"/>
-    <definition value="HLA confirmatory typing order to verify initial typing results."/>
-  </concept>
-  <concept>
-    <code value="idm"/>
-    <display value="Infectious Disease Markers"/>
-    <definition value="Infectious disease marker testing order for donor clearance."/>
-  </concept>
-  <concept>
-    <code value="collection"/>
-    <display value="Collection"/>
-    <definition value="Generic stem cell collection order."/>
-  </concept>
-  <concept>
-    <code value="pbsc"/>
-    <display value="Peripheral Blood Stem Cell"/>
-    <definition value="Peripheral blood stem cell collection via apheresis."/>
-  </concept>
-  <concept>
-    <code value="marrow"/>
-    <display value="Bone Marrow"/>
-    <definition value="Bone marrow harvest collection."/>
-  </concept>
-  <concept>
-    <code value="A-HR"/>
-    <display value="HLA-A High Resolution"/>
-    <definition value="HLA-A high resolution typing order for CBU."/>
-  </concept>
-  <concept>
-    <code value="B-HR"/>
-    <display value="HLA-B High Resolution"/>
-    <definition value="HLA-B high resolution typing order for CBU."/>
-  </concept>
-  <concept>
-    <code value="C-HR"/>
-    <display value="HLA-C High Resolution"/>
-    <definition value="HLA-C high resolution typing order for CBU."/>
-  </concept>
-  <concept>
-    <code value="ABC-DRB1-DQB1-DPB1-HR"/>
-    <display value="Full Panel High Resolution"/>
-    <definition value="Full panel high resolution typing (HLA-A, B, C, DRB1, DQB1, DPB1) order for CBU."/>
+    <definition value="Confirmatory typing order (ESB serviceCode CT)."/>
   </concept>
 </CodeSystem>
