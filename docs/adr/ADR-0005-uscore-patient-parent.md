@@ -1,6 +1,6 @@
 # ADR-0005: NMDPDonorPatient extends USCorePatientProfile
 
-**Status:** Accepted  
+**Status:** Superseded by ADR-0007  
 **Date:** 2026-07-23
 
 ## Context

@@ -1,12 +1,8 @@
 Instance: ExampleDonorNoGrid
 InstanceOf: NMDPDonorPatient
 Usage: #example
-Title: "Example Donor With GRID Only"
-Description: "A donor with a GRID identifier and no source ID yet assigned."
-* identifier.system = $nmdp-id-grid
-* identifier.value = "3553DKM002948175630"
-* name[0].family = "Okafor"
-* name[0].given[0] = "Adaeze"
+Title: "Example Donor Without Identifier (rid path)"
+Description: "An associated donor returned on the rid path. The API identifies it only by its enterprise GUID in Patient.id and returns no identifier."
 * gender = #female
 * birthDate = "1998-11-02"
-* extension[donorStatus].valueString = "Active"
+* extension[donorStatus].valueString = "active"

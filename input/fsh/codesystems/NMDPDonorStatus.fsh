@@ -1,15 +1,14 @@
 CodeSystem: NMDPDonorStatusCS
 Id: nmdp-donor-status
 Title: "NMDP Donor Status"
-Description: """Status codes for NMDP registered donors. These codes represent the
-enterprise Registry Status maintained by NMDP, indicating a donor's availability
-for patient search, matching, and product request activities. Source: ODS
-DonorWithSampleResponse (v05). In FHIR Donor API payloads, donor status is
-conveyed as a valueString on the donor-status extension."""
-* ^caseSensitive = false
+Description: """Registry status values emitted by the Donor API for donors and CBUs. The API maps the
+ESB nmdpRegistryStatusCode to these lowercase strings (AV, AC, TU, DE, NA). In API payloads the
+value is conveyed as a valueString on the donor-status (or cbu-status) extension."""
+* ^caseSensitive = true
 * ^content = #complete
 * ^url = "http://fhir.nmdp.org/CodeSystem/donor-status"
-* #Available "Available" "Donor is available for search, further typing, and collection/transplant (ODS code: AV)."
-* #Temporarily-Unavailable "Temporarily Unavailable" "Donor is temporarily unavailable, typically post-collection with a future available date (ODS code: TU)."
-* #Active "Active" "Donor is currently active on a search — reserved for a specific patient case (ODS code: AC)."
-* #Permanently-Unavailable "Permanently Unavailable" "Donor has been permanently removed from the registry. Reasons include: not interested, permanently medically deferred, unable to contact, donor too old, or deceased (ODS code: DE)."
+* #available "available" "Donor or CBU is available for search and further workup (ESB code: AV)."
+* #active "active" "Donor or CBU is active on a search for a specific patient (ESB code: AC)."
+* #"temporarily unavailable" "temporarily unavailable" "Donor is temporarily unavailable (ESB code: TU)."
+* #deleted "deleted" "Donor or CBU has been removed from the registry (ESB code: DE)."
+* #"not available" "not available" "Donor or CBU is not available (ESB code: NA)."

@@ -1,17 +1,12 @@
 CodeSystem: NMDPOrderTypeCS
 Id: nmdp-order-type
 Title: "NMDP Order Type Code System"
-Description: "Codes identifying the type of donor or CBU workup order in the NMDP system."
+Description: """Order types for ServiceRequest.code, taken from the order-line serviceCode in the ESB order data.
+The code is always the serviceCode value itself. The only serviceCode with a defined display is CT. For any other
+serviceCode (for example FSRCH, TB, IDM) the API returns the code with the same value as its display. Because
+that set is open-ended, this code system is a fragment and lists only the confirmed entries."""
 * ^url = "http://fhir.nmdp.org/CodeSystem/order-type"
 * ^status = #active
 * ^caseSensitive = true
-* ^content = #complete
-* #confirmatory-typing "Confirmatory Typing" "HLA confirmatory typing order to verify initial typing results."
-* #idm "Infectious Disease Markers" "Infectious disease marker testing order for donor clearance."
-* #collection "Collection" "Generic stem cell collection order."
-* #pbsc "Peripheral Blood Stem Cell" "Peripheral blood stem cell collection via apheresis."
-* #marrow "Bone Marrow" "Bone marrow harvest collection."
-* #A-HR "HLA-A High Resolution" "HLA-A high resolution typing order for CBU."
-* #B-HR "HLA-B High Resolution" "HLA-B high resolution typing order for CBU."
-* #C-HR "HLA-C High Resolution" "HLA-C high resolution typing order for CBU."
-* #ABC-DRB1-DQB1-DPB1-HR "Full Panel High Resolution" "Full panel high resolution typing (HLA-A, B, C, DRB1, DQB1, DPB1) order for CBU."
+* ^content = #fragment
+* #CT "Confirmatory Typing" "Confirmatory typing order (ESB serviceCode CT)."

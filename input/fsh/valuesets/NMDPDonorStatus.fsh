@@ -1,6 +1,5 @@
 ValueSet: NMDPDonorStatusVS
 Id: nmdp-donor-status-vs
 Title: "NMDP Donor Status ValueSet"
-Description: """All registry status codes for NMDP registered donors. Maps to ODS
-enterprise donor status values (AV, TU, AC, DE)."""
+Description: "All registry status values emitted by the Donor API (ESB codes AV, AC, TU, DE, NA)."
 * include codes from system NMDPDonorStatusCS
